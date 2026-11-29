@@ -1156,7 +1156,6 @@ KOMMA_OFFEN = {
     'bereiche/tief-bauer.js':       'komma',
     'bez/beziehung-app.js':         'zwei Stellen',
     'dossier/dossier-app.js':       'eigene Fassung',
-    'ereignis/ereignis-rechner.js': 'komma',
     'geist/geist-app.js':           'eigene Fassung',
     'kern/ich-app.js':              'eigene Fassung',
     'monat/monat-app.js':           'eigene Fassung',
@@ -1282,6 +1281,148 @@ else:
     print(f'  {len(ruft)} von {len(mit_regler)} gebauten Seiten mit Regler'
           ' prüfen, dass keine zwei Rungen gleich heißen')
 
+# ── Auch ein Rechner schreibt keinen Satz (Aufgabe 97) ──────
+# Die Anzeigen sind durch: sechsundzwanzig von sechsundzwanzig
+# satzfrei, jede von ihrem eigenen bau-*.py gehalten. Die Rechner
+# daneben waren es nicht, und bei `ereignis-rechner.js` hat das am
+# 2026-11-25 genau die Datei getroffen, die keinen Riegel hatte:
+# Die Anzeige zog um, der Rechner behielt die zehn Kräfte, die zwölf
+# Stile, die zwölf Lebensbereiche und die fünf Lautstärketexte — und
+# klebte daraus weiter den Satz der Seite zusammen, mitsamt zehnmal
+# „dein" von Hand. Eine Tafel stand dabei zweimal im Haus, hier und
+# in den Daten, Wort für Wort gleich; dass beide dasselbe sagten,
+# war Glück und keine Prüfung.
+#
+# `PRODUKT.md` Abschnitt 7 verlangt von `*-rechner.js` mehr als von
+# einer Anzeige: Diese Dateien müssen **ohne eine einzige Änderung**
+# in eine andere Umgebung umziehen. Das kann nur eine, in der kein
+# deutscher Satz steht.
+#
+# Gezählt wird mit denselben zwei Regeln wie bei den Anzeigen, damit
+# es nicht eine zweite Fassung davon gibt. Die Liste kann nur
+# schrumpfen und bricht in beide Richtungen (REGELN.md 6c): Ein
+# Rechner, in den ein Satz zurückkommt, fällt auf; einer, der unter
+# OFFEN steht und keinen mehr hat, ebenso.
+RECHNER = {
+    # Rechner                       (Sätze, „dein" von Hand)
+    'content/content-rechner.js':   (11, 0),
+    'zeit/zeit-rechner.js':         (4, 0),
+    # Diese zwölf sind heute satzfrei, aber ihr bau-*.py hält es
+    # nicht: Dort fehlen die beiden Riegel. Satzfrei und verriegelt
+    # ist zweierlei — das ist die Lehre aus REGELN.md 6e,
+    # Nachsatz: Dass eine Regel grün ist, heißt nicht, dass sie
+    # etwas prüft. Jede dieser Zeilen wandert nach RECHNER_RIEGEL,
+    # sobald ihr Bau beide Regeln auf sie legt.
+    'baukasten/bk-rechner.js':      (0, 0),
+    'begleitung/begleit-rechner.js': (0, 0),
+    'bereiche/bereich-rechner.js':  (0, 0),
+    'bez/beziehung-rechner.js':     (0, 0),
+    'kern/bahn-rechner.js':         (0, 0),
+    'kern/ich-rechner.js':          (0, 0),
+    'leitfaden/leitfaden-rechner.js': (0, 0),
+    'monat/monat-rechner.js':       (0, 0),
+    'nd/nd-rechner.js':             (0, 0),
+    'planeten/planeten-rechner.js': (0, 0),
+    'zahlen/zahlen-rechner.js':     (0, 0),
+}
+# Diese sind satzfrei **und** von ihrem eigenen bau-*.py gehalten.
+# `reading-rechner.js` war es schon seit dem 2026-11-27 (Aufgabe 65)
+# — diese Querprüfung hat es nur bisher niemandem gesagt.
+RECHNER_RIEGEL = {'ereignis/ereignis-rechner.js',
+                  'niveau/reading-rechner.js'}
+
+# Gelesen werden die **Klammern** des Aufrufs und nicht die
+# nächsten Zeilen danach: Die erste Fassung dieser Regel sah 200
+# Zeichen hinter dem Aufruf nach und fand dort den Namen des
+# Rechners auch dann, wenn er zwei Zeilen weiter bloß geladen wurde.
+# Das ist REGELN.md 6e, Punkt 1 — geprüft wird die Form, die gemeint
+# ist, und gemeint ist: dieser Rechner steht in diesem Aufruf.
+_RECHNERRIEGEL = (
+    re.compile(r'\bpruefwerk\.pruefe_anzeige_satzfrei\s*\(([^)]*)\)'),
+    re.compile(r'\bpruefwerk\.pruefe_anzeige_ohne_dein\s*\(([^)]*)\)'))
+
+
+def _riegelt_rechner(bau_quelle, rechner_name):
+    """Ob dieses bau-*.py beide Riegel auf **diesen** Rechner legt.
+    Ein Aufruf auf die Anzeige ist für den Rechner keiner
+    (REGELN.md 6f: die Sperre sitzt am Schlüssel, der gemeint ist)."""
+    ohne = re.sub(r'(?m)^[ \t]*#.*$', '', bau_quelle)
+    return all(any(rechner_name in m.group(1) for m in muster.finditer(ohne))
+               for muster in _RECHNERRIEGEL)
+
+
+# Feste Beispiele (REGELN.md 6e), damit aus der Sperre nicht lautlos
+# eine halbe wird: Ein Aufruf allein auf die Anzeige zählt nicht.
+_BEIDE = ("fehler += pruefwerk.pruefe_anzeige_satzfrei(rechner, 'x-rechner.js', 'd')\n"
+          "fehler += pruefwerk.pruefe_anzeige_ohne_dein(rechner, 'x-rechner.js')\n")
+assert _riegelt_rechner(_BEIDE, 'x-rechner.js')
+assert not _riegelt_rechner(
+    "fehler += pruefwerk.pruefe_anzeige_satzfrei(app, 'x-app.js', 'd')\n"
+    "fehler += pruefwerk.pruefe_anzeige_ohne_dein(app, 'x-app.js')\n"
+    "rechner = T('x-rechner.js')\n", 'x-rechner.js')
+assert not _riegelt_rechner(
+    "fehler += pruefwerk.pruefe_anzeige_satzfrei(rechner, 'x-rechner.js', 'd')\n",
+    'x-rechner.js')
+assert not _riegelt_rechner("# pruefe_anzeige_satzfrei(rechner, 'x-rechner.js')",
+                            'x-rechner.js')
+assert not _riegelt_rechner('', 'x-rechner.js')
+
+r_gezaehlt, r_offen_s, r_offen_d, r_riegel = {}, 0, 0, set()
+for r in sorted(hier.glob('*/*-rechner.js')):
+    if r.name.startswith('_'):
+        continue
+    name = r.relative_to(hier).as_posix()
+    quell = r.read_text(encoding='utf-8')
+    s = len(pruefwerk.saetze_in_anzeige(quell))
+    d = len(pruefwerk.deins_in_anzeige(quell))
+    r_gezaehlt[name] = (s, d)
+    r_offen_s += s
+    r_offen_d += d
+    for b in sorted(r.parent.glob('bau-*.py')):
+        if _riegelt_rechner(b.read_text(encoding='utf-8'), r.name):
+            r_riegel.add(name)
+
+r_fehlt = sorted(set(r_gezaehlt) - set(RECHNER) - RECHNER_RIEGEL)
+r_gibtnicht = sorted((set(RECHNER) | RECHNER_RIEGEL) - set(r_gezaehlt))
+r_gewachsen = sorted(n for n, z in r_gezaehlt.items()
+                     if _steht_anders(z, RECHNER.get(n, (0, 0))) == 'gewachsen')
+r_ueberholt = sorted(n for n, z in r_gezaehlt.items()
+                     if n in RECHNER
+                     and _steht_anders(z, RECHNER[n]) == 'ueberholt')
+r_durch = sorted(n for n, z in r_gezaehlt.items() if z == (0, 0))
+print(f'  {len(r_durch)} von {len(r_gezaehlt)} Rechnern ohne eigenen Satz, '
+      f'{len(r_riegel)} davon verriegelt, '
+      f'{r_offen_s} Sätze und {r_offen_d} mal „dein" offen')
+if r_fehlt:
+    print('  RECHNER NICHT IN DER LISTE: ' + ', '.join(r_fehlt))
+    print('      (jede *-rechner.js steht in RECHNER mit ihrem Stand oder,')
+    print('       wenn sie satzfrei ist und einen Riegel hat, in RECHNER_RIEGEL)')
+    fehlgeschlagen.append('Rechner nicht in der Liste')
+if r_gibtnicht:
+    print('  EINGETRAGENER RECHNER FEHLT: ' + ', '.join(r_gibtnicht))
+    fehlgeschlagen.append('eingetragener Rechner fehlt')
+if r_gewachsen:
+    print('  SATZ IM RECHNER: ' + ', '.join(r_gewachsen))
+    print('      (ein Satz gehört in die *-daten.js — PRODUKT.md Abschnitt 7)')
+    fehlgeschlagen.append('in einem Rechner steht ein Satz mehr als eingetragen')
+if r_ueberholt:
+    print('  EINTRAG ÜBERHOLT: ' + ', '.join(r_ueberholt) + ' trägt weniger')
+    print('      als eingetragen — Zahl in RECHNER nachziehen oder, bei (0, 0),')
+    print('      den Riegel in das bau-*.py legen und nach RECHNER_RIEGEL rücken')
+    fehlgeschlagen.append('RECHNER ist überholt')
+if RECHNER_RIEGEL - set(r_durch):
+    print('  RIEGEL OHNE DECKUNG: ' + ', '.join(sorted(RECHNER_RIEGEL - set(r_durch))))
+    fehlgeschlagen.append('ein Rechner unter RECHNER_RIEGEL trägt wieder einen Satz')
+if RECHNER_RIEGEL - r_riegel:
+    print('  OHNE RIEGEL: ' + ', '.join(sorted(RECHNER_RIEGEL - r_riegel))
+          + ' steht unter RECHNER_RIEGEL, aber sein bau-*.py legt nicht')
+    print('      beide Regeln auf ihn — dann hält nur, was heute dasteht')
+    fehlgeschlagen.append('ein Rechner unter RECHNER_RIEGEL hat keinen Riegel')
+if r_riegel - RECHNER_RIEGEL:
+    print('  SCHON VERRIEGELT: ' + ', '.join(sorted(r_riegel - RECHNER_RIEGEL))
+          + ' — nach RECHNER_RIEGEL verschieben')
+    fehlgeschlagen.append('ein verriegelter Rechner steht noch unter RECHNER')
+
 # ── Ein Satzanfang wird an einer Stelle groß (Aufgabe 65) ────
 # Gefunden am 2026-11-27 auf `reading.html`, auf Stufe 1 und mit
 # bloßem Auge: Drei Absätze fingen mit einem kleinen Buchstaben an
@@ -1303,8 +1444,6 @@ else:
 GROSS_OFFEN = {
     'bereiche/bereich-app.js':      'gross',
     'bez/beziehung-app.js':         'gross',
-    'ereignis/ereignis-app.js':     'grossErst',
-    'ereignis/ereignis-rechner.js': 'gross',
     'geist/geist-app.js':           'gGross',
     'kern/heute-app.js':            'an der Aufrufstelle',
     'mond/mond-app.js':             'moGross',

@@ -6,7 +6,13 @@
    mehr: alles davon in ereignis-daten.js als EG_T. Eingesetzt wird
    mit AC_FUELL aus kern/fuellen.js, „dein" bildet B_BEUGE aus
    kern/bahn-daten.js. bau-ereignis.py bricht ab, sobald eine der
-   drei Formen zurückkommt (Aufgabe 63, aus 34 und 38). */
+   drei Formen zurückkommt (Aufgabe 63, aus 34 und 38).
+
+   Seit dem 2026-11-29 (Aufgabe 97) wird auch der Mischersatz hier
+   eingesetzt und nicht mehr im Rechner zusammengeklebt. Die beiden
+   Stellen, an denen das passiert, hängen als AC_EREIGT nach außen —
+   damit _test-ereignis.js und die Rauchprobe denselben Satz lesen
+   können, den die Seite zeigt, und nicht einen zweiten Nachbau. */
 (function(){
 'use strict';
 var D = window.AC_EREIG, R = window.AC_EREIGR, T = D.T;
@@ -40,7 +46,7 @@ function kartenBauen(){
     var liste = b.liste.map(function(p){
       var name = p[0];
       /* Auf Stufe 0 steht die Wirkung vorn und der Fachname gar nicht da. */
-      if(!fach) return '<li><span class="eg-li-b">' + esc(grossErst(p[1])) + '</span></li>';
+      if(!fach) return '<li><span class="eg-li-b">' + esc(AC_GROSS(p[1])) + '</span></li>';
       return '<li><span class="eg-li-n">' + esc(name) + '</span> '
            + '<span class="eg-li-w">' + esc(p[1]) + '</span></li>';
     }).join('');
@@ -54,7 +60,6 @@ function kartenBauen(){
       + '</div>';
   }).join('');
 }
-function grossErst(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
 /* ── 3 · Der Mischer ───────────────────────────────────── */
 var wahl = { planet:R.START.planet, zeichen:R.START.zeichen, haus:R.START.haus,
@@ -72,7 +77,7 @@ function orbRungen(fach){
   if(fach) return ORBWERTE;
   var gesehen = {}, raus = [];
   ORBWERTE.forEach(function(o){
-    var k = R.laut(o).n;
+    var k = R.laut(o).s;
     if(gesehen[k]) return;
     gesehen[k] = true; raus.push(o);
   });
@@ -83,9 +88,9 @@ function orbRungen(fach){
    derselben Lautstärke — dieselbe Klasse, also derselbe Text. */
 function orbAngleichen(rungen){
   if(rungen.indexOf(wahl.orbis) >= 0) return;
-  var k = R.laut(wahl.orbis).n;
+  var k = R.laut(wahl.orbis).s;
   for(var i = 0; i < rungen.length; i++)
-    if(R.laut(rungen[i]).n === k){ wahl.orbis = rungen[i]; return; }
+    if(R.laut(rungen[i]).s === k){ wahl.orbis = rungen[i]; return; }
 }
 
 function reglerBauen(){
@@ -93,24 +98,25 @@ function reglerBauen(){
   if(!pl) return;
   var n = stufe(), fach = n >= 1;
   pl.innerHTML = R.PLANETEN.map(function(p){
-    var t = fach ? p : grossErst(kraftWort(p));
+    var t = fach ? p : AC_GROSS(kraftWort(p));
     return '<option value="' + esc(p) + '"' + (p===wahl.planet?' selected':'') + '>' + esc(t) + '</option>';
   }).join('');
-  zc.innerHTML = R.ZEICHEN.map(function(z, i){
+  zc.innerHTML = T.zeichen.map(function(z, i){
     return '<option value="' + i + '"' + (i===wahl.zeichen?' selected':'') + '>'
-         + esc(fach ? z : grossErst(T.stilZeichen[i])) + '</option>'; }).join('');
-  hs.innerHTML = R.H0.map(function(h, i){
+         + esc(fach ? z : AC_GROSS(T.stilZeichen[i])) + '</option>'; }).join('');
+  hs.innerHTML = T.hausLang.map(function(h, i){
     return '<option value="' + i + '"' + (i===wahl.haus?' selected':'') + '>'
-         + esc(fach ? AC_FUELL(T.wahlHaus, {n:(i+1), was:T.kurzHaus[i]}) : grossErst(h))
+         + esc(fach ? AC_FUELL(T.wahlHaus, {n:(i+1), was:T.kurzHaus[i]}) : AC_GROSS(h))
          + '</option>'; }).join('');
-  as.innerHTML = R.ASPEKTE.map(function(a, i){
+  as.innerHTML = T.winkelFach.map(function(a, i){
     return '<option value="' + i + '"' + (i===wahl.aspekt?' selected':'') + '>'
-         + esc(fach ? a : T.stilWinkel[i]) + '</option>'; }).join('');
+         + esc(fach ? a : T.winkel[i].wahl) + '</option>'; }).join('');
   var rungen = orbRungen(fach);
   orbAngleichen(rungen);
   or.innerHTML = rungen.map(function(o){
     var L = R.laut(o);
-    var t = fach ? AC_FUELL(T.wahlOrbis, {grad:R.komma(o,1), laut:L.n}) : L.n;
+    var t = fach ? AC_FUELL(T.wahlOrbis, {grad:AC_KOMMA(o,1), laut:T.laut[L.s].name})
+          : T.laut[L.s].name;
     return '<option value="' + o + '"' + (o===wahl.orbis?' selected':'') + '>' + esc(t) + '</option>';
   }).join('');
 }
@@ -121,11 +127,63 @@ function kraftWort(p){
   return k ? B_BEUGE(k, 'nom') : p;
 }
 
+/* ── Aus Schlüsseln Text ────────────────────────────────────
+   Der Rechner sagt, welche Fassung gilt und welche Schlüssel darin
+   stehen; die Worte dazu stehen in EG_T. Eingesetzt wird mit
+   AC_FUELL, „dein" bildet B_BEUGE, der große Satzanfang AC_GROSS.
+
+   Die Werte werden für jede Fassung vollständig gestellt — AC_FUELL
+   setzt ein, was die Vorlage verlangt, und lässt den Rest liegen.
+   Das ist Absicht: So trägt jede der vier Fassungen jede Lücke, die
+   sie braucht, ohne dass hier eine Abfrage je Stufe steht. */
+function satzText(w, n){
+  var s = R.satz(w, n), L = T.laut[s.laut];
+  return AC_FUELL(T.satz[s.fassung], {
+    kraft:     AC_GROSS(kraftWort(s.planet)),
+    punkt:     AC_GROSS(B_BEUGE(B_PUNKT(s.planet), 'nom')),
+    planet:    s.planet,
+    stil:      T.stilZeichenLang[s.zeichen],
+    zeichen:   T.zeichen[s.zeichen],
+    ort:       T.hausLang[s.haus],
+    n:         s.haus + 1,
+    wirkung:   T.winkel[s.winkel].wirkung,
+    winkel:    T.winkelFach[s.winkel],
+    winkelTon: T.winkel[s.winkel].ton,
+    grad:      AC_KOMMA(s.orbis, 1),
+    lautName:  AC_GROSS(L.name),
+    lautSatz:  L.satz });
+}
+
+/* Die fünf Zeilen der Zerlegung, je Baustein in einem der beiden
+   Register. Die Beschriftung ist die Frage der Bausteinkarte und
+   steht deshalb nicht hier noch einmal, sondern dort einmal. */
+var ZWORT = {
+ planet:  function(v){ return kraftWort(v); },
+ zeichen: function(v){ return T.stilZeichenLang[v]; },
+ haus:    function(v){ return T.hausLang[v]; },
+ winkel:  function(v){ return T.winkel[v].wirkung; },
+ laut:    function(v){ return T.laut[v].name; }
+};
+var ZFACH = {
+ planet:  function(v){ return v; },
+ zeichen: function(v){ return T.zeichen[v]; },
+ haus:    function(v){ return AC_FUELL(T.zerlegtHaus, {n:v + 1}); },
+ winkel:  function(v){ return T.winkelFach[v]; },
+ laut:    function(v, t){ return AC_FUELL(T.zerlegtOrbis,
+            {grad:AC_KOMMA(t.orbis, 1), laut:T.laut[v].name}); }
+};
+function teilText(w, n){
+  return R.zerlegung(w, n).map(function(t){
+    return { nr:t.nr, frage:D.BAUSTEINE[t.nr - 1].frage,
+             wert:(t.fach ? ZFACH : ZWORT)[t.art](t.wert, t) };
+  });
+}
+
 function mischerZeigen(){
   var s = el('egsatz'), zl = el('egzerlegt'); if(!s) return;
   var n = stufe();
-  s.innerHTML = '<p>' + esc(R.satz(wahl, n)) + '</p>';
-  zl.innerHTML = R.zerlegung(wahl, n).map(function(t){
+  s.innerHTML = '<p>' + esc(satzText(wahl, n)) + '</p>';
+  zl.innerHTML = teilText(wahl, n).map(function(t){
     return '<div class="eg-z"><span class="eg-z-f">' + esc(t.frage) + '</span>'
          + '<span class="eg-z-w">' + esc(t.wert) + '</span></div>';
   }).join('');
@@ -306,6 +364,12 @@ function start(){
   if(neu) neu.addEventListener('click', function(){ qAntwort = {}; quizBauen(); });
   window.addEventListener('ac-niveau', stufenAbhaengig);
 }
+/* Die beiden Stellen, die aus Schlüsseln Text machen, nach außen —
+   damit _test-ereignis.js und die Rauchprobe genau den Satz lesen,
+   den die Seite zeigt. Ein Nachbau in der Prüfung wäre eine zweite
+   Fassung und damit nach der ersten Änderung veraltet. */
+window.AC_EREIGT = { satz:satzText, teil:teilText };
+
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else start();
 })();
