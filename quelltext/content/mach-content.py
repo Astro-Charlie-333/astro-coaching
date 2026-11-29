@@ -118,8 +118,16 @@ def wortfolgen(satz, n=4):
     return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
 
 
+# Nicht an „27. Juli" trennen. Im Deutschen endet eine Ordnungszahl auf
+# einen Punkt, und ein Satztrenner, der darauf anspringt, zerlegt jedes
+# Datum in zwei Halbsätze. Daran lief die Prüfung vorbei, die verlangt,
+# dass der Satz mit dem Datum auch den Wanderer nennt: Sie sah nur noch
+# „Juli 2027 im Löwen." und darin keinen Wanderer.
+SATZTRENNER = r'(?<=[^0-9][.!?])\s+'
+
+
 def einzelsaetze(block):
-    return [x.strip() for x in re.split(r'(?<=[.!?])\s+', block.strip()) if x.strip()]
+    return [x.strip() for x in re.split(SATZTRENNER, block.strip()) if x.strip()]
 
 
 def ohne_wiederholung(spaeter, frueher):
@@ -138,6 +146,35 @@ def ohne_wiederholung(spaeter, frueher):
     hat = wortfolgen(frueher)
     behalten = [s for s in einzelsaetze(spaeter) if not (wortfolgen(s) & hat)]
     return ' '.join(behalten) if behalten else spaeter.strip()
+
+
+def sinngleich(a, b):
+    """Teilen zwei Texte eine Folge von vier Wörtern?
+
+    Dasselbe Maß, mit dem Prüfung 8a innerhalb eines Karussells nach
+    sinngleichen Bildern sucht — hier aber über die Beitragsgrenze
+    hinweg, siehe CAPTION_MITTE und Prüfung 11.
+    """
+    return bool(wortfolgen(a) & wortfolgen(b))
+
+
+def datum_ohne_bezug(block, planet):
+    """Sätze, die ein Jahresdatum nennen, ohne zu sagen, wozu es gehört.
+
+    Die Fehlerklasse: „Türen gehen auf, Menschen sagen ja … Das ist kein
+    Tag, sondern ein Zeitraum: Er läuft noch bis zum 27. Juli 2027."
+    Das Datum ist der Zeichenwechsel des Wanderers. Der Satz hängt es
+    aber an die Beschreibung davor und verspricht damit acht Monate
+    Stimmung — ein Zukunftsversprechen, das die Plattform nicht macht.
+
+    Es ist dieselbe Verwechslung, die Prüfung 10 in der Standtabelle
+    abfängt: Das Datum gehört zum Zeichen, nicht zur Lage. Also muss der
+    Satz, der das Datum nennt, auch den Wanderer nennen, zu dem es
+    gehört.
+    """
+    return [z for z in einzelsaetze(block)
+            if re.search(r'\b(19|20)\d{2}\b', z)
+            and not re.search(r'\b' + re.escape(planet) + r'\b', z)]
 
 
 def ungebeugte(roh):
@@ -193,6 +230,33 @@ def selbsttest():
         sys.exit(1)
     if ohne_wiederholung('Alles doppelt.', 'Alles doppelt.') != 'Alles doppelt.':
         print('Die Wiederholungsprüfung macht ein Bild leer, statt zu behalten.')
+        sys.exit(1)
+
+    # Das Datum darf nicht an der Ordnungszahl zerschnitten werden,
+    # sonst findet die Prüfung den Wanderer nicht mehr im Satz.
+    mit_datum = ('Etwas wird größer und leichter. Das ist kein Tag, sondern ein '
+                 'Zeitraum: Jupiter bleibt bis zum 27. Juli 2027 im Löwen.')
+    if len(einzelsaetze(mit_datum)) != 2:
+        print('Der Satztrenner zerlegt „27. Juli" in zwei Sätze:\n  '
+              + '\n  '.join(repr(x) for x in einzelsaetze(mit_datum)))
+        sys.exit(1)
+    if datum_ohne_bezug(mit_datum, 'Jupiter'):
+        print('Die Datumsprüfung meldet einen Satz, der den Wanderer nennt:\n  '
+              + repr(datum_ohne_bezug(mit_datum, 'Jupiter')))
+        sys.exit(1)
+    ohne_bezug = ('Türen gehen auf, Menschen sagen ja. Das ist kein Tag, sondern '
+                  'ein Zeitraum: Er läuft noch bis zum 27. Juli 2027.')
+    if len(datum_ohne_bezug(ohne_bezug, 'Jupiter')) != 1:
+        print('Die Datumsprüfung sieht „Er läuft noch bis zum 27. Juli 2027" '
+              'nicht als Satz ohne Bezug.')
+        sys.exit(1)
+    if not sinngleich('Interessant ist nicht, ob etwas läuft, sondern wo am meisten.',
+                      'interessant ist nicht, ob etwas läuft, sondern wo am meisten'):
+        print('sinngleich() findet eine wörtliche Dopplung nicht.')
+        sys.exit(1)
+    if sinngleich('Die Seite sortiert zehn Lebensbereiche gegeneinander.',
+                  'Deine Lage hat immer Vorrang.'):
+        print('sinngleich() meldet zwei verschiedene Sätze als gleich.')
         sys.exit(1)
 
     for name, (dativ, akkusativ) in ZEICHEN_FALL.items():
@@ -260,8 +324,15 @@ else:
     # Beitrag das, statt eine Woche so klingen zu lassen wie ein Termin.
     # Das Ende steht fest und ist gerechnet; das ist das Datum, das hier
     # ehrlich hingehört.
-    dauer = (f"Das ist kein Tag, sondern ein Zeitraum: Er läuft noch bis zum "
-             f"{A['bis']['kurz']} {A['bis']['jahr']}."
+    # „Er läuft noch bis zum 27. Juli 2027" stand hier und las sich als
+    # Zusage auf acht Monate Stimmung — „Türen gehen auf, Menschen sagen
+    # ja" steht im Satz davor, und „er" griff das auf. Gerechnet ist
+    # etwas anderes: Bis zu diesem Datum steht der Wanderer in diesem
+    # Zeichen. Also sagt der Satz jetzt das, und nur das. Prüfung 12
+    # hält es fest.
+    dauer = (f"Das ist kein Tag, sondern ein Zeitraum: {A['planet']} bleibt bis "
+             f"zum {A['bis']['kurz']} {A['bis']['jahr']} "
+             f"{gebeugt(A['zeichenName'])}."
              if A.get('bis') else 'Das ist kein Tag, sondern ein Zeitraum.')
     uebersetzung = satzende(A['was']) + ' ' + dauer
     handgriff = satzende(A['tun'])
@@ -398,6 +469,39 @@ reel = [
 # ── Beitrag 3 · Das Ehrliche ──────────────────────────────────
 E = D['ehrlich'][woche_nr % len(D['ehrlich'])]
 
+# ── Der mittlere Absatz der Mittwochs-Caption ─────────────────
+# Hier stand ein fester Satz, und das ging zweimal schief. Erst glich
+# er dem ehrlichen Einzelbild „worauf gerade Druck liegt und wie lange
+# noch"; daraufhin wurde er umgeschrieben — und traf wörtlich den
+# nächsten der vier ehrlichen Texte („interessant ist nicht, ob etwas
+# läuft, sondern wo am meisten"). Das Einzelbild rotiert mit der
+# Kalenderwoche, der Satz hier stand fest: Alle vier Wochen sagten
+# Mittwoch und Freitag dasselbe, und keine Prüfung schaute über die
+# Beitragsgrenze. Beides ist jetzt anders — gewählt wird aus einem
+# Vorrat, und Prüfung 11 schaut nach.
+#
+# Jede Fassung muss dieselbe Sache sagen: was die Seite wirklich tut,
+# und dass der Rest Arbeit der Leserin bleibt.
+CAPTION_MITTE = [
+    'Die Seite beantwortet das nicht. Sie sortiert zehn Lebensbereiche '
+    'gegeneinander — interessant ist nicht, ob etwas läuft, sondern wo '
+    'am meisten. Den Rest machst du.',
+    'Die Seite beantwortet das nicht. Sie rechnet zehn Lebensbereiche '
+    'durch und sagt dir, auf welchem davon im Moment das meiste liegt. '
+    'Was du damit machst, bleibt deine Sache.',
+    'Die Seite beantwortet das nicht. Sie kennt zehn Lebensbereiche und '
+    'kann dir sagen, welcher davon gerade am dichtesten belegt ist — '
+    'mehr tut sie nicht. Den Schluss daraus ziehst du.',
+]
+ehrlich_ganz = E['frage'] + ' ' + E['antwort']
+caption_mitte = next((c for c in CAPTION_MITTE
+                      if not sinngleich(c, ehrlich_ganz)), None)
+if caption_mitte is None:
+    print('Jede Fassung der Mittwochs-Caption sagt dasselbe wie das ehrliche '
+          f'Einzelbild vom Freitag („{E["frage"]}"). Eine Fassung, die etwas '
+          'anderes sagt, gehört in CAPTION_MITTE in mach-content.py.')
+    sys.exit(1)
+
 # ── Schreiben ─────────────────────────────────────────────────
 z = []
 z.append(f"# Beiträge · {D['woche']}")
@@ -425,20 +529,25 @@ for name, text in bilder:
     for zeile in text.split('\n'):
         z.append('> ' + zeile if zeile else '>')
     z.append('')
-z.append('**Caption**')
-z.append('')
-z.append(f"> {aufreisser} {uebersetzung}")
-z.append('>')
-z.append('> Welcher Lebensbereich das bei dir ist, steht im Karussell — such deinen Aszendenten.')
-z.append('>')
 # „in zehn Sekunden" war erfunden: Die Plattform verspricht nirgends
 # eine Dauer, und sie sagt an anderer Stelle das Gegenteil davon, dass
 # das schnell hingetippt ist — der Aszendent wechselt etwa alle zwei
 # Stunden, die Geburtszeit muss also stimmen. Das gehört in die
 # Caption, nicht das Tempo.
-z.append('> Wenn du deinen Aszendenten nicht kennst: Der Rechner auf der Seite '
-         'rechnet ihn aus, du brauchst Geburtsdatum, -zeit und -ort. Der '
-         'Aszendent wechselt etwa alle zwei Stunden — die Uhrzeit sollte stimmen.')
+kar_caption = [
+    f"{aufreisser} {uebersetzung}",
+    'Welcher Lebensbereich das bei dir ist, steht im Karussell — such '
+    'deinen Aszendenten.',
+    'Wenn du deinen Aszendenten nicht kennst: Der Rechner auf der Seite '
+    'rechnet ihn aus, du brauchst Geburtsdatum, -zeit und -ort. Der '
+    'Aszendent wechselt etwa alle zwei Stunden — die Uhrzeit sollte stimmen.',
+]
+z.append('**Caption**')
+z.append('')
+for i, absatz in enumerate(kar_caption):
+    if i:
+        z.append('>')
+    z.append('> ' + absatz)
 z.append('')
 z.append('---')
 z.append('')
@@ -465,12 +574,9 @@ z.append('')
 # tut, und was man als Nächstes tun kann.
 z.append(f"> {B['frage']}")
 z.append('>')
-# „worauf Druck liegt und wie lange noch" ist der Satz, der alle vier
-# Wochen im ehrlichen Einzelbild vom Freitag steht. In der Caption vom
-# Mittwoch also anders sagen, sonst klingt die Woche nach einem Satz.
-z.append('> Die Seite beantwortet das nicht. Sie sortiert zehn Lebensbereiche '
-         'gegeneinander — interessant ist nicht, ob etwas läuft, sondern wo '
-         'am meisten. Den Rest machst du.')
+# Die Fassung ist oben gegen das ehrliche Einzelbild dieser Woche
+# gewählt worden — siehe CAPTION_MITTE.
+z.append('> ' + caption_mitte)
 z.append('>')
 z.append('> Wenn du es nachrechnen willst: Der Rechner steht auf der Seite, Link im Profil.')
 z.append('')
@@ -667,7 +773,8 @@ for name, bild, sprech in reel:
 #      Die zwölf Aszendentenbilder sind absichtlich parallel gebaut und
 #      bleiben außen vor.
 def saetze(t):
-    return [x.strip() for x in re.split(r'(?<=[.!?])\s+|\n+', t) if len(x.strip()) > 35]
+    return [x.strip() for x in re.split(SATZTRENNER + r'|\n+', t)
+            if len(x.strip()) > 35]
 
 for was, stuecke in (('Karussell', [t for n, t in bilder if not n.startswith('Aszendent')]),
                      ('Reel', [t for _, _, t in reel])):
@@ -742,6 +849,65 @@ for zeile in text.splitlines():
                       'Datum, das den Zeichenwechsel meint — die Richtung '
                       'gehört in eine eigene Spalte')
         break
+
+# 11 · Die drei Beiträge einer Woche dürfen nicht dasselbe sagen.
+#      Prüfung 4c findet wörtliche Dopplungen, 8a sinngleiche — beide
+#      aber nur innerhalb eines Beitrags. Die Fehlerklasse liegt
+#      dazwischen: Der mittlere Absatz der Mittwochs-Caption stand fest
+#      im Skript, das ehrliche Einzelbild vom Freitag rotiert durch vier
+#      Texte. Alle vier Wochen trafen sich beide wörtlich, und keine
+#      Prüfung schaute über die Beitragsgrenze. Wer hier etwas
+#      hinzuschreibt, merkt es künftig in derselben Woche.
+beitraege = {
+    'Montag': '\n'.join([t for n, t in bilder if not n.startswith('Aszendent')]
+                        + kar_caption),
+    'Mittwoch': '\n'.join([t for _, _, t in reel] + [caption_mitte]),
+    'Freitag': ehrlich_ganz,
+}
+_namen = list(beitraege)
+for _i, _n1 in enumerate(_namen):
+    for _n2 in _namen[_i + 1:]:
+        _gemeinsam = wortfolgen(beitraege[_n1]) & wortfolgen(beitraege[_n2])
+        if _gemeinsam:
+            _folge = ' '.join(sorted(_gemeinsam)[0])
+            fehler.append(f'{_n1} und {_n2} sagen dasselbe („…{_folge}…") — '
+                          'zwei Beiträge einer Woche, ein Satz')
+
+# 12 · Ein Jahresdatum im Karussell muss sagen, wozu es gehört.
+#      „Das ist kein Tag, sondern ein Zeitraum: Er läuft noch bis zum
+#      27. Juli 2027" stand nach „Türen gehen auf, Menschen sagen ja" —
+#      und las sich damit als Zusage auf acht Monate Stimmung. Gerechnet
+#      ist nur, bis wann der Wanderer im Zeichen steht. Dieselbe
+#      Verwechslung, die Prüfung 10 in der Standtabelle abfängt.
+if A['art'] == 'stand':
+    for _z in datum_ohne_bezug(uebersetzung, A['planet']):
+        fehler.append(f'„{_z}" nennt ein Datum, aber nicht, wozu es gehört — '
+                      f'gerechnet ist, bis wann {A["planet"]} im Zeichen steht, '
+                      'nicht wie lange die Lage anhält')
+
+# 13 · Jedes Datum im Entwurf muss auf den Tag gerechnet sein.
+#      content-rechner.js sucht den Zeichenwechsel erst in Schritten von
+#      fünf Tagen. Wer dabei stehen bleibt, nennt den Tag, auf den das
+#      Raster gerade fiel: Für Jupiters Austritt aus dem Löwen stand in
+#      KW47 der 28. Juli 2027, in KW48 der 30., in KW49 der 27. Dreimal
+#      dasselbe Ereignis, dreimal ein anderer Tag — und im Entwurf steht
+#      es als glatter Satz, über einem Kopf, der „gerechnet, nicht
+#      erfunden" behauptet. Darum halbiert die Rechnung das Fenster und
+#      legt offen, wie genau sie geworden ist; hier wird das nachgehalten.
+TAG = 1.0
+for _s in D['stand']:
+    if not _s['bis']:
+        continue
+    _u = _s.get('bisUnschaerfe')
+    if _u is None:
+        fehler.append(f'zu {_s["planet"]} fehlt „bisUnschaerfe“ — dann '
+                      'steht nicht fest, ob das Datum auf den Tag gerechnet '
+                      'ist (siehe `stand` in content-rechner.js)')
+    elif _u > TAG:
+        fehler.append(f"das Datum für {_s['planet']} ist auf {_u:.1f} Tage "
+                      f"genau, steht im Entwurf aber als ein Tag "
+                      f"({_s['bis']['kurz']} {_s['bis']['jahr']}) — "
+                      'die Halbierung in content-rechner.js greift nicht')
 
 print(f"{ziel.name}  {len(text):,} Zeichen  →  {ziel}")
 print(f"  Karussell mit {len(bilder)} Bildern · Reel {gesamt} s · ein Einzelbild")

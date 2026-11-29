@@ -160,14 +160,39 @@ const jdWocheBis = jdWocheAb + 7;
 const LANGSAM = ['Jupiter','Saturn','Uranus','Neptun','Pluto'];
 const stand = LANGSAM.map(k => {
   const l = lon(k, jd), z = zeichenVon(l);
-  /* Wann verlässt er dieses Zeichen? */
+  /* Wann verlässt er dieses Zeichen?
+
+     Der Schritt von fünf Tagen findet nur das Fenster, in dem der
+     Wechsel liegt — nicht den Tag. Genau so stand das Datum in den
+     Entwürfen: KW47 nannte für Jupiter den 28. Juli 2027, KW48 den
+     30., KW49 den 27. Dreimal dasselbe Ereignis, dreimal ein anderer
+     Tag, je nachdem, wo das Raster gerade hinfiel. Im Beitrag steht
+     das als glatter Satz („Jupiter bleibt bis zum … im Löwen"), und
+     der Entwurf behauptet von sich „gerechnet, nicht erfunden". Also
+     wird das Fenster danach halbiert, bis der Tag feststeht. */
   let ende = null;
   for(let t = jd; t < jd + 8000; t += 5){
     if(zeichenVon(lon(k, t)) !== z){ ende = t; break; }
   }
+  /* Wie breit das Fenster am Ende noch ist, geht als Zahl mit nach
+     oben: `bisUnschaerfe` in Tagen. mach-content.py prüft sie und sagt
+     im Klartext, was schiefliegt, wenn sie zu groß ist. Die Meldung
+     gehört dorthin und nicht hierher — in einem Rechner steht kein
+     Satz (PRODUKT.md Abschnitt 7). */
+  let unschaerfe = null;
+  if(ende !== null){
+    let drin = ende - 5, drauss = ende;
+    for(let i = 0; i < 32 && drauss - drin > 1/1440; i++){
+      const m = (drin + drauss) / 2;
+      if(zeichenVon(lon(k, m)) !== z) drauss = m; else drin = m;
+    }
+    ende = drauss;
+    unschaerfe = drauss - drin;
+  }
   return { planet:k, zeichen:z, zeichenName:ZEICHEN[z],
            rueck:rueck(k, jd),
            bis: ende ? datum(ende) : null,
+           bisUnschaerfe: unschaerfe,
            tageNoch: ende ? Math.round(ende - jd) : null };
 });
 
