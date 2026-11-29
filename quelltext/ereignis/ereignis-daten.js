@@ -443,6 +443,14 @@ var QUIZ = [
     + 'noch einmal ansehen. Was in dieser Zeit neu aufgesetzt wird, kommt oft noch einmal auf den Tisch.' }
 ];
 
+/* Die Fachnamen stehen genau einmal: in den Bausteinkarten, wo die
+   Seite sie erklärt. Der Mischersatz holt sie von dort. Eine zweite
+   Liste wäre nach der ersten Umbenennung veraltet (REGELN.md 5) —
+   und genau so eine stand bis zum 2026-11-29 im Rechner. */
+function EG_NAMEN(i){
+  return BAUSTEINE[i].liste.map(function(p){ return p[0]; });
+}
+
 /* ── Was die Anzeige beschriftet ───────────────────────── */
 /* Bis zum 2026-11-25 standen diese achtundzwanzig Sätze und
    Beschriftungen in ereignis-app.js, und die zehn Kräfte dort noch
@@ -510,12 +518,88 @@ var EG_T = {
   Pluto:  {g:'w', wort:'Tiefe'}},
 
  /* Die Kurzformen für die drei übrigen Regler, in der Reihenfolge
-    der Rechnung: zwölf Zeichen, fünf Winkel, zwölf Häuser. */
+    der Rechnung: zwölf Zeichen, fünf Winkel, zwölf Häuser.
+    Jede Kurzform fängt mit demselben Wort an wie die Langform
+    darunter — bau-ereignis.py hält die beiden Listen damit in
+    Schritt, statt sie nur nebeneinander zu dulden. */
  stilZeichen:['direkt','langsam','beweglich','vorsichtig','sichtbar','genau',
               'abwägend','tief','weit','ernst','eigensinnig','durchlässig'],
- stilWinkel:['verschmolzen','angeboten','reibend','fließend','gegenübergestellt'],
  kurzHaus:['Auftreten','Geld und Selbstwert','Nachrichten','Zuhause','Romantik','Alltag',
-           'Partnerschaft','Tiefe','Ferne','Berufung','Freundschaften','Verborgenes']
+           'Partnerschaft','Tiefe','Ferne','Berufung','Freundschaften','Verborgenes'],
+
+ /* ── Was der Mischersatz einsetzt ────────────────────────
+    Bis zum 2026-11-29 stand das alles in ereignis-rechner.js, und
+    der hat die Sätze daraus auch selbst zusammengeklebt
+    (Aufgabe 97). Eine Rechnung, in der deutsche Sätze stehen, zieht
+    beim Umzug in eine andere Umgebung nicht mit — `PRODUKT.md`
+    Abschnitt 7 verlangt genau das Gegenteil. Jetzt liefert die
+    Rechnung Schlüssel und Zahlen, und hier stehen die Worte. */
+
+ /* Wie eine Kraft vorgeht, ausgeschrieben. Die Kurzform darüber
+    steht im Regler, diese im Satz. */
+ stilZeichenLang:['direkt und ohne Umweg','langsam und beharrlich',
+   'beweglich und neugierig','vorsichtig und schützend',
+   'sichtbar und großzügig','genau und prüfend',
+   'abwägend, über das Gegenüber','tief und unbedingt',
+   'weit und meinungsstark','ernst und geduldig',
+   'eigensinnig und quer','durchlässig und mitfühlend'],
+
+ /* Wo es spürbar wird, ausgeschrieben — zwölf Bereiche in der
+    Reihenfolge der Häuser, ohne das Wort „Haus". */
+ hausLang:['bei dir selbst und deinem Auftreten','bei Geld und Selbstwert',
+   'bei Nachrichten und kurzen Wegen','zu Hause und bei der Herkunft',
+   'in Romantik, Spiel und allem Kreativen','im Alltag, in der Arbeit und am Körper',
+   'in festen Beziehungen','in der Tiefe und beim geteilten Geld',
+   'in der Ferne und bei dem, was du glaubst','bei Berufung und Lebensrichtung',
+   'bei Freundschaften und in Gruppen','im Verborgenen und im Rückzug'],
+
+ /* Die fünf Verbindungen in drei Registern. Der Fachname steht
+    nicht dabei: der kommt aus der Bausteinkarte, wo die Seite ihn
+    erklärt, und stünde hier ein zweites Mal.
+      wahl     — im Regler auf Stufe 0
+      wirkung  — im Satz auf Stufe 0: „Etwas anderes reibt daran."
+      ton      — hinter dem Fachnamen auf Stufe 1 */
+ winkel:[
+  { wahl:'verschmolzen',      wirkung:'verschmilzt damit',   ton:'verschmolzen' },
+  { wahl:'angeboten',         wirkung:'bietet sich dort an', ton:'angeboten' },
+  { wahl:'reibend',           wirkung:'reibt daran',         ton:'reibend' },
+  { wahl:'fließend',          wirkung:'fließt dort mit',     ton:'fließend' },
+  { wahl:'gegenübergestellt', wirkung:'steht dem gegenüber', ton:'gespiegelt' }],
+
+ /* Die fünf Lautstärken. Welche gilt, rechnet ereignis-rechner.js
+    aus dem Orbis und gibt den Schlüssel zurück. */
+ laut:{
+  voll:       { name:'Volltreffer',
+                satz:'Man merkt es, ohne nachzusehen.' },
+  sehreng:    { name:'sehr eng',
+                satz:'Verlässlich. Hier darf man etwas sagen.' },
+  eng:        { name:'eng',
+                satz:'Deutlich. Bei langsamen Planeten die übliche Grenze.' },
+  spuerbar:   { name:'spürbar',
+                satz:'Gilt für die schnellen Planeten. Bei langsamen schon dünn.' },
+  hintergrund:{ name:'Hintergrund',
+                satz:'Nicht mehr als einzelne Aussage benutzen.' }},
+
+ /* Der Satz des Mischers in vier Fassungen. Welche gilt, sagt
+    `fassung` im Rechner; auf Stufe 0 steht kein Name, kein Haus und
+    kein Winkel darin (REGELN.md Abschnitt 2). */
+ satz:{
+  alltag:'{kraft} geht gerade {stil} vor, und zwar {ort}. '
+       + 'Etwas anderes {wirkung}. {lautSatz}',
+  name:'{punkt} steht {stil} ({zeichen}) {ort} — im {n}. Haus. '
+     + 'Die Verbindung: {winkel} — {winkelTon}. {lautName}.',
+  fach:'{planet} in {zeichen}, {n}. Haus — {winkel}. {lautName}: {lautSatz}',
+  fachgrad:'{planet} in {zeichen}, {n}. Haus — {winkel}, Orbis {grad}°. '
+         + '{lautName}: {lautSatz}'},
+
+ /* Die beiden Zeilen der Zerlegung, die im Fachregister eine Zahl
+    tragen. Ohne Fach steht dort das Alltagswort. */
+ zerlegtHaus:'{n}. Haus',
+ zerlegtOrbis:'Orbis {grad}° — {laut}',
+
+ /* Die Fachnamen, aus den Bausteinkarten geholt. */
+ zeichen:EG_NAMEN(1),
+ winkelFach:EG_NAMEN(3)
 };
 
 window.AC_EREIG = { BAUSTEINE:BAUSTEINE, REZEPTE:REZEPTE,

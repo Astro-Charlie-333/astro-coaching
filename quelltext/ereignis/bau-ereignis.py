@@ -76,7 +76,7 @@ belegt = {'AC_NIV', 'AC_WORT', 'AC_P', 'AC_BER', 'AC_BDAT', 'AC_ZEIT', 'AC_WAHL'
 meine = set(re.findall(r'window\.(AC_[A-Z_]+)\s*=', daten + rechner + app))
 if meine & belegt:
     fehler.append('Namenskollision: ' + ', '.join(sorted(meine & belegt)))
-if meine != {'AC_EREIG', 'AC_EREIGR'}:
+if meine != {'AC_EREIG', 'AC_EREIGR', 'AC_EREIGT'}:
     fehler.append('unerwartete globale Namen: ' + ', '.join(sorted(meine)))
 
 # 3a · Die Anzeige schreibt keinen Satz und kein „dein"
@@ -95,6 +95,29 @@ fehler += pruefwerk.pruefe_anzeige_satzfrei(app, 'ereignis-app.js',
                                             'ereignis-daten.js')
 fehler += pruefwerk.pruefe_anzeige_ohne_dein(app, 'ereignis-app.js')
 fehler += pruefwerk.pruefe_fueller(app, 'ereignis-app.js')
+
+# 3a-2 · Und derselbe Riegel auf den Rechner
+#      Aufgabe 97. Die Anzeige war seit dem 2026-11-25 satzfrei, der
+#      Rechner daneben nicht: Dort standen die zehn Kräfte, die
+#      zwölf Stile, die zwölf Lebensbereiche, die fünf Verbindungen
+#      und die fünf Lautstärketexte, und `satz()` klebte daraus den
+#      Satz der Seite zusammen — mitsamt zehnmal „dein" von Hand.
+#      Eine der Tafeln stand dabei zweimal im Haus, hier und als
+#      `punkt` in den Daten, Wort für Wort gleich; dass beide
+#      dasselbe sagten, war Glück und keine Prüfung.
+#
+#      `PRODUKT.md` Abschnitt 7 verlangt, dass eine Rechnung ohne
+#      eine einzige Änderung in eine andere Umgebung umzieht. Das
+#      kann nur eine, in der kein deutscher Satz steht. Deshalb
+#      gelten für den Rechner ab heute dieselben zwei Riegel wie für
+#      die Anzeige — und es ist derselbe Aufruf, nicht eine zweite
+#      Fassung davon.
+fehler += pruefwerk.pruefe_anzeige_satzfrei(rechner, 'ereignis-rechner.js',
+                                            'ereignis-daten.js')
+fehler += pruefwerk.pruefe_anzeige_ohne_dein(rechner, 'ereignis-rechner.js')
+fehler += pruefwerk.pruefe_fueller(rechner, 'ereignis-rechner.js')
+fehler += pruefwerk.pruefe_grossschreibung(rechner, 'ereignis-rechner.js')
+fehler += pruefwerk.pruefe_grossschreibung(app, 'ereignis-app.js')
 fehler += pruefwerk.pruefe_vorlagenluecken(daten, app, 'ereignis-daten.js')
 if pruefwerk.ruft_ohne_stelle(ziel.read_text(encoding='utf-8')):
     fehler.append('die Seite füllt Lücken, aber kern/fuellen.js liegt nicht mit darauf')
@@ -105,16 +128,23 @@ if pruefwerk.ruft_ohne_stelle(ziel.read_text(encoding='utf-8')):
 #      denn ein Satz, der in doppelten oder schrägen
 #      Anführungszeichen durchgeht, wäre das Loch, über das die
 #      Sätze einzeln zurückkommen.
-for _art, _an in (('einfache', "'"), ('doppelte', '"'), ('schräge', '`')):
-    _mit = app + '\nvar _gegenprobe=' + _an + 'Worauf du schaust' + _an + ';\n'
-    if not pruefwerk.pruefe_anzeige_satzfrei(_mit, 'ereignis-app.js',
-                                             'ereignis-daten.js'):
-        fehler.append(f'der Riegel sieht einen Satz in {_art} Anführung nicht — '
-                      'dann hält er nur, was heute zufällig nicht dasteht')
-    _mit = app + '\nvar _gegenprobe=' + _an + 'deine Zuneigung' + _an + ';\n'
-    if not pruefwerk.pruefe_anzeige_ohne_dein(_mit, 'ereignis-app.js'):
-        fehler.append(f'der Riegel sieht ein „dein" in {_art} Anführung nicht — '
-                      'dann kommt die ungebeugte Form einzeln zurück')
+#      Die Gegenprobe gilt für die Anzeige **und** den Rechner: Ein
+#      Riegel, der nur auf einer der beiden Dateien scharf ist, hält
+#      die Fehlerklasse nicht — sie ist am 2026-11-25 genau an der
+#      Datei vorbeigegangen, die keinen hatte.
+for _datei, _quell in (('ereignis-app.js', app), ('ereignis-rechner.js', rechner)):
+    for _art, _an in (('einfache', "'"), ('doppelte', '"'), ('schräge', '`')):
+        _mit = _quell + '\nvar _gegenprobe=' + _an + 'Worauf du schaust' + _an + ';\n'
+        if not pruefwerk.pruefe_anzeige_satzfrei(_mit, _datei,
+                                                 'ereignis-daten.js'):
+            fehler.append(f'{_datei}: der Riegel sieht einen Satz in {_art} '
+                          'Anführung nicht — dann hält er nur, was heute '
+                          'zufällig nicht dasteht')
+        _mit = _quell + '\nvar _gegenprobe=' + _an + 'deine Zuneigung' + _an + ';\n'
+        if not pruefwerk.pruefe_anzeige_ohne_dein(_mit, _datei):
+            fehler.append(f'{_datei}: der Riegel sieht ein „dein" in {_art} '
+                          'Anführung nicht — dann kommt die ungebeugte Form '
+                          'einzeln zurück')
 
 # 3b · Keine Namenskollision mit den mitgelieferten Modulen
 fremd = set(re.findall(r'^(?:var|function)\s+([A-Za-z_][A-Za-z0-9_]*)',
@@ -191,6 +221,21 @@ const da=await p.evaluate(()=>({
   breit:document.body.scrollWidth,
   fenster:window.innerWidth}));
 
+/* Die Stelle, die aus Schlüsseln Text macht, muss dieselbe sein,
+   die auf der Seite steht. _test-ereignis.js prüft über AC_EREIGT
+   einundzwanzigtausend Mischungen — das ist nur etwas wert, wenn
+   AC_EREIGT wirklich der Satz der Seite ist und kein Nebenweg
+   (Aufgabe 97, dieselbe Lehre wie REGELN.md 6e). */
+const ausgang = await p.evaluate(()=>{
+  const X = window.AC_EREIGT, R = window.AC_EREIGR;
+  if(!X) return {fehlt:true};
+  const n = (window.AC_NIV && AC_NIV.stufe) ? AC_NIV.stufe() : 2;
+  return {fehlt:false,
+          seite:document.getElementById('egsatz').textContent.trim(),
+          gesetzt:X.satz(R.START, n).trim(),
+          teile:X.teil(R.START, n).length};
+});
+
 /* Der Mischer muss wirklich wirken, nicht nur dastehen. */
 const vorher=await p.evaluate(()=>document.getElementById('egsatz').textContent);
 await p.selectOption('#egpl','Saturn');
@@ -263,7 +308,7 @@ for(const n of [0,1,2,3]){
              [...s.options].map(o=>o.textContent)]));
 }
 
-console.log(JSON.stringify({da,vorher,nachher,p1:p1.length,p2,quiz,j0,t0,t3,
+console.log(JSON.stringify({da,ausgang,vorher,nachher,p1:p1.length,p2,quiz,j0,t0,t3,
   satz0,satz3,ueber,regler,fehler:[...new Set(f)]}));
 await b.close();})();
 """.replace('ZIEL', str(ziel)), encoding='utf-8')
@@ -290,6 +335,19 @@ try:
         if d['breit'] > d['fenster'] + 2:
             fehler.append(f"Seite läuft über den Rand: {d['breit']} > {d['fenster']}")
         if pr['ueber']:             fehler.append('ragt über den Rand: ' + ', '.join(pr['ueber'])[:150])
+
+        # Die Prüfung von _test-ereignis.js hängt daran, dass
+        # AC_EREIGT der Satz der Seite ist und kein Nebenweg.
+        a = pr['ausgang']
+        if a['fehlt']:
+            fehler.append('AC_EREIGT fehlt auf der Seite — dann prüft '
+                          '_test-ereignis.js einen Satz, den niemand sieht')
+        elif a['seite'] != a['gesetzt']:
+            fehler.append('AC_EREIGT setzt einen anderen Satz als der, der '
+                          f'auf der Seite steht: „{a["gesetzt"][:60]}" gegen '
+                          f'„{a["seite"][:60]}"')
+        elif a['teile'] != 5:
+            fehler.append(f"AC_EREIGT zerlegt in {a['teile']} statt 5 Bausteine")
 
         if pr['vorher'] == pr['nachher']:
             fehler.append('Der Mischer ändert nichts, wenn man ihn bedient')

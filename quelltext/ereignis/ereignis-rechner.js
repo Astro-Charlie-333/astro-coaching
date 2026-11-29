@@ -1,44 +1,44 @@
 /* Astro-Charlie · Ereignisse lesen — die Mechanik.
-   Setzt aus Bausteinen einen Satz zusammen, stufengerecht.
-   Weiß nichts vom Himmel und nichts von der Anzeige. */
+   Ordnet einer Mischung eine Satzfassung und eine Lautstärke zu.
+   Weiß nichts vom Himmel und nichts von der Anzeige.
+
+   Seit dem 2026-11-29 (Aufgabe 97) weiß sie auch nichts von Sätzen
+   mehr. Vorher standen hier die zehn Kräfte in Alltagssprache, die
+   zwölf Stile, die zwölf Lebensbereiche, die fünf Verbindungen in
+   zwei Registern und die fünf Lautstärketexte — und `satz()` klebte
+   daraus den Satz der Seite zusammen, mitsamt zehnmal „dein" von
+   Hand. Eine dieser Tafeln stand dabei zweimal im Haus: `P0` hier
+   und `punkt` in ereignis-daten.js, Wort für Wort gleich. Gedruckt
+   hat die Seite beide Male dasselbe; aufgefallen wäre es erst, wenn
+   eine der beiden sich ändert (REGELN.md Abschnitt 5).
+
+   `PRODUKT.md` Abschnitt 7 verlangt, dass diese Datei ohne eine
+   einzige Änderung in eine andere Umgebung umzieht. Das kann nur
+   eine, in der kein deutscher Satz steht. Was hier herauskommt, sind
+   Schlüssel und Zahlen; die Worte dazu stehen in ereignis-daten.js,
+   eingesetzt wird in ereignis-app.js. Gehalten wird das von
+   bau-ereignis.py mit denselben zwei Riegeln, die die Anzeige
+   satzfrei halten. */
 (function(){
 'use strict';
 
+/* Der Schlüsselraum. Ein Planet heißt nach seinem Schlüssel — das
+   ist kein Satz, sondern der Name, unter dem Daten und Anzeige ihn
+   nachschlagen. Zeichen, Häuser und Winkel sind Zahlen von 0 an.
+   Welches Wort auf welcher Stufe dazu auf der Seite steht,
+   entscheidet diese Datei nicht. */
 var PLANETEN = ['Sonne','Mond','Merkur','Venus','Mars','Jupiter','Saturn','Uranus','Neptun','Pluto'];
-var ZEICHEN  = ['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion',
-                'Schütze','Steinbock','Wassermann','Fische'];
-var ASPEKTE  = ['Konjunktion','Sextil','Quadrat','Trigon','Opposition'];
+var ZEICHEN_ZAHL = 12, HAEUSER_ZAHL = 12, WINKEL_ZAHL = 5;
 
-/* Alltagssprache als eigene Quelle — damit die Seite auch dann
-   ohne Fachwort auskommt, wenn wortwahl.js nicht geladen ist. */
-var P0 = { Sonne:'dein Wesenskern', Mond:'dein Gefühl', Merkur:'dein Denken',
-  Venus:'deine Zuneigung', Mars:'dein Antrieb', Jupiter:'dein Vertrauen',
-  Saturn:'deine Struktur', Uranus:'dein Freiheitsdrang', Neptun:'deine Sehnsucht',
-  Pluto:'deine Tiefe' };
-var P1 = { Sonne:'deine Sonne', Mond:'dein Mond', Merkur:'dein Merkur', Venus:'deine Venus',
-  Mars:'dein Mars', Jupiter:'dein Jupiter', Saturn:'dein Saturn', Uranus:'dein Uranus',
-  Neptun:'dein Neptun', Pluto:'dein Pluto' };
-var Z0 = ['direkt und ohne Umweg','langsam und beharrlich','beweglich und neugierig',
-  'vorsichtig und schützend','sichtbar und großzügig','genau und prüfend',
-  'abwägend, über das Gegenüber','tief und unbedingt','weit und meinungsstark',
-  'ernst und geduldig','eigensinnig und quer','durchlässig und mitfühlend'];
-var H0 = ['bei dir selbst und deinem Auftreten','bei Geld und Selbstwert',
-  'bei Nachrichten und kurzen Wegen','zu Hause und bei der Herkunft',
-  'in Romantik, Spiel und allem Kreativen','im Alltag, in der Arbeit und am Körper',
-  'in festen Beziehungen','in der Tiefe und beim geteilten Geld',
-  'in der Ferne und bei dem, was du glaubst','bei Berufung und Lebensrichtung',
-  'bei Freundschaften und in Gruppen','im Verborgenen und im Rückzug'];
-var A0 = ['verschmilzt damit','bietet sich dort an','reibt daran','fließt dort mit','steht dem gegenüber'];
-var A1 = ['Konjunktion — verschmolzen','Sextil — angeboten','Quadrat — reibend',
-  'Trigon — fließend','Opposition — gespiegelt'];
-
-/* ── Lautstärke aus dem Orbis ──────────────────────────── */
+/* ── Lautstärke aus dem Orbis ──────────────────────────────
+   `s` ist der Schlüssel, unter dem Name und Satz dazu in EG_T.laut
+   stehen. `k` ist die Rangzahl: höher heißt lauter. */
 var STUFEN_ORB = [
- { bis:0.5, k:3, n:'Volltreffer',  t:'Man merkt es, ohne nachzusehen.' },
- { bis:1.0, k:3, n:'sehr eng',     t:'Verlässlich. Hier darf man etwas sagen.' },
- { bis:2.0, k:2, n:'eng',          t:'Deutlich. Bei langsamen Planeten die übliche Grenze.' },
- { bis:3.0, k:1, n:'spürbar',      t:'Gilt für die schnellen Planeten. Bei langsamen schon dünn.' },
- { bis:99,  k:0, n:'Hintergrund',  t:'Nicht mehr als einzelne Aussage benutzen.' }
+ { bis:0.5, k:3, s:'voll' },
+ { bis:1.0, k:3, s:'sehreng' },
+ { bis:2.0, k:2, s:'eng' },
+ { bis:3.0, k:1, s:'spuerbar' },
+ { bis:99,  k:0, s:'hintergrund' }
 ];
 function laut(orbis){
   for(var i=0;i<STUFEN_ORB.length;i++) if(orbis<=STUFEN_ORB[i].bis) return STUFEN_ORB[i];
@@ -51,45 +51,41 @@ function abgeleitet(hausDerPerson, gesuchtesHaus){
   return h;
 }
 
-/* ── Zahl mit Komma, nie mit Punkt ─────────────────────── */
-function komma(x, stellen){
-  return Number(x).toFixed(stellen===undefined?1:stellen).replace('.', ',');
+/* ── Welche Satzfassung die Stufe verlangt ─────────────────
+   Vier Fassungen für fünf Stufen: Stufe 0 bleibt in
+   Alltagssprache, Stufe 1 nennt die Namen und ordnet sie ein, ab
+   Stufe 2 steht die Mechanik da, ab Stufe 3 dazu der Orbis. Die
+   Vorlagen dazu stehen unter diesen Schlüsseln in EG_T.satz. */
+function fassung(stufe){
+  if(stufe <= 0) return 'alltag';
+  if(stufe === 1) return 'name';
+  if(stufe < 3)   return 'fach';
+  return 'fachgrad';
 }
 
-/* ── Der Satz ──────────────────────────────────────────── */
+/* ── Der Satz, als Schlüssel ───────────────────────────── */
 function satz(w, stufe){
-  var pi = PLANETEN.indexOf(w.planet), zi = w.zeichen, hi = w.haus, ai = w.aspekt;
-  var L = laut(w.orbis);
+  var pi = PLANETEN.indexOf(w.planet);
   if(pi < 0) pi = 0;
-
-  if(stufe <= 0){
-    return gross(P0[PLANETEN[pi]]) + ' geht gerade ' + Z0[zi] + ' vor, und zwar '
-         + H0[hi] + '. Etwas anderes ' + A0[ai] + '. ' + L.t;
-  }
-  if(stufe === 1){
-    return gross(P1[PLANETEN[pi]]) + ' steht ' + Z0[zi] + ' (' + ZEICHEN[zi] + ') '
-         + H0[hi] + ' — im ' + (hi+1) + '. Haus. Die Verbindung: '
-         + A1[ai] + '. ' + gross(L.n) + '.';
-  }
-  var g = (stufe >= 3) ? (', Orbis ' + komma(w.orbis, 1) + '°') : '';
-  return PLANETEN[pi] + ' in ' + ZEICHEN[zi] + ', ' + (hi+1) + '. Haus — '
-       + ASPEKTE[ai] + g + '. ' + gross(L.n) + ': ' + L.t;
+  return { fassung: fassung(stufe), planet: PLANETEN[pi],
+           zeichen: w.zeichen, haus: w.haus, winkel: w.aspekt,
+           laut: laut(w.orbis).s, orbis: w.orbis };
 }
 
-/* Die Zerlegung in die fünf Bausteine, stufengerecht benannt */
+/* ── Die Zerlegung in die fünf Bausteine ───────────────────
+   `art` sagt, aus welcher Tafel das Wort kommt, `fach`, in welchem
+   Register. Die Beschriftung der Zeile steht nicht hier: sie ist
+   die Frage der Bausteinkarte und steht dort genau einmal. */
 function zerlegung(w, stufe){
-  var L = laut(w.orbis);
   var fach = stufe >= 2;
   return [
-   { nr:1, frage:'WAS',       wert: fach ? PLANETEN[PLANETEN.indexOf(w.planet)] : P0[w.planet] },
-   { nr:2, frage:'WIE',       wert: fach ? ZEICHEN[w.zeichen] : Z0[w.zeichen] },
-   { nr:3, frage:'WO',        wert: fach ? ((w.haus+1) + '. Haus') : H0[w.haus] },
-   { nr:4, frage:'WIE STARK', wert: fach ? ASPEKTE[w.aspekt] : A0[w.aspekt] },
-   { nr:5, frage:'WANN',      wert: fach ? ('Orbis ' + komma(w.orbis,1) + '° — ' + L.n) : L.n }
+   { nr:1, art:'planet',  fach:fach, wert:satz(w, stufe).planet },
+   { nr:2, art:'zeichen', fach:fach, wert:w.zeichen },
+   { nr:3, art:'haus',    fach:fach, wert:w.haus },
+   { nr:4, art:'winkel',  fach:fach, wert:w.aspekt },
+   { nr:5, art:'laut',    fach:fach, wert:laut(w.orbis).s, orbis:w.orbis }
   ];
 }
-
-function gross(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
 /* Die Werte des Reglers. Der Startwert MUSS einer davon sein, sonst zeigt
    die Auswahl etwas anderes an als der Satz sagt. Geprüft in _test-ereignis.js. */
@@ -98,14 +94,16 @@ var START = { planet:'Venus', zeichen:1, haus:4, aspekt:2, orbis:1.0 };
 
 function zufall(){
   var r = function(n){ return Math.floor(Math.random()*n); };
-  return { planet: PLANETEN[r(PLANETEN.length)], zeichen: r(12), haus: r(12),
-           aspekt: r(5), orbis: ORBWERTE[r(ORBWERTE.length)] };
+  return { planet: PLANETEN[r(PLANETEN.length)], zeichen: r(ZEICHEN_ZAHL),
+           haus: r(HAEUSER_ZAHL), aspekt: r(WINKEL_ZAHL),
+           orbis: ORBWERTE[r(ORBWERTE.length)] };
 }
 
 window.AC_EREIGR = {
-  PLANETEN:PLANETEN, ZEICHEN:ZEICHEN, ASPEKTE:ASPEKTE,
-  H0:H0, A1:A1, STUFEN_ORB:STUFEN_ORB, ORBWERTE:ORBWERTE, START:START,
-  laut:laut, abgeleitet:abgeleitet, satz:satz, zerlegung:zerlegung,
-  zufall:zufall, komma:komma
+  PLANETEN:PLANETEN, ZEICHEN_ZAHL:ZEICHEN_ZAHL,
+  HAEUSER_ZAHL:HAEUSER_ZAHL, WINKEL_ZAHL:WINKEL_ZAHL,
+  STUFEN_ORB:STUFEN_ORB, ORBWERTE:ORBWERTE, START:START,
+  laut:laut, abgeleitet:abgeleitet, fassung:fassung,
+  satz:satz, zerlegung:zerlegung, zufall:zufall
 };
 })();

@@ -37,95 +37,6 @@ Adresse weiterleitet.
 Netlify-Konto und die Adressumstellung, also etwas außerhalb des
 Repositoriums. Die Anleitung dazu liegt in `NETLIFY-ANLEITUNG.md`.*
 
-### 34 · Die Anzeigen kommen aus dem Satzgeschäft heraus
-Hier steckt seit dem 2026-11-07 auch die frühere Aufgabe 38 („dieselbe
-Beugung fehlt in den anderen Anzeigen"). Beide betrafen dieselben
-zweiundzwanzig Dateien; sie zweimal anzufassen wäre doppelte Arbeit.
-
-Die gemeinsame Prüfstelle steht seit dem 2026-11-07 (Aufgabe 43):
-`pruefwerk.pruefe_anzeige_satzfrei` liest alle drei Anführungsarten,
-`pruefwerk.pruefe_anzeige_ohne_dein` findet jedes von Hand
-geschriebene „dein". Durch und verriegelt sind `bereich-app.js`,
-`start-app.js`, `offline-app.js`, `heute-app.js` (2026-11-09),
-`wahl-app.js` (2026-11-10), `ich-app.js` (2026-11-11),
-`monat-app.js` (2026-11-12), `beziehung-app.js` (2026-11-13),
-`zeit-app.js` (2026-11-14), `karte-app.js` (2026-11-15),
-`mond-app.js` (2026-11-16), `zahlen-app.js` (2026-11-17),
-`haeuser-app.js` (2026-11-18) `zauber-app.js` (2026-11-19) und
-`geist-app.js` (2026-11-20) und
-`dossier-app.js` (2026-11-21) und
-`analyse-app.js` (2026-11-23) und
-`begleit-app.js` (2026-11-24) und
-`ereignis-app.js` (2026-11-25) und
-`oph-app.js` (2026-11-26) und
-`reading-app.js` (2026-11-27);
-dazu `planeten-app.js`, `leitfaden-app.js` und `nd-app.js`, die von
-Anfang an satzfrei gebaut wurden. Wie viele es sind, zählt
-`pruefe-alles.py` nach: Der Satz hier stand bis zum 2026-11-13 auf
-„fünf", nannte sechs Namen und meinte sieben Anzeigen — eine Zahl, die
-von Hand nachgezogen werden muss, stimmt nach dem zweiten Mal nicht
-mehr. Seit dem 2026-11-11 verlangt die
-Querprüfung **beide** Riegel je Anzeige, nicht nur den Satzriegel.
-
-Die übrigen stehen einzeln darunter, in der Reihenfolge, in
-der ein Mensch sie vor sich hat: zuerst die Türen der Navigation
-(`uebersicht.html` ist „Dein Bild"), dann
-die Seiten, die ein Profil rechnen, zuletzt die Werkzeuge der
-Coachin. **Wie weit es ist, steht nicht hier, sondern in
-`pruefe-alles.py`, Querprüfung 13** — dort wird bei jedem Lauf
-nachgezählt, und die Liste bricht in beide Richtungen. Eine Liste in
-einem Dokument driftet; diese kann nur schrumpfen.
-
-Mit `werkstatt-app.js` am 2026-11-28 ist dieser Zug **zu Ende**.
-`ANZEIGEN` in `pruefe-alles.py` ist leer, alle sechsundzwanzig stehen
-unter `FERTIG`, und jede hat beide Riegel. Von hier an bricht die
-Liste nur noch in eine Richtung: Jeder Satz, der in eine Anzeige
-zurückkommt, ist einer zu viel. Was von der Aufgabe bleibt, sind die
-Rechner — Aufgabe 97 nennt den ersten.
-
-Für jede der Aufgaben 51 bis 66 gilt dasselbe, deshalb steht es
-einmal hier. **Fertig, wenn:** die Sätze dieser Anzeige in ihrer
-`*-daten.js` stehen, die Anzeige „dein" nicht mehr selbst schreibt
-(sondern `B_BEUGE` aus `bahn-daten.js` lässt), ihr `bau-*.py` beide
-Regeln aus `pruefwerk` aufruft, ein von Hand eingesetzter Satz und
-ein von Hand eingesetztes „dein" den Bau abbrechen — in allen drei
-Anführungsarten geprüft —, und die Zeile in `ANZEIGEN` nach `FERTIG`
-gewandert ist. Bricht eine Anzeige dabei auf, wird sie nicht halb
-abgeliefert: lieber zwei Tage für eine große Anzeige als eine, die
-zur Hälfte umgezogen ist. Der zweite Tag baut dann auf dem offenen
-Pull Request des ersten auf — und weil die Querprüfung bei jedem Lauf
-nachzählt, fällt ein halber Umzug beim Abliefern auf und nicht
-hinterher.
-
-Die Zahlen in Klammern sind der Stand vom 2026-11-07: (Sätze, „dein"
-von Hand). Sie stehen hier nur, damit man den Umfang einer Aufgabe
-abschätzen kann — gezählt wird in `pruefe-alles.py`.
-
-### 97 · `ereignis-rechner.js` schreibt die Sätze der Seite
-Gefunden beim Erledigen von Aufgabe 63 am 2026-11-25. Die Anzeige ist
-jetzt satzfrei, der Rechner daneben aber nicht: `P0`, `P1`, `Z0`, `H0`,
-`A0`, `A1` und die Texte in `STUFEN_ORB` stehen dort, und `satz()` und
-`zerlegung()` kleben daraus die Sätze zusammen — mitsamt zehnmal „dein"
-von Hand. Eine der beiden Tafeln, die der Umzug heute entdoppelt hat
-(`mundart` in der Anzeige, `P0` im Rechner, Wort für Wort gleich),
-liegt damit weiterhin dort. `PRODUKT.md` Abschnitt 7 verlangt, dass
-`*-rechner.js` nichts von Sätzen weiß; `REGELN.md` Abschnitt 5 sagt es
-noch einmal. Heute fällt das nicht auf, weil beide Tafeln dasselbe
-sagen — das ist Glück und keine Prüfung, dieselbe Lage wie bei
-Aufgabe 41.
-
-Die Richtung steht schon fest und ist bei `AN_T.waage` am 2026-11-23
-erprobt: Die Rechnung liefert Schlüssel, die Anzeige setzt ein.
-**Fertig, wenn:** `ereignis-rechner.js` keine Zeichenkette mehr trägt,
-die auf der Seite landet — `satz()` und `zerlegung()` geben
-Schlüssel und Zahlen zurück, die Worte dazu stehen in
-`ereignis-daten.js`, die zehn Kräfte in Alltagssprache genau einmal —,
-`bau-ereignis.py` `pruefe_anzeige_satzfrei` und
-`pruefe_anzeige_ohne_dein` auch auf den Rechner anwendet, ein von Hand
-eingesetzter Satz dort den Bau abbricht (in allen drei
-Anführungsarten), und der sichtbare Text der Seite auf allen fünf
-Stufen derselbe bleibt wie heute — gemessen am gezeichneten Ergebnis.
-
 ### 98 · Zehn Seiten mit Regler prüfen ihre Beschriftungen nicht
 Gefunden beim Erledigen von Aufgabe 63 am 2026-11-25. Der Fehler des
 Tages — zwei Rungen eines Reglers, die beide „Volltreffer" hießen —
@@ -1141,6 +1052,54 @@ Seiten darunter (`briefing`, `faden`, `monatsbericht`) wie
 `profile.html` in Aufgabe 75 von `pruefe-alles.py` nachgemessen
 werden.
 
+### 110 · Zwei Rechner schreiben noch die Sätze ihrer Seite
+Gefunden beim Erledigen von Aufgabe 97 am 2026-11-29, und zwar nicht
+von Hand: Die Querprüfung, die dort entstanden ist, zählt bei jedem
+Lauf nach, wie viele der fünfzehn Rechner einen deutschen Satz
+tragen. Es sind noch zwei, mit fünfzehn Sätzen zusammen:
+`content/content-rechner.js` (11) und `zeit/zeit-rechner.js` (4).
+Beide stehen mit ihrem Stand in `RECHNER` in `pruefe-alles.py`, und
+die Liste bricht in beide Richtungen — sie kann nur schrumpfen.
+
+`PRODUKT.md` Abschnitt 7 verlangt von einer Rechnung mehr als von
+einer Anzeige: Sie muss **ohne eine einzige Änderung** in eine
+andere Umgebung umziehen können. Das kann nur eine, in der kein
+deutscher Satz steht. Bei `ereignis-rechner.js` hat sich gezeigt,
+dass das kein Umschreiben ist, sondern ein Umzug: Die Rechnung gibt
+Schlüssel und Zahlen zurück, die Worte stehen in der `*-daten.js`,
+eingesetzt wird in der Anzeige.
+
+**Fertig, wenn:** `RECHNER` nur noch Zeilen auf `(0, 0)` trägt, die
+Sätze beider Rechner in ihrer `*-daten.js` stehen, der sichtbare
+Text ihrer Seiten auf allen fünf Stufen derselbe geblieben ist —
+gemessen am gezeichneten Ergebnis, nicht am Quelltext —, und beide
+nach `RECHNER_RIEGEL` gewandert sind.
+
+### 111 · Elf satzfreie Rechner hält niemand satzfrei
+Gefunden beim Erledigen von Aufgabe 97 am 2026-11-29, von derselben
+Querprüfung: Dreizehn der fünfzehn Rechner tragen heute keinen Satz,
+aber nur zwei davon sind verriegelt — `ereignis-rechner.js` seit
+heute und `reading-rechner.js` seit dem 2026-11-27, wo es niemand
+aufgeschrieben hatte. Bei den übrigen elf steht in ihrem `bau-*.py`
+kein `pruefe_anzeige_satzfrei` und kein `pruefe_anzeige_ohne_dein`
+auf den Rechner.
+
+Das ist genau der Nachsatz aus `REGELN.md` 6e: Dass eine Regel grün
+ist, heißt nicht, dass sie etwas prüft — es kann auch heißen, dass
+ihr Fall heute nicht vorkam. Satzfrei und verriegelt ist zweierlei,
+und bei `ereignis-rechner.js` war der Unterschied am 2026-11-25
+genau der Grund, warum der Umzug an der Datei vorbeigegangen ist,
+die keinen Riegel hatte.
+
+Die Arbeit je Rechner ist klein: zwei Aufrufe und die Gegenprobe in
+allen drei Anführungsarten, dann die Zeile von `RECHNER` nach
+`RECHNER_RIEGEL`. Mehrere an einem Tag sind hier vertretbar, weil
+keine Zeile davon einen Text ändert.
+**Fertig, wenn:** `RECHNER` leer ist, alle fünfzehn unter
+`RECHNER_RIEGEL` stehen, und ein von Hand eingesetzter Satz in
+jedem einzelnen Rechner seinen Bau abbricht — in allen drei
+Anführungsarten geprüft.
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
@@ -1854,6 +1813,67 @@ dazukommt, und `bau-oph.py` beides in seiner Rauchprobe festhält —
 wie `bau-ereignis.py` es für `ereignisse-lesen.html` tut.
 
 ## Erledigt
+
+* **2026-11-29** · `ereignis-rechner.js` kommt aus dem Satzgeschäft
+  heraus (Aufgabe 97, der erste Rechner nach den sechsundzwanzig
+  Anzeigen). Dort standen die zehn Kräfte in Alltagssprache, die
+  zehn Namen mit „dein" davor, die zwölf Stile, die zwölf
+  Lebensbereiche, die fünf Verbindungen in zwei Registern und die
+  fünf Lautstärketexte — neunundsechzig Sätze und einundzwanzigmal
+  „dein" von Hand —, und `satz()` klebte daraus den Satz der Seite
+  zusammen. Jetzt gibt die Rechnung Schlüssel und Zahlen zurück
+  (`fassung`, `laut`, `art`), die Worte stehen in
+  `ereignis-daten.js`, eingesetzt wird in `ereignis-app.js` mit
+  `AC_FUELL`, `AC_KOMMA`, `AC_GROSS` und `B_BEUGE`.
+
+  **Der sichtbare Text ist derselbe geblieben**, und das ist
+  gemessen und nicht gehofft: 219.600 gesetzte Sätze und
+  Zerlegungen über alle fünf Stufen, dazu der ganze sichtbare Text
+  der Seite und jede Beschriftung aller fünf Regler — Zeichen für
+  Zeichen gleich wie vorher.
+
+  Drei Tafeln standen dabei zweimal im Haus. Die zehn Kräfte als
+  `P0` im Rechner und als `punkt` in den Daten, Wort für Wort
+  gleich — das war in Aufgabe 97 schon notiert. Dazu, ungesucht,
+  die Namen der Zeichen und der Winkel: einmal in der
+  Bausteinkarte, wo die Seite sie erklärt, und einmal im Rechner,
+  der daraus den Satz baute. Dass alle drei Paare dasselbe sagten,
+  war Glück und keine Prüfung. Jetzt holt der Satz die Namen aus
+  der Karte, „dein" bildet `B_BEUGE` aus dem Geschlecht, und
+  `_test-ereignis.js` bricht ab, sobald eine Karte umbenannt wird
+  und der Satz es nicht mitbekommt.
+
+  Dazu zwei Fassungen weniger: `komma()` und `gross()` im Rechner
+  sind weg, beides gibt es seit Aufgabe 64 und 65 an einer Stelle.
+  `ereignis-rechner.js` und `ereignis-app.js` sind damit aus
+  `KOMMA_OFFEN` und `GROSS_OFFEN` heraus.
+
+  **Die dauerhafte Prüfung** liegt an zwei Stellen. In
+  `bau-ereignis.py` gelten für den Rechner ab jetzt dieselben zwei
+  Riegel wie für die Anzeige, mit der Gegenprobe in allen drei
+  Anführungsarten — auf beide Dateien, denn ein Riegel auf nur
+  einer von beiden ist genau die Lücke, durch die diese
+  Fehlerklasse am 2026-11-25 gegangen ist. Und weil eine Regel, die
+  nur eine Seite ruft, für die anderen keine ist (Aufgabe 95),
+  zählt `pruefe-alles.py` jetzt bei jedem Lauf nach, welcher der
+  fünfzehn Rechner einen Satz trägt und welcher verriegelt ist
+  (`RECHNER` und `RECHNER_RIEGEL`). Die Liste bricht in beide
+  Richtungen und hat sofort zwei Dinge gesagt, die niemand
+  aufgeschrieben hatte: `reading-rechner.js` ist seit dem
+  2026-11-27 verriegelt, und elf satzfreie Rechner sind es nicht —
+  satzfrei und gehalten ist zweierlei (Aufgaben 110 und 111).
+
+* **2026-11-29** · Aufgabe 34 ist zu Ende und wandert hierher. Ihr
+  Zug lief vom 2026-11-07 bis zum 2026-11-28 über sechsundzwanzig
+  Anzeigen; `ANZEIGEN` in `pruefe-alles.py` ist leer, alle stehen
+  unter `FERTIG`, und jede hat beide Riegel. Was von der Aufgabe
+  blieb, waren die Rechner — der erste ist heute durch, die
+  restlichen stehen als Aufgabe 110 und 111 und werden von der
+  neuen Querprüfung gezählt statt in einem Satz mitgeschrieben.
+  Die Zeile stand nur noch deshalb oben in der Liste, weil niemand
+  sie weggeräumt hat, und eine erledigte Aufgabe, die die Liste von
+  oben blockiert, ist dieselbe Art, eine Aufgabe nicht zu machen,
+  wie bei Aufgabe 6 und 43.
 
 * **2026-11-28** · `werkstatt-app.js` kommt aus dem Satzgeschäft heraus
   (Aufgabe 66, aus 34 und 38) — `praxis.html`, Mandys Arbeitsplatz.
