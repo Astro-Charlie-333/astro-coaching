@@ -482,6 +482,24 @@ body{background:var(--bg);}
 .st-so-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
 .st-frage{text-wrap:balance;} .st-satz,.st-rolle{text-wrap:pretty;}
 .st-spoiler{display:inline-block;margin:-6px 0 18px;padding:6px 14px;border-radius:999px;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-size:14.5px;font-weight:600;transform:rotate(-1.5deg);}
+
+/* Zum Bestellen (30.11.) */
+.st-prod{display:grid;gap:14px;}
+@media(min-width:860px){.st-prod{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.st-p{background:#fff;border-radius:26px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;}
+.st-p:nth-child(1){box-shadow:inset 0 8px 0 var(--sk-kupfer,#F05A28);}
+.st-p:nth-child(2){box-shadow:inset 0 8px 0 var(--sk-kobalt,#1F4FD8);}
+.st-p:nth-child(3){box-shadow:inset 0 8px 0 var(--sk-kupfer-hell,#F2B33D);}
+.st-p-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;}
+.st-p-n{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-.01em;}
+.st-p-preis{font-family:var(--serif);font-weight:600;font-size:23px;color:var(--sk-kupfer,#C8441A);white-space:nowrap;}
+.st-p-kurz{color:var(--leise);font-size:15px;margin-top:-4px;}
+.st-p .st-a-l{margin:4px 0 0;}
+.st-p-extra{font-size:14px;line-height:1.5;background:#F6F1E7;border-radius:14px;padding:10px 12px;margin:0;}
+.st-p-kn{margin-top:auto;display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px 18px;font-weight:600;background:var(--sk-kupfer,#F05A28);color:#fff;transition:transform .15s;}
+.st-p-kn:hover{transform:translateY(-1px);background:#D9481C;}
+.st-so-hell{margin:18px 0 6px;max-width:none;}
+.st-so-hell li{background:#fff;color:inherit;}
 </style>
 </head><body>
 <div class="ac-leiste"><div class="ac-leiste-inner">
@@ -508,7 +526,7 @@ body{background:var(--bg);}
     <p class="st-satz" id="stsatz"></p>
     <div class="st-knoepfe">
       <a class="st-kn st-kn-1" href="#sttuer">Erst mal dein Bild ansehen</a>
-      <a class="st-kn st-kn-2" href="#stangebot">Was ich anbiete</a>
+      <a class="st-kn st-kn-2" href="#stbestellen">Was ich anbiete</a>
     </div>
     <ol class="st-so" id="stso" aria-label="So funktioniert es"></ol>
     <p class="st-rolle" id="strolle"></p>
@@ -553,12 +571,24 @@ body{background:var(--bg);}
 </section>
 
 <!-- Was es gibt: zwei Angebote, je mit Inhalt und Grenze -->
-<section class="st-ab" id="stangebot">
+<!-- Zum Bestellen: Text und Preise in start-daten.js (S_PRODUKTE) -->
+<section class="st-ab" id="stbestellen">
   <div class="st-ue">
     <div class="st-ue-k">Was es gibt</div>
-    <h2 class="st-h2">Zwei Wege, nicht f&uuml;nf</h2>
-    <p class="st-sub">Beide fangen mit demselben Telefonat an, und das
-    kostet nichts.</p>
+    <h2 class="st-h2" id="stbtitel"></h2>
+    <p class="st-sub" id="stbsatz"></p>
+  </div>
+  <div class="st-prod" id="stprod"></div>
+  <ol class="st-so st-so-hell" id="stbablauf" aria-label="So läuft die Bestellung"></ol>
+  <p class="st-nach" id="stbhinweis"></p>
+</section>
+
+<section class="st-ab" id="stangebot">
+  <div class="st-ue">
+    <div class="st-ue-k">Mit Gespräch</div>
+    <h2 class="st-h2">Wenn du reden willst</h2>
+    <p class="st-sub">Zwei Wege mit Coaching. Beide fangen mit demselben
+    Telefonat an, und das kostet nichts.</p>
   </div>
   <div class="st-ang" id="stang"></div>
 </section>
@@ -725,6 +755,57 @@ var S_LINSEN = [
 /* ── Was es gibt ───────────────────────────────────────────────
    Zwei Dinge, nicht fünf. „dabei" ist Pflicht: jedes Angebot sagt,
    was drin ist, sonst ist es ein Versprechen ohne Inhalt. */
+/* ── Zum Bestellen, ohne Gespräch ─────────────────────────────
+   Mandy am 30.11.: „als Angebot gibt es auch die Möglichkeit nur das
+   Chart zu kaufen ohne reden … Weil die Hürde sonst ja sehr hoch ist.
+   Nur für die Coaching Themen dann extra." Weg 1: Der Knopf öffnet
+   eine fertige Mail, Mandy schickt Bestätigung und Bezahllink.
+   Hier und nur hier stehen Preise: Wer direkt bestellen kann, muss den
+   Preis sehen (Preisangabenverordnung). Das Coaching bleibt ohne Zahl
+   auf der Seite, wie am 2.11. entschieden — bau-start.py prüft beides. */
+var S_PRODUKTE = {
+  titel: 'Zum Bestellen',
+  satz: 'Ohne Gespräch: Du bestellst, ich erstelle deine persönliche '
+      + 'Übersicht und schicke sie dir als eigene Seite für Handy und '
+      + 'Laptop. Zum Behalten, Nachlesen und Teilen.',
+  liste: [
+   {n:'Dein Bild', preis:'49 €', kurz:'Wer du bist, auf einen Blick',
+    dabei:['Dein Kern, dein Gefühl, wie du wirkst, Liebe und Beruf, in '
+         + 'Alltagssprache',
+           'Dein Geburtsbild als Grafik, alle Planeten einfach erklärt',
+           'Fragen, die dir helfen, dich im Alltag wiederzuerkennen']},
+   {n:'Dein Jahr 2027', preis:'89 €', kurz:'Dein Jahr, Monat für Monat',
+    dabei:['Dein Dezember und das ganze Jahr 2027, mit den Höhepunkten',
+           'Die großen Themen: Beruf, Liebe, Familie, Energie',
+           'Die wichtigsten Termine und Fragen für jede Jahreszeit'],
+    extra:'Auch als Geschenk: Du bekommst einen Gutschein, die '
+         + 'beschenkte Person schickt mir später ihre Daten.'},
+   {n:'Ihr zwei', preis:'69 €', kurz:'Wie ihr zusammen tickt',
+    dabei:['Was euch anzieht und wo es reibt',
+           'Eure gemeinsamen Themen und was euch stärkt',
+           'Für Paare, Freundinnen oder Familie'],
+    extra:'Ich brauche die Daten von beiden, und beide sollten '
+         + 'einverstanden sein.'}],
+  knopf: 'Per Mail bestellen',
+  ablauf: [['1', 'Es öffnet sich eine Mail mit allen Feldern'],
+           ['2', 'Ich schicke dir eine Bestätigung und den Bezahllink'],
+           ['3', 'Nach der Zahlung erstelle ich deine Übersicht und '
+               + 'schicke dir den Link']],
+  hinweis: 'Alle Preise sind Endpreise. Ein Gespräch ist bei diesen '
+         + 'Übersichten nicht dabei. Wenn du danach reden möchtest, geht '
+         + 'das über die Angebote weiter unten.',
+  betreff: 'Bestellung: ',
+  mail: ['Hallo Mandy,', '',
+         'ich möchte bestellen: {n} ({preis})', '',
+         'Name:', 'Geburtsdatum:',
+         'Geburtszeit (so genau wie möglich, steht oft in der Geburtsurkunde):',
+         'Geburtsort:',
+         'Ein, zwei Sätze zu meinem Leben gerade (Beruf, Familie, was mich beschäftigt):',
+         '', 'Als Geschenk? ja / nein', '', 'Liebe Grüße'],
+  mailZwei: ['', 'Zweite Person (mit ihrem Einverständnis):',
+             'Name:', 'Geburtsdatum:', 'Geburtszeit:', 'Geburtsort:']
+};
+
 var S_ANGEBOT = [
   {n:'Ein Blick auf dein Bild', art:'einmalig, rund 90 Minuten',
    fuer:'Wenn du wissen willst, was in deinem Bild angelegt ist, und '
@@ -965,6 +1046,33 @@ var S_EHRLICH = {
   }).join(''));
 
   /* ── Die Angebote ────────────────────────────────────────── */
+  /* ── Zum Bestellen ───────────────────────────────────────── */
+  setz('stbtitel', S_PRODUKTE.titel);
+  setz('stbsatz', S_PRODUKTE.satz);
+  function mailLink(p, zwei){
+    var zeilen = S_PRODUKTE.mail.map(function(z){
+      return z.replace('{n}', p.n).replace('{preis}', p.preis); });
+    if (zwei) zeilen = zeilen.slice(0, 9).concat(S_PRODUKTE.mailZwei, zeilen.slice(9));
+    return 'mailto:' + S_KONTAKT.mail + '?subject='
+      + encodeURIComponent(S_PRODUKTE.betreff + p.n)
+      + '&body=' + encodeURIComponent(zeilen.join('\n'));
+  }
+  html('stprod', S_PRODUKTE.liste.map(function(p, i){
+    return '<div class="st-p">'
+      + '<div class="st-p-kopf"><div class="st-p-n">' + esc(p.n) + '</div>'
+      + '<div class="st-p-preis">' + esc(p.preis) + '</div></div>'
+      + '<div class="st-p-kurz">' + esc(p.kurz) + '</div>'
+      + '<ul class="st-a-l">' + p.dabei.map(function(d){
+          return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>'
+      + (p.extra ? '<p class="st-p-extra">' + esc(p.extra) + '</p>' : '')
+      + '<a class="st-p-kn" href="' + esc(mailLink(p, i === 2)) + '">'
+      + esc(S_PRODUKTE.knopf) + '</a></div>';
+  }).join(''));
+  html('stbablauf', S_PRODUKTE.ablauf.map(function(x){
+    return '<li><span class="st-so-n">' + esc(x[0]) + '</span><span>'
+      + esc(x[1]) + '</span></li>'; }).join(''));
+  setz('stbhinweis', S_PRODUKTE.hinweis);
+
   html('stang', S_ANGEBOT.map(function(a){
     return '<div class="st-a">'
       + '<div class="st-a-n">' + esc(a.n) + '</div>'

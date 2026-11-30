@@ -289,3 +289,21 @@
 .st-so-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
 .st-frage{text-wrap:balance;} .st-satz,.st-rolle{text-wrap:pretty;}
 .st-spoiler{display:inline-block;margin:-6px 0 18px;padding:6px 14px;border-radius:999px;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-size:14.5px;font-weight:600;transform:rotate(-1.5deg);}
+
+/* Zum Bestellen (30.11.) */
+.st-prod{display:grid;gap:14px;}
+@media(min-width:860px){.st-prod{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.st-p{background:#fff;border-radius:26px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;}
+.st-p:nth-child(1){box-shadow:inset 0 8px 0 var(--sk-kupfer,#F05A28);}
+.st-p:nth-child(2){box-shadow:inset 0 8px 0 var(--sk-kobalt,#1F4FD8);}
+.st-p:nth-child(3){box-shadow:inset 0 8px 0 var(--sk-kupfer-hell,#F2B33D);}
+.st-p-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;}
+.st-p-n{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-.01em;}
+.st-p-preis{font-family:var(--serif);font-weight:600;font-size:23px;color:var(--sk-kupfer,#C8441A);white-space:nowrap;}
+.st-p-kurz{color:var(--leise);font-size:15px;margin-top:-4px;}
+.st-p .st-a-l{margin:4px 0 0;}
+.st-p-extra{font-size:14px;line-height:1.5;background:#F6F1E7;border-radius:14px;padding:10px 12px;margin:0;}
+.st-p-kn{margin-top:auto;display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px 18px;font-weight:600;background:var(--sk-kupfer,#F05A28);color:#fff;transition:transform .15s;}
+.st-p-kn:hover{transform:translateY(-1px);background:#D9481C;}
+.st-so-hell{margin:18px 0 6px;max-width:none;}
+.st-so-hell li{background:#fff;color:inherit;}
