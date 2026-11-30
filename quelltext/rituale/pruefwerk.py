@@ -901,6 +901,147 @@ assert doppelte_beschriftung(
 
 
 # ═══════════════════════════════════════════════════════════════
+#  Jeder Regler wird an einer Stelle abgelesen (Aufgabe 98)
+#
+#  `doppelte_beschriftung` darüber beurteilt eine Liste von
+#  Beschriftungen. Woher die Liste kommt, stand bis zum 2026-11-30
+#  in `bau-ereignis.py` — und damit in der einen Datei, die die
+#  Regel überhaupt rief. Elf ausgelieferte Seiten haben einen
+#  Regler; hätte jede ihre eigene Ablesung bekommen, wäre die Lage
+#  von `pruefe_handgriffe` vor dem 5.11. zum vierten Mal
+#  entstanden: eine Sache in elf Fassungen, zehn davon veraltet,
+#  sobald eine klüger wird (`REGELN.md` Abschnitt 5).
+#
+#  Drei Dinge gehören zur Ablesung, und jedes davon ist schon
+#  einmal schiefgegangen:
+#
+#  1 · **Auf jeder Stufe.** Die Beschriftungen wechseln mit dem
+#      Wissensstand — auf Stufe 0 steht nur die Klasse, ab Stufe 1
+#      der Grad davor. Eine Ablesung auf einer Stufe sagt über die
+#      anderen vier nichts.
+#  2 · **Am gezeichneten Ergebnis.** Ob zwei Werte in dieselbe
+#      Klasse fallen, entscheidet die Rechnung; im Quelltext steht
+#      es nicht (`REGELN.md` 6f).
+#  3 · **Mit einer Kennung, die den Regler benennt.** Auf
+#      `herrscher.html` und `spannungskarte.html` tragen die
+#      meisten Regler kein `id`. „(ohne Kennung)" vierzehnmal
+#      nennt den Fehler, aber nicht die Stelle — deshalb steht
+#      hilfsweise die Position dahinter.
+REGLER_ABLESEN = r"""
+/* Liest jeden Regler der Seite auf jeder Wissensstufe ab.
+   Beurteilt wird das in Python (pruefwerk.regler_tadel) — hier
+   wird nur abgelesen, was dasteht. Steht an einer Stelle:
+   rituale/pruefwerk.py, REGLER_ABLESEN. */
+async function acReglerTafel(pg){
+  const tafel = {};
+  for(const n of [0,1,2,3,4]){
+    await pg.evaluate(s=>{ if(window.AC_NIV) AC_NIV.setzen(s); }, n);
+    await pg.waitForTimeout(320);
+    tafel[n] = await pg.evaluate(()=>[...document.querySelectorAll('select')]
+      .map((s,i)=>[s.id || s.name || ('Regler ' + (i+1)),
+                   [...s.options].map(o=>o.textContent)]));
+  }
+  return tafel;
+}
+"""
+
+
+def regler_tadel(tafel, wo='', erwartet=None):
+    """Hält eine abgelesene Tafel gegen `doppelte_beschriftung`.
+
+    `tafel` ist, was `acReglerTafel` liefert: {Stufe: [(Name,
+    [Beschriftungen])]}. Aus JSON kommen die Stufen als Zeichen —
+    beides geht. `erwartet` ist die Zahl der Regler, die auf jeder
+    Stufe dastehen muss; `None` heißt: mindestens einer.
+
+    Dass die Tafel leer sein kann, ist der wichtigere Teil dieser
+    Regel. Ohne Profil zeichnet `briefing.html` seinen Regler gar
+    nicht erst — eine Ablesung ohne Profil findet dort nichts und
+    ist grün, weil ihr Fall nicht vorkam (`REGELN.md` 6e). Eine
+    Tafel ohne Regler ist deshalb ein Fehler und kein Freispruch.
+    """
+    vor = (wo + ': ') if wo else ''
+    if not tafel:
+        return [vor + 'die Rauchprobe hat keinen Regler gefunden — '
+                      'dann prüft sie die Beschriftungen nicht']
+    raus = []
+    for stufe in sorted(tafel, key=lambda s: int(s)):
+        liste = tafel[stufe]
+        if erwartet is None:
+            if not liste:
+                raus.append(f'{vor}Stufe {stufe}: kein Regler gezeichnet')
+        elif len(liste) != erwartet:
+            raus.append(f'{vor}Stufe {stufe}: {len(liste)} statt '
+                        f'{erwartet} Regler')
+        for m in doppelte_beschriftung([(n, b) for n, b in liste]):
+            raus.append(f'{vor}Stufe {stufe}: ' + m)
+    return raus
+
+
+def mit_dopplung(tafel):
+    """Dieselbe Tafel, mit einer absichtlich doppelten Beschriftung.
+
+    Die Gegenprobe zu `regler_tadel`: Ein grüner Lauf heißt nur
+    dann etwas, wenn derselbe Weg bei einer Dopplung rot wird
+    (`REGELN.md` 6e, Nachsatz zu 6c). Jeder Bau hält seine eigene
+    Tafel hier hinein und bricht ab, wenn die Regel schweigt.
+    """
+    for stufe in sorted(tafel, key=lambda s: int(s)):
+        for i, (name, texte) in enumerate(tafel[stufe]):
+            echte = [t for t in texte if t.strip()]
+            if not echte:
+                continue
+            kopie = {s: [list(x) for x in l] for s, l in tafel.items()}
+            kopie[stufe][i] = [name, list(texte) + [echte[0]]]
+            return kopie
+    return None
+
+
+# ── Die festen Beispiele (REGELN.md 6e) ────────────────────────
+# Der Fall vom 2026-11-25, durch die Tafel gelesen.
+assert len(regler_tadel({0: [('egor', ['Volltreffer', 'Volltreffer'])]})) == 1
+assert 'Stufe 0' in regler_tadel(
+    {0: [('egor', ['Volltreffer', 'Volltreffer'])]})[0]
+# Aus JSON kommen die Stufen als Zeichenketten, und die Reihenfolge
+# ist dann die des Alphabets und nicht die der Zahlen.
+assert [m.split(':')[0] for m in regler_tadel(
+    {'10': [('a', ['x', 'x'])], '2': [('a', ['y', 'y'])]})] == \
+    ['Stufe 2', 'Stufe 10']
+# Was durchgehen muss.
+assert regler_tadel({0: [('egor', ['Volltreffer', 'eng'])]}) == []
+assert regler_tadel({0: [('a', ['x'])], 1: [('a', ['x'])]}) == []
+# Eine leere Tafel ist ein Fehler, kein Freispruch — das ist der
+# Fall briefing.html ohne Profil.
+assert len(regler_tadel({})) == 1
+assert 'keinen Regler gefunden' in regler_tadel({})[0]
+# Und eine Stufe ohne Regler ebenso.
+assert len(regler_tadel({0: [('a', ['x'])], 1: []})) == 1
+# Die erwartete Zahl wird genannt, wenn sie gesetzt ist.
+assert regler_tadel({0: [('a', ['x'])]}, erwartet=1) == []
+assert '2 statt 1' not in ''.join(regler_tadel({0: [('a', ['x'])]},
+                                               erwartet=1))
+assert '1 statt 5' in regler_tadel({0: [('a', ['x'])]}, erwartet=5)[0]
+# Die Seite steht vor der Meldung, wenn eine genannt ist.
+assert regler_tadel({}, wo='briefing.html')[0].startswith('briefing.html: ')
+
+# Die Gegenprobe macht aus einer sauberen Tafel eine schmutzige,
+# und die Regel muss das merken. Beides zusammen ist der Beweis,
+# dass ein grüner Lauf etwas heißt.
+_sauber = {0: [('a', ['eng', 'weit'])], 1: [('a', ['1 Grad', '3 Grad'])]}
+assert regler_tadel(_sauber) == []
+assert len(regler_tadel(mit_dopplung(_sauber))) == 1
+# Eine Tafel, in der nichts beschriftet ist, lässt sich nicht
+# vergiften — dann gibt es auch nichts zu doppeln.
+assert mit_dopplung({0: [('a', ['', ' '])]}) is None
+assert mit_dopplung({}) is None
+# Die Vorlage bleibt unberührt: sonst würde die Gegenprobe die
+# Tafel verderben, die danach noch geprüft wird.
+assert _sauber == {0: [('a', ['eng', 'weit'])],
+                   1: [('a', ['1 Grad', '3 Grad'])]}
+del _sauber
+
+
+# ═══════════════════════════════════════════════════════════════
 #  Eine Zahl im Text trägt ein Komma
 #
 #  Gefunden am 2026-11-26 auf `ophiuchus.html`: „44.6 Tage",

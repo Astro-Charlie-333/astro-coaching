@@ -1215,22 +1215,32 @@ if not neu_eigen and not weg_eigen and komma_fassungen == [_KOMMA_STELLE]:
 # schrumpfen: Eine Seite, die einen Regler bekommt und die Regel nicht
 # ruft, fällt auf; eine Seite, die sie ruft und hier noch unter
 # OFFEN steht, ebenso. Eine Zahl in einem Satz driftet (REGELN.md 6c).
-REGLER_OFFEN = {
-    # Bau                        Seite
-    'baukasten/bau-baukasten.py',   # baukasten.html
-    'mond/bau-mond.py',             # mond.html
-}
-REGLER_DURCH = {'ereignis/bau-ereignis.py'}
+#
+# Seit dem 2026-11-30 ist OFFEN leer (Aufgabe 98): Alle drei gebauten
+# Seiten mit Regler lesen ihre Regler auf jeder Stufe ab, und die
+# Ablesung dafür steht an einer Stelle — `pruefwerk.REGLER_ABLESEN`.
+# Die leere Menge bleibt stehen, weil sie etwas prüft: Wer der
+# Plattform eine gebaute Seite mit Regler hinzufügt und die Regel
+# nicht ruft, findet seinen Bau hier wieder.
+REGLER_OFFEN = set()
+REGLER_DURCH = {'ereignis/bau-ereignis.py',     # ereignisse-lesen.html
+                'baukasten/bau-baukasten.py',   # baukasten.html
+                'mond/bau-mond.py'}             # mond.html
 
 
 # Gesucht wird der **Aufruf**, nicht das Wort. Die erste Fassung
-# dieser Prüfung fragte, ob `doppelte_beschriftung` irgendwo in der
-# Datei steht — und war damit sofort grün, weil der Name auch in
-# einem Kommentar daneben vorkam, der erklärt, was die Regel tut.
+# dieser Prüfung fragte, ob der Name der Regel irgendwo in der
+# Datei steht — und war damit sofort grün, weil er auch in einem
+# Kommentar daneben vorkam, der erklärt, was die Regel tut.
 # Das ist genau `REGELN.md` 6e: Geprüft wird die Form, die gemeint
 # ist, nicht ein Wort, das meistens dabeisteht. Also: Kommentarzeilen
 # weg, und danach der Name mit einer offenen Klammer dahinter.
-_REGLERAUFRUF = re.compile(r'\bpruefwerk\.doppelte_beschriftung\s*\(')
+#
+# Seit dem 2026-11-30 heißt der Aufruf `pruefwerk.regler_tadel`:
+# Er liest die ganze Tafel — jeden Regler auf jeder Stufe — und
+# hält sie gegen `doppelte_beschriftung`. Wer nur die alte Regel
+# ruft, prüft eine Stufe und nicht die Seite.
+_REGLERAUFRUF = re.compile(r'\bpruefwerk\.regler_tadel\s*\(')
 
 
 def _ruft_regel(quelle):
@@ -1238,16 +1248,19 @@ def _ruft_regel(quelle):
     return bool(_REGLERAUFRUF.search(ohne))
 
 
-assert _ruft_regel('fehler += pruefwerk.doppelte_beschriftung(liste)')
-assert _ruft_regel('    for m in pruefwerk.doppelte_beschriftung( x ):')
+assert _ruft_regel('fehler += pruefwerk.regler_tadel(tafel, erwartet=5)')
+assert _ruft_regel('    for m in pruefwerk.regler_tadel( x ):')
 # Der Fall, an dem die erste Fassung gescheitert ist.
-assert not _ruft_regel('# beurteilt in (pruefwerk.doppelte_beschriftung)')
-assert not _ruft_regel('   # ruft pruefwerk.doppelte_beschriftung(x) auf')
-assert not _ruft_regel('fehler += []  # statt doppelte_beschriftung')
-assert not _ruft_regel('x = doppelte_beschriftung')
+assert not _ruft_regel('# beurteilt in (pruefwerk.regler_tadel)')
+assert not _ruft_regel('   # ruft pruefwerk.regler_tadel(x) auf')
+assert not _ruft_regel('fehler += []  # statt regler_tadel')
+assert not _ruft_regel('x = regler_tadel')
 assert not _ruft_regel('')
 # Ein Kommentar hinter dem Aufruf macht ihn nicht unsichtbar.
-assert _ruft_regel('f += pruefwerk.doppelte_beschriftung(l)  # je Stufe')
+assert _ruft_regel('f += pruefwerk.regler_tadel(t)  # je Stufe')
+# Und die alte Regel allein genügt nicht mehr: sie beurteilt eine
+# Stufe, nicht die Seite.
+assert not _ruft_regel('f += pruefwerk.doppelte_beschriftung(l)')
 
 mit_regler, ruft = set(), set()
 for k in sorted(hier.glob('*/*-koerper.html')):
@@ -1280,6 +1293,111 @@ if reglerfehler:
 else:
     print(f'  {len(ruft)} von {len(mit_regler)} gebauten Seiten mit Regler'
           ' prüfen, dass keine zwei Rungen gleich heißen')
+
+# ── Und die handgemachten Seiten mit Regler (Aufgabe 98) ──────
+# Acht der elf ausgelieferten Seiten mit Regler sind Handarbeit
+# ohne `bau-*.py`. Für sie gibt es keine Rauchprobe, in die die
+# Regel hineinpasst — und solange niemand sie zeichnet, gibt es
+# auch keine Beschriftung zum Nachlesen: Ob zwei Rungen in
+# dieselbe Klasse fallen, entscheidet die Rechnung und steht im
+# Quelltext nicht (`REGELN.md` 6f). Also werden sie hier
+# gezeichnet, mit derselben Ablesung und derselben Regel wie die
+# drei gebauten.
+#
+# Die Liste wird **gerechnet, nicht geschrieben**: Jede Seite in
+# HANDARBEIT, in deren ausgelieferter Fassung ein `<select` steht,
+# gehört dazu. Eine neunte handgemachte Seite mit Regler fällt
+# damit von selbst in die Prüfung, statt auf einen Eintrag zu
+# warten, an den jemand denken muss (`REGELN.md` 6c, Nachsatz).
+#
+# Und eine Falle steckt darin, die beim Bauen dieser Prüfung
+# zugeschlagen hat: Ohne Profil zeichnet `briefing.html` seinen
+# Regler überhaupt nicht erst. Die erste Fassung las dort null
+# Regler ab und war grün, weil ihr Fall nicht vorkam
+# (`REGELN.md` 6e). Deshalb wird ein erfundenes Profil gesetzt —
+# und `pruefwerk.regler_tadel` wertet eine Tafel ohne Regler als
+# Fehler, nicht als Freispruch.
+regler_hand = sorted(s for s in seiten
+                     if s.name in HANDARBEIT
+                     and '<select' in s.read_text(encoding='utf-8',
+                                                  errors='replace'))
+if schnell:
+    print(f'  ({len(regler_hand)} handgemachte Seiten mit Regler:'
+          ' ohne Rauchprobe nicht nachmessbar)')
+elif not regler_hand:
+    print('  REGLER: keine handgemachte Seite mit Regler gefunden —'
+          ' dann prüft diese Stelle nichts')
+    fehlgeschlagen.append('die Reglerprüfung der Handarbeit prüft nichts')
+else:
+    probe = hier / '_probe-regler.js'
+    probe.write_text("""
+const {chromium}=(function(){const orte=[process.env.AC_PLAYWRIGHT,'playwright',
+'/opt/npm-tools/node_modules/playwright'];for(const o of orte){if(!o)continue;
+try{return require(o);}catch(e){}}
+throw new Error('Playwright nicht gefunden.');})();
+/*REGLERABLESEN*/
+/* Erfundene Profile (REGELN.md Abschnitt 6): Ohne Profil zeichnen
+   mehrere dieser Seiten ihre Regler nicht. */
+const SAAT={v:1,eigen:'pa',aktiv:'pa',zeigeNamen:true,liste:[
+ {id:'pa',name:'Alma Probe',alias:'',y:1994,mo:7,d:21,h:14,mi:35,tz:2,
+  lat:52.52,lon:13.40,ort:'Berlin',eigen:true,readings:[]},
+ {id:'pb',name:'Bo Probe',alias:'',y:1999,mo:11,d:3,h:6,mi:5,tz:1,
+  lat:48.14,lon:11.58,ort:'M\\u00fcnchen',eigen:false,readings:[]}]};
+(async()=>{
+const b=await chromium.launch(); const aus={};
+for(const datei of process.argv.slice(2)){
+  const c=await b.newContext({viewport:{width:390,height:900}});
+  await c.addInitScript(d=>{ try{
+    localStorage.setItem('ac_profile_v1',JSON.stringify(d)); }catch(e){} }, SAAT);
+  const pg=await c.newPage(); const f=[];
+  pg.on('pageerror',e=>f.push(String(e.message).slice(0,140)));
+  await pg.goto('file://'+datei); await pg.waitForTimeout(900);
+  aus[datei.split('/').pop()]={tafel:await acReglerTafel(pg),fehler:f};
+  await c.close();
+}
+console.log(JSON.stringify(aus)); await b.close();})();
+""".replace('/*REGLERABLESEN*/', pruefwerk.REGLER_ABLESEN), encoding='utf-8')
+    handfehler = []
+    try:
+        r = subprocess.run(['node', str(probe)] + [str(s) for s in regler_hand],
+                           capture_output=True, text=True, timeout=600)
+        if r.returncode != 0:
+            letzte = (r.stderr.strip().splitlines() or ['ohne Meldung'])[-1]
+            handfehler.append('Rauchprobe: ' + letzte[:200])
+        else:
+            import json as _j
+            gelesen = _j.loads(r.stdout.strip().splitlines()[-1])
+            fehlt = sorted({s.name for s in regler_hand} - set(gelesen))
+            if fehlt:
+                handfehler.append('nicht gezeichnet: ' + ', '.join(fehlt))
+            for name in sorted(gelesen):
+                tafel = gelesen[name]['tafel']
+                handfehler += pruefwerk.regler_tadel(tafel, name)
+                #   Und die Gegenprobe je Seite: ein grüner Lauf
+                #   heißt nur dann etwas, wenn derselbe Weg bei
+                #   einer Dopplung rot wird (REGELN.md 6e).
+                schmutzig = pruefwerk.mit_dopplung(tafel)
+                if tafel and not schmutzig:
+                    handfehler.append(
+                        f'{name}: keine Beschriftung zum Vergiften — '
+                        'die Gegenprobe prüft nichts')
+                elif schmutzig and not pruefwerk.regler_tadel(schmutzig,
+                                                              name):
+                    handfehler.append(
+                        f'{name}: eine doppelte Beschriftung fällt nicht '
+                        'auf — die Prüfung hängt hier nicht dran')
+    except subprocess.TimeoutExpired:
+        handfehler.append('Rauchprobe: Zeitüberschreitung')
+    finally:
+        probe.unlink(missing_ok=True)
+    if handfehler:
+        print('  REGLER (Handarbeit):')
+        for h in handfehler[:10]:
+            print(f'      {h}')
+        fehlgeschlagen.append('Regler auf einer handgemachten Seite')
+    else:
+        print(f'  {len(regler_hand)} handgemachte Seiten mit Regler'
+              ' nachgemessen, auf jeder Stufe')
 
 # ── Auch ein Rechner schreibt keinen Satz (Aufgabe 97) ──────
 # Die Anzeigen sind durch: sechsundzwanzig von sechsundzwanzig

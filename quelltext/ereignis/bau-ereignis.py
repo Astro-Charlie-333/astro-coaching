@@ -202,6 +202,7 @@ const {chromium}=(function(){const orte=[process.env.AC_PLAYWRIGHT,'playwright',
 try{return require(o);}catch(e){}}
 throw new Error('Playwright nicht gefunden. AC_PLAYWRIGHT setzen oder playwright installieren.');})();
 (async()=>{
+/*REGLERABLESEN*/
 const b=await chromium.launch(); const f=[];
 const p=await (await b.newContext({viewport:{width:390,height:900}})).newPage();
 p.on('pageerror',e=>f.push(String(e.message).slice(0,140)));
@@ -297,21 +298,17 @@ const ueber=await p.evaluate(()=>[...document.querySelectorAll('.wrap *')]
   .map(e=>e.className||e.tagName).slice(0,6));
 
 /* Jeder Regler, auf jeder Stufe: welche Beschriftungen er anbietet.
-   Beurteilt wird das in Python (pruefwerk.doppelte_beschriftung) —
-   hier wird nur abgelesen, was dasteht. */
-const regler={};
-for(const n of [0,1,2,3]){
-  await p.evaluate(s=>{ if(window.AC_NIV) AC_NIV.setzen(s); }, n);
-  await p.waitForTimeout(350);
-  regler[n]=await p.evaluate(()=>[...document.querySelectorAll('select')]
-    .map(s=>[s.id||s.name||'(ohne Kennung)',
-             [...s.options].map(o=>o.textContent)]));
-}
+   Abgelesen wird mit acReglerTafel aus rituale/pruefwerk.py — eine
+   Ablesung für alle elf Seiten mit Regler (Aufgabe 98), beurteilt
+   wird sie in Python (pruefwerk.regler_tadel). */
+const regler=await acReglerTafel(p);
 
 console.log(JSON.stringify({da,ausgang,vorher,nachher,p1:p1.length,p2,quiz,j0,t0,t3,
   satz0,satz3,ueber,regler,fehler:[...new Set(f)]}));
 await b.close();})();
-""".replace('ZIEL', str(ziel)), encoding='utf-8')
+""".replace('ZIEL', str(ziel))
+   .replace('/*REGLERABLESEN*/', pruefwerk.REGLER_ABLESEN),
+   encoding='utf-8')
 
 try:
     r = subprocess.run(['node', str(probe)], capture_output=True, text=True, timeout=200)
@@ -392,14 +389,19 @@ try:
         #     Die Regel selbst steht in rituale/pruefwerk.py mit
         #     festen Beispielen, weil sie jeden Regler angeht und
         #     nicht nur diesen (REGELN.md Abschnitt 5).
-        if not pr.get('regler'):
-            fehler.append('die Rauchprobe hat keinen Regler gefunden — '
-                          'dann prüft sie die Beschriftungen nicht')
-        for _stufe, _liste in sorted((pr.get('regler') or {}).items()):
-            if len(_liste) != 5:
-                fehler.append(f'Stufe {_stufe}: {len(_liste)} statt 5 Regler')
-            for _m in pruefwerk.doppelte_beschriftung(_liste):
-                fehler.append(f'Stufe {_stufe}: ' + _m)
+        _tafel = pr.get('regler') or {}
+        fehler += pruefwerk.regler_tadel(_tafel, erwartet=5)
+        #     Und die Gegenprobe: Dass heute keine zwei Rungen gleich
+        #     heißen, heißt nur dann etwas, wenn derselbe Weg bei einer
+        #     Dopplung rot wird (REGELN.md 6e, Nachsatz zu 6c).
+        _schmutzig = pruefwerk.mit_dopplung(_tafel)
+        if _tafel and not _schmutzig:
+            fehler.append('keine Beschriftung zum Vergiften — '
+                          'die Gegenprobe prüft nichts')
+        elif _schmutzig and not pruefwerk.regler_tadel(_schmutzig,
+                                                       erwartet=5):
+            fehler.append('eine doppelte Beschriftung bricht den Bau '
+                          'nicht ab — die Reglerprüfung hängt nicht dran')
 except subprocess.TimeoutExpired:
     fehler.append('Rauchprobe: Zeitüberschreitung')
 finally:
