@@ -79,7 +79,7 @@ gesucht = set(re.findall(r"""\b(?:setz|html)\(['"]([A-Za-z0-9_-]+)['"]""", app))
 fehlt = gesucht - ids
 if fehlt:
     fehler.append('Skript füllt IDs, die es nicht gibt: ' + ', '.join(sorted(fehlt)))
-leer = ids - gesucht - {'stfuerwen', 'stmethode', 'stangebot', 'stabmachen', 'sttuer',
+leer = ids - gesucht - {'stbestellen', 'stfuerwen', 'stmethode', 'stangebot', 'stabmachen', 'sttuer',
                         'stich', 'stnicht', 'stkontakt', 'stehrlich'}
 if leer:
     hinweise.append('IDs ohne Inhalt: ' + ', '.join(sorted(leer)))
@@ -136,9 +136,22 @@ if getroffen:
 # ── 2 · Kein Preis, aber auch kein Nebel ─────────────────────
 # Die Preise sind ausgeklammert (Mandy am 2.11.). Gefährlich ist nicht
 # die fehlende Zahl, sondern was an ihre Stelle rutscht.
-preise = re.findall(r'\d+\s*(?:€|EUR|Euro)', alles)
+# Seit 30.11. gibt es Übersichten zum direkten Bestellen. Wer direkt
+# bestellen kann, muss den Preis sehen — also stehen dort Preise, und
+# nur dort. Das Coaching bleibt ohne Zahl.
+p0 = daten.index('var S_PRODUKTE'); p1 = daten.index('var S_ANGEBOT')
+produkte = daten[p0:p1]
+ohne_produkte = re.sub(r'\s+', ' ', ' '.join(
+    re.findall(r"'((?:[^'\\]|\\.)*)'", daten[:p0] + daten[p1:])))
+preise = re.findall(r'\d+\s*(?:€|EUR|Euro)', ohne_produkte)
 if preise:
-    fehler.append('Preis auf der Seite, obwohl ausgeklammert: ' + ', '.join(preise))
+    fehler.append('Preis außerhalb der Bestell-Übersichten: ' + ', '.join(preise))
+n_prod = produkte.count("{n:'")
+n_preis = len(re.findall(r"preis:'\d+ €'", produkte))
+if n_prod < 1 or n_preis != n_prod:
+    fehler.append(f'{n_prod} Bestell-Übersichten, aber {n_preis} mit Preis — jede braucht einen')
+if 'endpreise' not in klein:
+    fehler.append('der Hinweis, dass die Preise Endpreise sind, fehlt')
 # Statt der Zahl steht ein Ablauf. Der muss drei Dinge sagen:
 if 'kostet nichts' not in klein:
     fehler.append('nirgends steht, dass das erste Gespräch nichts kostet')
@@ -156,12 +169,13 @@ if sie:
                   + ', '.join(sorted(set(sie))[:4]))
 
 # ── 4 · Jedes Angebot sagt, was drin ist und wo es aufhört ───
-angebote = daten.count("art:'")
+ang = daten[daten.index('var S_ANGEBOT'):daten.index('var S_ABMACHEN')]
+angebote = ang.count("art:'")
 if angebote < 2:
     fehler.append(f'{angebote} Angebote — es sollen zwei sein')
-if daten.count('dabei:[') != angebote:
+if ang.count('dabei:[') != angebote:
     fehler.append('nicht jedes Angebot sagt, was dabei ist')
-if daten.count("nicht:'") != angebote:
+if ang.count("nicht:'") != angebote:
     fehler.append('nicht jedes Angebot sagt, wo es aufhört')
 
 # ── 5 · Die Grenzen und die Krise stehen drauf ───────────────

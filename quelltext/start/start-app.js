@@ -39,6 +39,33 @@
   }).join(''));
 
   /* ── Die Angebote ────────────────────────────────────────── */
+  /* ── Zum Bestellen ───────────────────────────────────────── */
+  setz('stbtitel', S_PRODUKTE.titel);
+  setz('stbsatz', S_PRODUKTE.satz);
+  function mailLink(p, zwei){
+    var zeilen = S_PRODUKTE.mail.map(function(z){
+      return z.replace('{n}', p.n).replace('{preis}', p.preis); });
+    if (zwei) zeilen = zeilen.slice(0, 9).concat(S_PRODUKTE.mailZwei, zeilen.slice(9));
+    return 'mailto:' + S_KONTAKT.mail + '?subject='
+      + encodeURIComponent(S_PRODUKTE.betreff + p.n)
+      + '&body=' + encodeURIComponent(zeilen.join('\n'));
+  }
+  html('stprod', S_PRODUKTE.liste.map(function(p, i){
+    return '<div class="st-p">'
+      + '<div class="st-p-kopf"><div class="st-p-n">' + esc(p.n) + '</div>'
+      + '<div class="st-p-preis">' + esc(p.preis) + '</div></div>'
+      + '<div class="st-p-kurz">' + esc(p.kurz) + '</div>'
+      + '<ul class="st-a-l">' + p.dabei.map(function(d){
+          return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>'
+      + (p.extra ? '<p class="st-p-extra">' + esc(p.extra) + '</p>' : '')
+      + '<a class="st-p-kn" href="' + esc(mailLink(p, i === 2)) + '">'
+      + esc(S_PRODUKTE.knopf) + '</a></div>';
+  }).join(''));
+  html('stbablauf', S_PRODUKTE.ablauf.map(function(x){
+    return '<li><span class="st-so-n">' + esc(x[0]) + '</span><span>'
+      + esc(x[1]) + '</span></li>'; }).join(''));
+  setz('stbhinweis', S_PRODUKTE.hinweis);
+
   html('stang', S_ANGEBOT.map(function(a){
     return '<div class="st-a">'
       + '<div class="st-a-n">' + esc(a.n) + '</div>'

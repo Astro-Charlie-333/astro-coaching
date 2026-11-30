@@ -90,6 +90,57 @@ var S_LINSEN = [
 /* ── Was es gibt ───────────────────────────────────────────────
    Zwei Dinge, nicht fünf. „dabei" ist Pflicht: jedes Angebot sagt,
    was drin ist, sonst ist es ein Versprechen ohne Inhalt. */
+/* ── Zum Bestellen, ohne Gespräch ─────────────────────────────
+   Mandy am 30.11.: „als Angebot gibt es auch die Möglichkeit nur das
+   Chart zu kaufen ohne reden … Weil die Hürde sonst ja sehr hoch ist.
+   Nur für die Coaching Themen dann extra." Weg 1: Der Knopf öffnet
+   eine fertige Mail, Mandy schickt Bestätigung und Bezahllink.
+   Hier und nur hier stehen Preise: Wer direkt bestellen kann, muss den
+   Preis sehen (Preisangabenverordnung). Das Coaching bleibt ohne Zahl
+   auf der Seite, wie am 2.11. entschieden — bau-start.py prüft beides. */
+var S_PRODUKTE = {
+  titel: 'Zum Bestellen',
+  satz: 'Ohne Gespräch: Du bestellst, ich erstelle deine persönliche '
+      + 'Übersicht und schicke sie dir als eigene Seite für Handy und '
+      + 'Laptop. Zum Behalten, Nachlesen und Teilen.',
+  liste: [
+   {n:'Dein Bild', preis:'49 €', kurz:'Wer du bist, auf einen Blick',
+    dabei:['Dein Kern, dein Gefühl, wie du wirkst, Liebe und Beruf, in '
+         + 'Alltagssprache',
+           'Dein Geburtsbild als Grafik, alle Planeten einfach erklärt',
+           'Fragen, die dir helfen, dich im Alltag wiederzuerkennen']},
+   {n:'Dein Jahr 2027', preis:'89 €', kurz:'Dein Jahr, Monat für Monat',
+    dabei:['Dein Dezember und das ganze Jahr 2027, mit den Höhepunkten',
+           'Die großen Themen: Beruf, Liebe, Familie, Energie',
+           'Die wichtigsten Termine und Fragen für jede Jahreszeit'],
+    extra:'Auch als Geschenk: Du bekommst einen Gutschein, die '
+         + 'beschenkte Person schickt mir später ihre Daten.'},
+   {n:'Ihr zwei', preis:'69 €', kurz:'Wie ihr zusammen tickt',
+    dabei:['Was euch anzieht und wo es reibt',
+           'Eure gemeinsamen Themen und was euch stärkt',
+           'Für Paare, Freundinnen oder Familie'],
+    extra:'Ich brauche die Daten von beiden, und beide sollten '
+         + 'einverstanden sein.'}],
+  knopf: 'Per Mail bestellen',
+  ablauf: [['1', 'Es öffnet sich eine Mail mit allen Feldern'],
+           ['2', 'Ich schicke dir eine Bestätigung und den Bezahllink'],
+           ['3', 'Nach der Zahlung erstelle ich deine Übersicht und '
+               + 'schicke dir den Link']],
+  hinweis: 'Alle Preise sind Endpreise. Ein Gespräch ist bei diesen '
+         + 'Übersichten nicht dabei. Wenn du danach reden möchtest, geht '
+         + 'das über die Angebote weiter unten.',
+  betreff: 'Bestellung: ',
+  mail: ['Hallo Mandy,', '',
+         'ich möchte bestellen: {n} ({preis})', '',
+         'Name:', 'Geburtsdatum:',
+         'Geburtszeit (so genau wie möglich, steht oft in der Geburtsurkunde):',
+         'Geburtsort:',
+         'Ein, zwei Sätze zu meinem Leben gerade (Beruf, Familie, was mich beschäftigt):',
+         '', 'Als Geschenk? ja / nein', '', 'Liebe Grüße'],
+  mailZwei: ['', 'Zweite Person (mit ihrem Einverständnis):',
+             'Name:', 'Geburtsdatum:', 'Geburtszeit:', 'Geburtsort:']
+};
+
 var S_ANGEBOT = [
   {n:'Ein Blick auf dein Bild', art:'einmalig, rund 90 Minuten',
    fuer:'Wenn du wissen willst, was in deinem Bild angelegt ist, und '
