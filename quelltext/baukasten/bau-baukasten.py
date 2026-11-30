@@ -159,6 +159,7 @@ for _art, _an in (('einfache', "'"), ('doppelte', '"'), ('schräge', '`')):
 probe = r'''
 const {chromium}=require('playwright'); const fs=require('fs');
 (async()=>{
+/*REGLERABLESEN*/
 const f=[]; const b=await chromium.launch();
 const ueber=async(pg,wo)=>{ const r=await pg.evaluate(()=>({sw:document.documentElement.scrollWidth,w:document.documentElement.clientWidth}));
   if(r.sw>r.w+1) f.push(wo+': läuft auf 390px über'); };
@@ -244,16 +245,41 @@ const r4=await p.evaluate(()=>{ const d=document.getElementById('bkvorschau').sr
 if(!r4.w||r4.n!==6) f.push('Arztbesuch ohne Geburtsbild: '+r4.n+' statt 6 Werte');
 if(r4.g) f.push('beim Arztbesuch steht eine Grundlage aus dem Geburtsbild');
 await ueber(p,'Arztbesuch');
-console.log(JSON.stringify({fehler:f})); await b.close();})();
+/* Zuletzt, weil die Ablesung die Wissensstufe durchdreht: Jeder
+   Regler der Seite auf jeder Stufe. Die Ablesung steht an einer
+   Stelle (rituale/pruefwerk.py, Aufgabe 98), beurteilt wird sie in
+   Python (pruefwerk.regler_tadel) — am gezeichneten Ergebnis, denn
+   im Quelltext steht die Beschriftung der Profilwahl nicht. */
+const regler=await acReglerTafel(p);
+console.log(JSON.stringify({fehler:f,regler})); await b.close();})();
 '''
 pp = hier / '.probe-bk.js'
-pp.write_text(probe.replace('ZIEL', str(ziel)), encoding='utf-8')
+pp.write_text(probe.replace('ZIEL', str(ziel))
+              .replace('/*REGLERABLESEN*/', pruefwerk.REGLER_ABLESEN),
+              encoding='utf-8')
 try:
     r = subprocess.run(['node', str(pp)], capture_output=True, text=True, timeout=200)
     if r.returncode != 0:
         fehler.append('Rauchprobe gescheitert: ' + (r.stderr or '')[-400:])
     else:
-        fehler.extend(json.loads(r.stdout.strip().splitlines()[-1])['fehler'])
+        _pr = json.loads(r.stdout.strip().splitlines()[-1])
+        fehler.extend(_pr['fehler'])
+        # Zwei Rungen eines Reglers heißen nicht gleich (Aufgabe 98).
+        # Die Seite hat einen: die Profilwahl. Ihre Beschriftungen
+        # sind Profilnamen und entstehen erst beim Zeichnen — im
+        # Quelltext stehen sie nicht.
+        _tafel = _pr.get('regler') or {}
+        fehler += pruefwerk.regler_tadel(_tafel, erwartet=1)
+        # Und die Gegenprobe: ein grüner Lauf heißt nur dann etwas,
+        # wenn derselbe Weg bei einer Dopplung rot wird (REGELN.md 6e).
+        _schmutzig = pruefwerk.mit_dopplung(_tafel)
+        if _tafel and not _schmutzig:
+            fehler.append('keine Beschriftung zum Vergiften — '
+                          'die Gegenprobe prüft nichts')
+        elif _schmutzig and not pruefwerk.regler_tadel(_schmutzig,
+                                                       erwartet=1):
+            fehler.append('eine doppelte Beschriftung bricht den Bau '
+                          'nicht ab — die Reglerprüfung hängt nicht dran')
 except Exception as e:
     fehler.append('Rauchprobe nicht gelaufen: ' + str(e)[:200])
 finally:

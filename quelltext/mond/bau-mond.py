@@ -279,6 +279,7 @@ for name, t in [('mond-app.js', app), ('mond-texte.js', texte),
 probe = r'''
 const {chromium}=require('playwright');
 (async()=>{
+/*REGLERABLESEN*/
 const f=[];
 const b=await chromium.launch();
 const MECHANIK=['Konjunktion','Quadrat','Trigon','Sextil','Orbis','Transit','Aszendent','Whole',
@@ -429,17 +430,48 @@ if(gl) f.push('ungefüllte Vorlagenlücke auf der Seite: '+gl.join(', '));
 const schief=ganz.match(/\bdein (?:Sonne|Venus)\b/gi);
 if(schief) f.push('ungebeugtes „dein" vor einem weiblichen Punkt: '+schief.join(', '));
 await ueber(q,'mit Profil');
-console.log(JSON.stringify({fehler:f}));
+/* Zuletzt, weil die Ablesung die Wissensstufe durchdreht: jeder
+   Regler auf jeder Stufe, und zwar in beiden Lagen. Ohne Profil
+   bietet die Aszendentenwahl dreizehn Rungen an, mit Profil keine —
+   eine Ablesung in nur einer der beiden Lagen prüft diesen Regler
+   also nie. Die Ablesung steht an einer Stelle
+   (rituale/pruefwerk.py, Aufgabe 98), beurteilt wird sie in Python
+   (pruefwerk.regler_tadel). */
+const reglerOhne=await acReglerTafel(p);
+const reglerMit=await acReglerTafel(q);
+console.log(JSON.stringify({fehler:f,reglerOhne,reglerMit}));
 await b.close();})();
 '''
 pp = hier / '.probe-mond.js'
-pp.write_text(probe.replace('ZIEL', str(ziel)), encoding='utf-8')
+pp.write_text(probe.replace('ZIEL', str(ziel))
+              .replace('/*REGLERABLESEN*/', pruefwerk.REGLER_ABLESEN),
+              encoding='utf-8')
 try:
     r = subprocess.run(['node', str(pp)], capture_output=True, text=True, timeout=160)
     if r.returncode != 0:
         fehler.append('Rauchprobe gescheitert: ' + (r.stderr or '')[-400:])
     else:
-        fehler.extend(json.loads(r.stdout.strip().splitlines()[-1])['fehler'])
+        _pr = json.loads(r.stdout.strip().splitlines()[-1])
+        fehler.extend(_pr['fehler'])
+        # Zwei Rungen eines Reglers heißen nicht gleich (Aufgabe 98).
+        # Vier Regler hat die Seite, und die Wahl des Aszendenten ist
+        # nur ohne Profil gefüllt — deshalb beide Lagen.
+        for _wo, _schl in (('ohne Profil', 'reglerOhne'),
+                           ('mit Profil', 'reglerMit')):
+            _tafel = _pr.get(_schl) or {}
+            fehler += pruefwerk.regler_tadel(_tafel, _wo, erwartet=4)
+            # Und die Gegenprobe: ein grüner Lauf heißt nur dann
+            # etwas, wenn derselbe Weg bei einer Dopplung rot wird
+            # (REGELN.md 6e).
+            _schmutzig = pruefwerk.mit_dopplung(_tafel)
+            if _tafel and not _schmutzig:
+                fehler.append(_wo + ': keine Beschriftung zum '
+                              'Vergiften — die Gegenprobe prüft nichts')
+            elif _schmutzig and not pruefwerk.regler_tadel(
+                    _schmutzig, _wo, erwartet=4):
+                fehler.append(_wo + ': eine doppelte Beschriftung '
+                              'bricht den Bau nicht ab — die '
+                              'Reglerprüfung hängt nicht dran')
 except Exception as e:
     fehler.append('Rauchprobe nicht gelaufen: ' + str(e)[:200])
 finally:

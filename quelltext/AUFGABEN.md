@@ -37,33 +37,6 @@ Adresse weiterleitet.
 Netlify-Konto und die Adressumstellung, also etwas außerhalb des
 Repositoriums. Die Anleitung dazu liegt in `NETLIFY-ANLEITUNG.md`.*
 
-### 98 · Zehn Seiten mit Regler prüfen ihre Beschriftungen nicht
-Gefunden beim Erledigen von Aufgabe 63 am 2026-11-25. Der Fehler des
-Tages — zwei Rungen eines Reglers, die beide „Volltreffer" hießen —
-ist mit `pruefwerk.doppelte_beschriftung` beantwortet, und
-`bau-ereignis.py` ruft die Regel am gezeichneten Ergebnis auf, auf
-jeder Stufe. Elf ausgelieferte Seiten haben einen Regler; geprüft wird
-genau eine.
-
-Zwei davon sind gebaut und haben eine Rauchprobe, in die die Regel
-hineinpasst: `baukasten.html` und `mond.html`. Nachgemessen sind beide
-heute sauber — das ist der Stand von heute und keine Zusage. Die
-übrigen acht (`briefing`, `chart-rechner`, `dating-muster`,
-`finsternisse`, `herrscher`, `orbis-gewichtung`, `profektionen`,
-`spannungskarte`) sind Handarbeit ohne `bau-*.py`; für sie gilt
-dasselbe wie für `profile.html` in Aufgabe 75 — die Prüfung gehört
-nach `pruefe-alles.py` und muss die Seite dafür im Browser zeichnen,
-was es dort heute noch nicht gibt.
-
-Welcher Bau die Regel ruft, zählt `pruefe-alles.py` seit heute nach
-(`REGLER_OFFEN` und `REGLER_DURCH`); die Liste kann nur schrumpfen.
-**Fertig, wenn:** `REGLER_OFFEN` leer ist, jede gebaute Seite mit
-Regler die Regel in ihrer Rauchprobe auf jeder Stufe aufruft, eine
-absichtlich doppelte Beschriftung in jeder dieser Seiten den Bau
-abbricht, und `pruefe-alles.py` die handgemachten Seiten mit Regler
-genauso nachmisst — am gezeichneten Ergebnis, weil erst die Rechnung
-entscheidet, ob zwei Werte in dieselbe Klasse fallen.
-
 ### 99 · Elf Dateien schreiben den Satzanfang selbst groß
 Gefunden beim Erledigen von Aufgabe 65 am 2026-11-27, und zwar auf
 der Seite: Auf Stufe 1 fingen drei Absätze des Readings mit einem
@@ -1100,6 +1073,47 @@ keine Zeile davon einen Text ändert.
 jedem einzelnen Rechner seinen Bau abbricht — in allen drei
 Anführungsarten geprüft.
 
+### 112 · Achtundzwanzig Regler sind nicht beschriftet
+Gefunden beim Erledigen von Aufgabe 98 am 2026-11-30. Auf
+`spannungskarte.html` tragen alle sechzehn Regler kein `id`, auf
+`herrscher.html` zwölf von vierzehn. Ein `<label>` steht bei den
+meisten daneben, aber ohne `for` — und damit gehört es zu nichts:
+`select.labels` ist leer, `aria-label` und `title` fehlen auch. Wer
+die Seite vorgelesen bekommt, hört „Auswahlfeld" und sonst nichts;
+die zwölf in der Herrschertabelle haben überhaupt keinen Text neben
+sich, nur eine Zeile.
+
+Aufgefallen ist es, weil die neue Reglerprüfung diese Regler nicht
+benennen kann. Sie behilft sich jetzt mit der Position („Regler 7"),
+und das ist die richtige Antwort für eine Meldung, aber nicht für
+die Seite: Eine Meldung, die „Regler 7" sagt, schickt jeden, der
+sie liest, erst einmal zum Zählen.
+**Fertig, wenn:** jeder `<select>` auf einer ausgelieferten Seite
+entweder ein `id` mit einem `<label for>` darauf oder ein
+`aria-label` trägt, `pruefe-alles.py` das an der gezeichneten Seite
+nachmisst (`select.labels.length` oder `aria-label`, nicht am
+Quelltext), und ein neu eingebauter Regler ohne Beschriftung den
+Lauf abbricht.
+
+### 113 · Die handgemachten Seiten werden nur für eine Regel gezeichnet
+Gefunden beim Erledigen von Aufgabe 98 am 2026-11-30. Seit heute
+zeichnet `pruefe-alles.py` acht handgemachte Seiten im Browser und
+hält eine Regel daran. Der Browser ist damit da, die Seiten sind
+gezeichnet — und die anderen Regeln, die ein gezeichnetes Ergebnis
+brauchen, laufen trotzdem nicht darauf: `pruefwerk.dezimalpunkte`
+(Aufgabe 100), die Stufe-0-Wortliste (Aufgabe 101) und die
+Großschreibung (Aufgabe 99) lesen von diesen Seiten nichts.
+
+Siebenundsechzig Seiten sind Handarbeit; acht davon werden jetzt
+gezeichnet, weil sie einen Regler haben. Das ist ein zufälliger
+Schnitt und keine Auswahl.
+**Fertig, wenn:** die Zeichnung in `pruefe-alles.py` nicht mehr an
+„hat einen Regler" hängt, sondern jede handgemachte Seite einmal
+zeichnet und den sichtbaren Text je Stufe zurückgibt, mindestens
+die Zahlen- und die Stufe-0-Regel daran laufen, und eine absichtlich
+eingesetzte Zahl mit Punkt auf einer handgemachten Seite den Lauf
+abbricht.
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
@@ -1813,6 +1827,59 @@ dazukommt, und `bau-oph.py` beides in seiner Rauchprobe festhält —
 wie `bau-ereignis.py` es für `ereignisse-lesen.html` tut.
 
 ## Erledigt
+
+* **2026-11-30** · Alle elf ausgelieferten Seiten mit Regler
+  messen jetzt nach, dass keine zwei Rungen gleich heißen
+  (Aufgabe 98). Vorher tat es genau eine.
+
+  Die Ablesung war der eigentliche Teil der Arbeit, nicht die
+  Beurteilung: `doppelte_beschriftung` steht seit dem 2026-11-25 an
+  einer Stelle, aber *woher die Liste der Beschriftungen kommt*
+  stand in `bau-ereignis.py` — und damit in der einen Datei, die
+  die Regel überhaupt rief. Hätte jede der elf Seiten ihre eigene
+  Ablesung bekommen, wäre die Lage von `pruefe_handgriffe` vor dem
+  5.11. zum vierten Mal entstanden. Deshalb steht jetzt auch die
+  Ablesung an einer Stelle: `pruefwerk.REGLER_ABLESEN` liest jeden
+  Regler auf jeder der fünf Stufen ab, `pruefwerk.regler_tadel`
+  beurteilt die Tafel, und `pruefwerk.mit_dopplung` macht aus einer
+  sauberen Tafel die Gegenprobe dazu.
+
+  **Die drei gebauten Seiten** rufen die Regel in ihrer Rauchprobe
+  (`ereignisse-lesen`, `baukasten`, `mond`), jede mit der Zahl der
+  Regler, die dastehen muss, und jede mit der Gegenprobe daneben.
+  `REGLER_OFFEN` ist leer und bleibt stehen: Wer eine gebaute Seite
+  mit Regler hinzufügt und die Regel nicht ruft, findet seinen Bau
+  dort wieder. Dabei ist die Ablesung von vier auf fünf Stufen
+  gewachsen — die Seiten gehen bis Stufe 4, geprüft wurde bis 3.
+
+  **Die acht handgemachten Seiten** zeichnet `pruefe-alles.py`
+  seither selbst und hält dieselbe Regel daran. Das war der Grund,
+  warum die Aufgabe offen stand, und es ist weniger Arbeit als
+  gedacht: ein Browser, acht Seiten, dieselbe Ablesung. Die Liste
+  dazu wird **gerechnet und nicht geschrieben** — jede Seite in
+  `HANDARBEIT`, in der ein `<select` steht, gehört dazu. Eine
+  neunte fällt damit von selbst in die Prüfung.
+
+  Zwei Dinge sind beim Bauen schiefgegangen und beide sind jetzt
+  festgehalten:
+
+  * **Ohne Profil zeichnet `briefing.html` seinen Regler gar nicht
+    erst.** Die erste Fassung las dort null Regler ab und war grün,
+    weil ihr Fall nicht vorkam (`REGELN.md` 6e). Jetzt setzt die
+    Prüfung zwei erfundene Profile, und eine Tafel ohne Regler gilt
+    als Fehler und nicht als Freispruch.
+  * **Auf `herrscher.html` und `spannungskarte.html` tragen die
+    meisten Regler kein `id`.** „(ohne Kennung)" sechzehnmal nennt
+    den Fehler, aber nicht die Stelle; hilfsweise steht jetzt die
+    Position dahinter. Die eigentliche Lücke steht als Aufgabe 112
+    unten.
+
+  Nachgemessen: Heute heißt auf keiner der elf Seiten eine Rung
+  zweimal gleich. Und das heißt etwas, weil die Gegenprobe
+  dazugehört — eine absichtlich doppelte Beschriftung bricht jeden
+  der drei Bauten ab und meldet in `pruefe-alles.py` Seite, Regler
+  und Stufe. Am gezeichneten Ergebnis geprüft, denn ob zwei Werte
+  in dieselbe Klasse fallen, entscheidet die Rechnung.
 
 * **2026-11-29** · `ereignis-rechner.js` kommt aus dem Satzgeschäft
   heraus (Aufgabe 97, der erste Rechner nach den sechsundzwanzig
