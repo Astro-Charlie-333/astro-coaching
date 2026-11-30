@@ -281,3 +281,11 @@
 .st-wege-ich b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;margin-bottom:6px;}
 .st-wege-ich li>span:last-child{display:block;font-size:15.8px;line-height:1.66;}
 .st-ich .st-zitat{max-width:none;}
+
+/* So funktioniert es: drei kleine Schritte im Kopf (30.11.) */
+.st-so{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;max-width:620px;}
+@media(min-width:640px){.st-so{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.st-so li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.12);border-radius:18px;padding:12px 14px;font-size:14.5px;line-height:1.4;color:#fff;}
+.st-so-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.st-frage{text-wrap:balance;} .st-satz,.st-rolle{text-wrap:pretty;}
+.st-spoiler{display:inline-block;margin:-6px 0 18px;padding:6px 14px;border-radius:999px;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-size:14.5px;font-weight:600;transform:rotate(-1.5deg);}

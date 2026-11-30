@@ -474,6 +474,14 @@ body{background:var(--bg);}
 .st-wege-ich b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;margin-bottom:6px;}
 .st-wege-ich li>span:last-child{display:block;font-size:15.8px;line-height:1.66;}
 .st-ich .st-zitat{max-width:none;}
+
+/* So funktioniert es: drei kleine Schritte im Kopf (30.11.) */
+.st-so{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;max-width:620px;}
+@media(min-width:640px){.st-so{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.st-so li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.12);border-radius:18px;padding:12px 14px;font-size:14.5px;line-height:1.4;color:#fff;}
+.st-so-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.st-frage{text-wrap:balance;} .st-satz,.st-rolle{text-wrap:pretty;}
+.st-spoiler{display:inline-block;margin:-6px 0 18px;padding:6px 14px;border-radius:999px;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-size:14.5px;font-weight:600;transform:rotate(-1.5deg);}
 </style>
 </head><body>
 <div class="ac-leiste"><div class="ac-leiste-inner">
@@ -496,11 +504,13 @@ body{background:var(--bg);}
   <div class="st-kopf-in"><div class="st-kopf-text">
     <div class="st-wort" id="stwort"></div>
     <h1 class="st-frage" id="stfrage"></h1>
+    <p class="st-spoiler" id="stspoiler"></p>
     <p class="st-satz" id="stsatz"></p>
     <div class="st-knoepfe">
       <a class="st-kn st-kn-1" href="#sttuer">Erst mal dein Bild ansehen</a>
-      <a class="st-kn st-kn-2" href="#stabmachen">Wie das abl&auml;uft</a>
+      <a class="st-kn st-kn-2" href="#stangebot">Was ich anbiete</a>
     </div>
+    <ol class="st-so" id="stso" aria-label="So funktioniert es"></ol>
     <p class="st-rolle" id="strolle"></p>
   </div>
   <!-- Schwerkraft als Bild: eine Mitte, um die sich etwas ordnet.
@@ -645,17 +655,26 @@ body{background:var(--bg);}
 
 var S_MARKE = {
   wort: 'Schwerkraft',
-  zusatz: 'Coaching · Mandy Netta',
-  /* Die Frage, die die ganze Seite beantwortet. Sie ist zugleich die
-     Spannung im Namen: der Himmel zieht, der Boden hält. */
-  frage: 'Was ist bei dir angelegt — und was machst du am Dienstag damit?',
-  satz: 'Ich arbeite mit Menschen an dem, was sich bei ihnen immer wieder '
-      + 'gleich zuspitzt. Das Geburtsbild benutze ich dabei als Landkarte, '
-      + 'um schneller an die richtigen Fragen zu kommen — nicht, um dir zu '
-      + 'sagen, wer du bist.',
-  rolle: 'Ich bin Coachin, keine Astrologin. Der Unterschied ist nicht '
-       + 'Bescheidenheit: Eine Astrologin deutet dein Bild. Ich stelle dir '
-       + 'Fragen daraus, und was davon stimmt, entscheidest du.'
+  zusatz: 'Coaching mit Astrologie · Mandy Netta',
+  /* Mandy am 30.11.: „der Anfang oben gibt nicht wirklich preis was
+     ich mache … Es soll auch fun sein und nicht zuuuuu ernst. Ich
+     möchte Menschen ja auch Freude damit bringen sich selbst zu
+     verstehen." Darum: eine Frage, die man sich selbst schon gestellt
+     hat, und gleich danach in einem Satz, was hier passiert. */
+  frage: 'Warum tickst du eigentlich so, wie du tickst?',
+  satz: 'Ich bin Mandy, Coachin. Wir schauen uns zusammen dein '
+      + 'Geburtsbild an: wie du tickst, wo du gerade stehst und was als '
+      + 'Nächstes dran ist. Und dann machen wir daraus etwas, das du im '
+      + 'Alltag wirklich nutzen kannst. Ohne Fachchinesisch, ohne '
+      + 'Hokuspokus, gern mit Lachen.',
+  /* So funktioniert es, in drei Schritten, direkt im Kopf. */
+  spoiler: 'Spoiler: Es liegt nicht nur an deinem Sternzeichen.',
+  so: [['1', 'Du schickst mir deine Geburtsdaten'],
+       ['2', 'Ich schau mir dein Bild in Ruhe an'],
+       ['3', 'Wir reden, du gehst mit einem Plan raus']],
+  rolle: 'Ich bin Coachin, keine Astrologin und keine Wahrsagerin. Die '
+       + 'Sterne sagen dir nicht, was passiert. Sie geben uns eine Sprache, '
+       + 'um über dich zu reden, und was davon stimmt, entscheidest du.'
 };
 
 /* ── Für wen das ist ───────────────────────────────────────────
@@ -922,7 +941,11 @@ var S_EHRLICH = {
   setz('stwort', S_MARKE.wort + ' · ' + S_MARKE.zusatz);
   setz('stfrage', S_MARKE.frage);
   setz('stsatz', S_MARKE.satz);
+  setz('stspoiler', S_MARKE.spoiler);
   setz('strolle', S_MARKE.rolle);
+  html('stso', S_MARKE.so.map(function(x){
+    return '<li><span class="st-so-n">' + esc(x[0]) + '</span><span>'
+      + esc(x[1]) + '</span></li>'; }).join(''));
   setz('stfussmarke', S_MARKE.wort + ' — ' + S_MARKE.zusatz);
 
   /* ── Für wen ─────────────────────────────────────────────── */

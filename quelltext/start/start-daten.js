@@ -20,17 +20,26 @@
 
 var S_MARKE = {
   wort: 'Schwerkraft',
-  zusatz: 'Coaching · Mandy Netta',
-  /* Die Frage, die die ganze Seite beantwortet. Sie ist zugleich die
-     Spannung im Namen: der Himmel zieht, der Boden hält. */
-  frage: 'Was ist bei dir angelegt — und was machst du am Dienstag damit?',
-  satz: 'Ich arbeite mit Menschen an dem, was sich bei ihnen immer wieder '
-      + 'gleich zuspitzt. Das Geburtsbild benutze ich dabei als Landkarte, '
-      + 'um schneller an die richtigen Fragen zu kommen — nicht, um dir zu '
-      + 'sagen, wer du bist.',
-  rolle: 'Ich bin Coachin, keine Astrologin. Der Unterschied ist nicht '
-       + 'Bescheidenheit: Eine Astrologin deutet dein Bild. Ich stelle dir '
-       + 'Fragen daraus, und was davon stimmt, entscheidest du.'
+  zusatz: 'Coaching mit Astrologie · Mandy Netta',
+  /* Mandy am 30.11.: „der Anfang oben gibt nicht wirklich preis was
+     ich mache … Es soll auch fun sein und nicht zuuuuu ernst. Ich
+     möchte Menschen ja auch Freude damit bringen sich selbst zu
+     verstehen." Darum: eine Frage, die man sich selbst schon gestellt
+     hat, und gleich danach in einem Satz, was hier passiert. */
+  frage: 'Warum tickst du eigentlich so, wie du tickst?',
+  satz: 'Ich bin Mandy, Coachin. Wir schauen uns zusammen dein '
+      + 'Geburtsbild an: wie du tickst, wo du gerade stehst und was als '
+      + 'Nächstes dran ist. Und dann machen wir daraus etwas, das du im '
+      + 'Alltag wirklich nutzen kannst. Ohne Fachchinesisch, ohne '
+      + 'Hokuspokus, gern mit Lachen.',
+  /* So funktioniert es, in drei Schritten, direkt im Kopf. */
+  spoiler: 'Spoiler: Es liegt nicht nur an deinem Sternzeichen.',
+  so: [['1', 'Du schickst mir deine Geburtsdaten'],
+       ['2', 'Ich schau mir dein Bild in Ruhe an'],
+       ['3', 'Wir reden, du gehst mit einem Plan raus']],
+  rolle: 'Ich bin Coachin, keine Astrologin und keine Wahrsagerin. Die '
+       + 'Sterne sagen dir nicht, was passiert. Sie geben uns eine Sprache, '
+       + 'um über dich zu reden, und was davon stimmt, entscheidest du.'
 };
 
 /* ── Für wen das ist ───────────────────────────────────────────
