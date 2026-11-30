@@ -15,7 +15,11 @@
   setz('stwort', S_MARKE.wort + ' · ' + S_MARKE.zusatz);
   setz('stfrage', S_MARKE.frage);
   setz('stsatz', S_MARKE.satz);
+  setz('stspoiler', S_MARKE.spoiler);
   setz('strolle', S_MARKE.rolle);
+  html('stso', S_MARKE.so.map(function(x){
+    return '<li><span class="st-so-n">' + esc(x[0]) + '</span><span>'
+      + esc(x[1]) + '</span></li>'; }).join(''));
   setz('stfussmarke', S_MARKE.wort + ' — ' + S_MARKE.zusatz);
 
   /* ── Für wen ─────────────────────────────────────────────── */
