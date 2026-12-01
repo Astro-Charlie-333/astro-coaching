@@ -1114,6 +1114,27 @@ die Zahlen- und die Stufe-0-Regel daran laufen, und eine absichtlich
 eingesetzte Zahl mit Punkt auf einer handgemachten Seite den Lauf
 abbricht.
 
+### 115 · Siebenundzwanzig Rauchproben lassen die Uhr weiterlaufen
+Aufgefallen beim Erledigen von Aufgabe 114 am 2026-12-01. Der zweite
+Grund für die rote `main` war nicht der Ort, sondern die Uhr: Die
+Seite zeichnet beim Laden, die Prüfung liest eine Sekunde später.
+Fällt dazwischen eine Grenze — eine Planetenstunde, ein Tageswechsel
+um Mitternacht, das Ende eines Fensters —, widersprechen sich beide,
+ohne dass eine unrecht hat. `bau-zauber.py` stellt die Uhr seit heute
+still (`clock.setFixedTime` auf den Augenblick des Laufs); die
+übrigen Rauchproben tun es nicht, und jede, die etwas nachrechnet,
+hat dieselbe Lücke.
+
+Das ist nicht derselbe Fehler wie 114 und braucht deshalb eine eigene
+Regel: Dort führte die Prüfung einen **zweiten Ort**, hier liest sie
+zu einer **anderen Zeit**. Wer das anfasst, fängt bei den Bauten an,
+die in ihrer Rauchprobe `Date.now`, `new Date` oder `jetztJD` rufen —
+die anderen haben nichts nachzurechnen.
+**Fertig, wenn:** jede Rauchprobe, die etwas nachrechnet, ihre Uhr
+für den ganzen Lauf stillstellt, eine Prüfung in `pruefwerk` jede
+Rauchprobe ohne stillgestellte Uhr meldet, die ihre eigene Zeit
+liest, und eine absichtlich weiterlaufende Uhr den Lauf abbricht.
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
@@ -1827,6 +1848,57 @@ dazukommt, und `bau-oph.py` beides in seiner Rauchprobe festhält —
 wie `bau-ereignis.py` es für `ereignisse-lesen.html` tut.
 
 ## Erledigt
+
+* **2026-12-01** · Die Rauchprobe von `zauber.html` fragt die Seite
+  nach ihrem Ort, statt daneben mit Berlin zu rechnen (Aufgabe 114).
+  `main` war rot und eine halbe Stunde später von selbst wieder
+  grün — die Meldung lautete „mit Profil: der Stundenherrscher steht
+  nicht im Genitiv aus der Tabelle", und der Genitiv war in Ordnung.
+
+  *Diese Aufgabe stand nicht auf der Liste.* Sie kam dazu, weil die
+  Prüfung schon vor der ersten Änderung rot war: Solange sie rot ist,
+  wird nichts ausgeliefert, und jeder Pull Request wäre an derselben
+  Stelle liegen geblieben — bei einer Prüfung, die an einem Viertel
+  des Tages zuschlägt, auch jeder künftige. Aufgabe 99 stand oben und
+  bleibt oben.
+
+  Das Probeprofil wohnt in Hamburg, die Prüfung rechnete die
+  Planetenstunde mit Berlin nach. Die Planetenstunde hängt an
+  Sonnenauf- und -untergang, und die liegen rund eine Viertelstunde
+  anders. Minute für Minute über einen ganzen Tag nachgezählt:
+  **an 330 von 1440 Minuten** nennen die beiden Orte einen anderen
+  Stundenherrscher, an 19 einen anderen Tagesherrscher. Die Prüfung
+  hatte an fast einem Viertel des Tages unrecht und ging seit Wochen
+  nur durch, weil der Bau meist in den übrigen drei Vierteln lief.
+
+  Gegengeprobt wurde an den strittigen Minuten, mit stillgestellter
+  Uhr: Die Seite schreibt „Stunde der Sonne", die alte Prüfung
+  rechnet Venus und meldet einen Fehler, der keiner ist; die neue
+  trifft. Das ist der Beweis, den drei grüne Läufe nicht liefern.
+
+  Zwei Ursachen, beide behoben. Der Ort kommt jetzt aus `ort()`,
+  also von der Seite. Und die Uhr steht für den ganzen Lauf still
+  (`clock.setFixedTime` auf den Augenblick des Laufs), denn die
+  Seite zeichnet beim Laden und die Prüfung liest eine Sekunde
+  später — fiel dazwischen eine Stundengrenze, widersprachen sich
+  beide, ohne dass eine unrecht hatte. Festgehalten wird der
+  Augenblick des Laufs und kein erfundener Tag: Jeder Bautag bleibt
+  ein anderer Himmel, aber Seite und Prüfung sehen denselben.
+
+  **Die Klasse, nicht der Fall.** Der Fehler war nicht der Ort,
+  sondern dass die Prüfung eine **zweite Kopie einer Eingabe
+  führte, die die Seite schon hat** — eine Kopie driftet, und
+  welche von beiden recht hat, sagt kein Lauf.
+  `pruefwerk.ort_aus_zweiter_hand` schlägt deshalb bei jedem Aufruf
+  einer ortsabhängigen Engine-Rechnung an, dessen letzte zwei
+  Argumente Zahlen sind, mit vierzehn festen Beispielen darunter
+  (REGELN.md 6e). Geprüft wird die Form und kein Wort: Die
+  Koordinaten im Probeprofil bleiben erlaubt — ein Profil ohne Ort
+  gibt es nicht —, verboten ist die zweite Rechnung daneben.
+  `pruefe-alles.py` wendet die Regel auf **jedes** Bauskript an, denn
+  eine Regel, die nur ihr eigener Ordner ruft, ist nach der ersten
+  neuen Rauchprobe veraltet (REGELN.md Abschnitt 5). Heute ist
+  `bau-zauber.py` der einzige Fund, und er ist behoben.
 
 * **2026-11-30** · Alle elf ausgelieferten Seiten mit Regler
   messen jetzt nach, dass keine zwei Rungen gleich heißen
