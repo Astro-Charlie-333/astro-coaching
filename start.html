@@ -485,11 +485,12 @@ body{background:var(--bg);}
 
 /* Zum Bestellen (30.11.) */
 .st-prod{display:grid;gap:14px;}
-@media(min-width:860px){.st-prod{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(min-width:700px){.st-prod{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .st-p{background:#fff;border-radius:26px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;}
 .st-p:nth-child(1){box-shadow:inset 0 8px 0 var(--sk-kupfer,#F05A28);}
 .st-p:nth-child(2){box-shadow:inset 0 8px 0 var(--sk-kobalt,#1F4FD8);}
 .st-p:nth-child(3){box-shadow:inset 0 8px 0 var(--sk-kupfer-hell,#F2B33D);}
+.st-p:nth-child(4){box-shadow:inset 0 8px 0 #11897C;}
 .st-p-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;}
 .st-p-n{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-.01em;}
 .st-p-preis{font-family:var(--serif);font-weight:600;font-size:23px;color:var(--sk-kupfer,#C8441A);white-space:nowrap;}
@@ -773,7 +774,23 @@ var S_PRODUKTE = {
     dabei:['Dein Kern, dein Gefühl, wie du wirkst, Liebe und Beruf, in '
          + 'Alltagssprache',
            'Dein Geburtsbild als Grafik, alle Planeten einfach erklärt',
-           'Fragen, die dir helfen, dich im Alltag wiederzuerkennen']},
+           'Fragen, die dir helfen, dich im Alltag wiederzuerkennen'],
+    extra:'Gibt es auch für dein Kind, gern beides zusammen.'},
+   /* Mandy am 1.12.: das eigene Kind als eigenes Angebot. Rahmen wie
+      am 30.11. besprochen: verstehen statt festlegen, keine Prognosen. */
+   {n:'Dein Kind', preis:'49 €', kurz:'Wie dein Kind tickt',
+    dabei:['Was dein Kind braucht, um sich sicher und verstanden zu fühlen',
+           'Sein Temperament, seine Stärken, wie es lernt und spielt',
+           'Ideen, wie du es im Alltag gut begleitest'],
+    extra:'Ohne Etiketten und ohne Vorhersagen: Es geht ums Verstehen, '
+         + 'nicht ums Festlegen. Auch schön als Geschenk für Eltern.',
+    mail:['Hallo Mandy,', '', 'ich möchte bestellen: {n} ({preis})', '',
+          'Mein Name:', 'Name und Alter des Kindes:',
+          'Geburtsdatum des Kindes:',
+          'Geburtszeit (so genau wie möglich, steht oft in der Geburtsurkunde):',
+          'Geburtsort:',
+          'Ein, zwei Sätze zum Kind (was es mag, was dich gerade beschäftigt):',
+          '', 'Als Geschenk? ja / nein', '', 'Liebe Grüße']},
    {n:'Dein Jahr 2027', preis:'89 €', kurz:'Dein Jahr, Monat für Monat',
     dabei:['Dein Dezember und das ganze Jahr 2027, mit den Höhepunkten',
            'Die großen Themen: Beruf, Liebe, Familie, Energie',
@@ -785,7 +802,7 @@ var S_PRODUKTE = {
            'Eure gemeinsamen Themen und was euch stärkt',
            'Für Paare, Freundinnen oder Familie'],
     extra:'Ich brauche die Daten von beiden, und beide sollten '
-         + 'einverstanden sein.'}],
+         + 'einverstanden sein.', zwei:true}],
   knopf: 'Per Mail bestellen',
   ablauf: [['1', 'Es öffnet sich eine Mail mit allen Feldern'],
            ['2', 'Ich schicke dir eine Bestätigung und den Bezahllink'],
@@ -1049,10 +1066,10 @@ var S_EHRLICH = {
   /* ── Zum Bestellen ───────────────────────────────────────── */
   setz('stbtitel', S_PRODUKTE.titel);
   setz('stbsatz', S_PRODUKTE.satz);
-  function mailLink(p, zwei){
-    var zeilen = S_PRODUKTE.mail.map(function(z){
+  function mailLink(p){
+    var zeilen = (p.mail || S_PRODUKTE.mail).map(function(z){
       return z.replace('{n}', p.n).replace('{preis}', p.preis); });
-    if (zwei) zeilen = zeilen.slice(0, 9).concat(S_PRODUKTE.mailZwei, zeilen.slice(9));
+    if (p.zwei) zeilen = zeilen.slice(0, 9).concat(S_PRODUKTE.mailZwei, zeilen.slice(9));
     return 'mailto:' + S_KONTAKT.mail + '?subject='
       + encodeURIComponent(S_PRODUKTE.betreff + p.n)
       + '&body=' + encodeURIComponent(zeilen.join('\n'));
@@ -1065,7 +1082,7 @@ var S_EHRLICH = {
       + '<ul class="st-a-l">' + p.dabei.map(function(d){
           return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>'
       + (p.extra ? '<p class="st-p-extra">' + esc(p.extra) + '</p>' : '')
-      + '<a class="st-p-kn" href="' + esc(mailLink(p, i === 2)) + '">'
+      + '<a class="st-p-kn" href="' + esc(mailLink(p)) + '">'
       + esc(S_PRODUKTE.knopf) + '</a></div>';
   }).join(''));
   html('stbablauf', S_PRODUKTE.ablauf.map(function(x){

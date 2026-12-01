@@ -108,7 +108,23 @@ var S_PRODUKTE = {
     dabei:['Dein Kern, dein Gefühl, wie du wirkst, Liebe und Beruf, in '
          + 'Alltagssprache',
            'Dein Geburtsbild als Grafik, alle Planeten einfach erklärt',
-           'Fragen, die dir helfen, dich im Alltag wiederzuerkennen']},
+           'Fragen, die dir helfen, dich im Alltag wiederzuerkennen'],
+    extra:'Gibt es auch für dein Kind, gern beides zusammen.'},
+   /* Mandy am 1.12.: das eigene Kind als eigenes Angebot. Rahmen wie
+      am 30.11. besprochen: verstehen statt festlegen, keine Prognosen. */
+   {n:'Dein Kind', preis:'49 €', kurz:'Wie dein Kind tickt',
+    dabei:['Was dein Kind braucht, um sich sicher und verstanden zu fühlen',
+           'Sein Temperament, seine Stärken, wie es lernt und spielt',
+           'Ideen, wie du es im Alltag gut begleitest'],
+    extra:'Ohne Etiketten und ohne Vorhersagen: Es geht ums Verstehen, '
+         + 'nicht ums Festlegen. Auch schön als Geschenk für Eltern.',
+    mail:['Hallo Mandy,', '', 'ich möchte bestellen: {n} ({preis})', '',
+          'Mein Name:', 'Name und Alter des Kindes:',
+          'Geburtsdatum des Kindes:',
+          'Geburtszeit (so genau wie möglich, steht oft in der Geburtsurkunde):',
+          'Geburtsort:',
+          'Ein, zwei Sätze zum Kind (was es mag, was dich gerade beschäftigt):',
+          '', 'Als Geschenk? ja / nein', '', 'Liebe Grüße']},
    {n:'Dein Jahr 2027', preis:'89 €', kurz:'Dein Jahr, Monat für Monat',
     dabei:['Dein Dezember und das ganze Jahr 2027, mit den Höhepunkten',
            'Die großen Themen: Beruf, Liebe, Familie, Energie',
@@ -120,7 +136,7 @@ var S_PRODUKTE = {
            'Eure gemeinsamen Themen und was euch stärkt',
            'Für Paare, Freundinnen oder Familie'],
     extra:'Ich brauche die Daten von beiden, und beide sollten '
-         + 'einverstanden sein.'}],
+         + 'einverstanden sein.', zwei:true}],
   knopf: 'Per Mail bestellen',
   ablauf: [['1', 'Es öffnet sich eine Mail mit allen Feldern'],
            ['2', 'Ich schicke dir eine Bestätigung und den Bezahllink'],
