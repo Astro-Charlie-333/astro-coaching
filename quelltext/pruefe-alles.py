@@ -1617,6 +1617,29 @@ if not neu_gross and not weg_gross and gross_fassungen == [_GROSS_STELLE]:
     print(f'  eine Stelle, an der ein Satz groß anfängt'
           f' — noch {len(GROSS_OFFEN)} Dateien mit eigener Fassung')
 
+# ── Keine Rauchprobe führt ihren eigenen Ort (Aufgabe 114) ───────
+# Am 2026-12-01 war `main` rot und eine halbe Stunde später von
+# selbst wieder grün: `bau-zauber.py` rechnete die Planetenstunde
+# mit Berlin nach, während das Probeprofil in Hamburg wohnt. An 330
+# von 1440 Minuten des Tages nennen die beiden Orte einen anderen
+# Stundenherrscher — so oft hatte die Prüfung unrecht, und sie ging
+# nur durch, weil der Bau meist in den anderen Minuten lief.
+#
+# Die Regel steht als `pruefwerk.ort_aus_zweiter_hand` mit festen
+# Beispielen darunter. Hier wird sie auf **jedes** Bauskript
+# angewandt, denn eine Regel, die nur ihr eigener Ordner ruft, ist
+# nach der ersten neuen Rauchprobe veraltet (REGELN.md Abschnitt 5).
+ort_zweiter_hand = []
+for b in sorted(hier.glob('*/bau-*.py')) + sorted(hier.glob('*/mach-*.py')):
+    ort_zweiter_hand += pruefwerk.pruefe_ort_aus_zweiter_hand(
+        b.read_text(encoding='utf-8'), b.relative_to(hier).as_posix())
+if ort_zweiter_hand:
+    for _z in ort_zweiter_hand[:6]:
+        print('  ' + _z)
+    fehlgeschlagen.append('eine Rauchprobe rechnet den Ort aus zweiter Hand')
+else:
+    print('  keine Rauchprobe rechnet mit einem Ort, den die Seite nicht hat')
+
 # ── Wer eine Seite zeichnet, liest ihre Zahlen nach (Aufgabe 65) ──
 # `pruefwerk.pruefe_dezimalpunkte` gibt es seit dem 2026-11-26, und
 # sie fängt eine Fehlerklasse, die kein Blick in den Quelltext findet:

@@ -837,6 +837,143 @@ assert roh_hinter_artikel('der Tag des Mondes', '', 'des Mondes') == []
 
 
 # ═══════════════════════════════════════════════════════════════
+#  Eine Rauchprobe fragt die Seite nach ihrem Ort
+#
+#  Am 2026-12-01 war `main` rot, ohne dass sich ein Commit geändert
+#  hatte — und eine halbe Stunde später war sie von selbst wieder
+#  grün. Die Meldung:
+#
+#      FEHLER: mit Profil: der Stundenherrscher steht nicht im
+#              Genitiv aus der Tabelle
+#
+#  Die Rauchprobe in `bau-zauber.py` las den Text der Seite und
+#  rechnete die Planetenstunde daneben selbst nach:
+#
+#      AC_HIMMEL.planetenStunde(jd, 52.52, 13.405)   /* Berlin */
+#
+#  Das Probeprofil wohnt aber in Hamburg (`wlat`/`wlon`), und die
+#  Seite rechnet über `ort()` mit dem Wohnort. Zwei Orte, zwei
+#  Rechnungen: Die Planetenstunde hängt an Sonnenauf- und
+#  -untergang, und die liegen in Hamburg rund eine Viertelstunde
+#  anders. Nachgezählt über einen ganzen Tag, Minute für Minute:
+#  **an 330 von 1440 Minuten** nennen Berlin und Hamburg einen
+#  anderen Stundenherrscher, an 19 einen anderen Tagesherrscher.
+#  Die Prüfung hatte also an fast einem Viertel des Tages unrecht
+#  und ging nur durch, weil der Bau meist in den anderen drei
+#  Vierteln lief.
+#
+#  Das ist nicht der Genitiv-Fehler, den sie melden wollte, sondern
+#  dieselbe Klasse wie `_datum_ohne_jahr` (REGELN.md 6e): eine
+#  Prüfung, deren Eingabe sich mit der Uhr ändert. Nur sitzt der
+#  Fehler hier eine Stufe tiefer — **die Prüfung führte eine zweite
+#  Kopie einer Eingabe, die die Seite schon hat.** Eine Kopie
+#  driftet; welche von beiden recht hat, sagt kein Lauf.
+#
+#  Daraus die Regel:
+#
+#  > Wer in einer Rauchprobe nachrechnet, was die Seite gezeichnet
+#  > hat, nimmt die Eingaben **von der Seite** — nicht aus zweiter
+#  > Hand. Der Ort kommt aus `ort()`, nicht aus zwei Zahlen.
+#
+#  Geprüft wird die Form und kein Wort (REGELN.md 6e, Punkt 1): ein
+#  Aufruf einer ortsabhängigen Engine-Rechnung, dessen letzte zwei
+#  Argumente Zahlen sind. Die Koordinaten **im Probeprofil** bleiben
+#  erlaubt und müssen es bleiben — ein Profil ohne Ort gibt es nicht.
+#  Verboten ist nur die zweite Rechnung daneben.
+#
+#  Ortsabhängig ist, was in `rituale/himmel.js` `(jd, lat, lon)`
+#  nimmt. Kommt dort eine Rechnung dazu, gehört sie in diese Liste.
+ORTSRECHNUNGEN = ('sonnenZeiten', 'planetenStunde', 'stundenTabelle')
+
+_ORT_RUF = re.compile(r'\b(?:AC_HIMMEL\s*\.\s*)?('
+                      + '|'.join(ORTSRECHNUNGEN) + r')\s*\(')
+_ORT_ZAHL = re.compile(r'^-?\d+(?:[.,]\d+)?$')
+
+
+def _argumente(code, ab):
+    """Die Argumente eines Aufrufs, der bei `ab` mit „(" anfängt, auf
+    oberster Ebene an den Kommas getrennt — oder None, wenn die
+    Klammer nicht aufgeht."""
+    tiefe, teil, args = 0, [], []
+    for i in range(ab, len(code)):
+        z = code[i]
+        if z in '([{':
+            tiefe += 1
+            if tiefe == 1:
+                continue
+        elif z in ')]}':
+            tiefe -= 1
+            if tiefe == 0:
+                args.append(''.join(teil))
+                return args
+        elif z == ',' and tiefe == 1:
+            args.append(''.join(teil))
+            teil = []
+            continue
+        if tiefe >= 1:
+            teil.append(z)
+    return None
+
+
+def ort_aus_zweiter_hand(code):
+    """Jede ortsabhängige Rechnung, die ihren Ort als zwei Zahlen
+    mitbekommt, als (Zeile, Fund). Python-Kommentare und
+    JS-Kommentare zählen nicht mit: dort darf die Regel erklärt
+    werden."""
+    code = nur_code(re.sub(r'(?m)^[ \t]*#.*$', ' ', code))
+    fund = []
+    for m in _ORT_RUF.finditer(code):
+        args = _argumente(code, m.end() - 1)
+        if not args or len(args) < 3:
+            continue
+        if all(_ORT_ZAHL.match(a.strip()) for a in args[-2:]):
+            fund.append((code.count('\n', 0, m.start()) + 1,
+                         m.group(1) + '(…, ' + ', '.join(
+                             a.strip() for a in args[-2:]) + ')'))
+    return fund
+
+
+def pruefe_ort_aus_zweiter_hand(code, datei):
+    """Bricht ab, sobald `datei` eine ortsabhängige Rechnung mit
+    festen Koordinaten ruft."""
+    return [f'fester Ort in {datei} (Zeile {z}): „{f}" — eine '
+            'Rauchprobe nimmt den Ort von der Seite (ort()) und '
+            'rechnet ihn nicht aus zweiter Hand nach; sonst driften '
+            'Seite und Prüfung auseinander (REGELN.md 6e)'
+            for z, f in ort_aus_zweiter_hand(code)]
+
+
+# ── Die festen Beispiele (REGELN.md 6e) ────────────────────────
+# Was anschlagen muss — der Fall vom 2026-12-01 in seinen
+# Schreibweisen, auch mit einer Klammer im ersten Argument.
+for _c in ["AC_HIMMEL.planetenStunde(Date.now()/86400000+2440587.5,52.52,13.405)",
+           "AC_HIMMEL.planetenStunde(jd, 52.52, 13.405)",
+           "planetenStunde(jd,52.52,13.405)",
+           "AC_HIMMEL.sonnenZeiten(jd, 53.55, 9.99)",
+           "AC_HIMMEL.stundenTabelle(jetztJD(), -33.87, 151.21)",
+           "const st = AC_HIMMEL . planetenStunde ( jd , 52.52 , 13.405 ) ;"]:
+    assert ort_aus_zweiter_hand(_c), f'müsste anschlagen: {_c}'
+# Was durchgehen muss. Der Ort von der Seite ist der richtige Weg,
+# und die Koordinaten im Probeprofil sind keine zweite Rechnung.
+for _c in ["AC_HIMMEL.planetenStunde(jd, O.lat, O.lon)",
+           "AC_HIMMEL.planetenStunde(jd, ort().lat, ort().lon)",
+           "const o=ort(); AC_HIMMEL.sonnenZeiten(jd,o.lat,o.lon)",
+           "{id:'p1',y:1994,lat:52.52,lon:13.405,wlat:53.55,wlon:9.99}",
+           "AC_HIMMEL.ohneLauf(jd)",
+           "lon('Mond', jd)",
+           "   # AC_HIMMEL.planetenStunde(jd, 52.52, 13.405) stand hier",
+           "/* planetenStunde(jd,52.52,13.405) bis zum 2026-12-01 */",
+           "AC_HIMMEL.planetenStunde(jd)",
+           ""]:
+    assert not ort_aus_zweiter_hand(_c), \
+        f'müsste durchgehen: {_c} → {ort_aus_zweiter_hand(_c)}'
+# Und die Meldung nennt den Weg, der statt dessen gilt.
+assert 'ort()' in pruefe_ort_aus_zweiter_hand(
+    "AC_HIMMEL.planetenStunde(jd, 52.52, 13.405)", 'bau-x.py')[0]
+del _c
+
+
+# ═══════════════════════════════════════════════════════════════
 #  Zwei Optionen eines Reglers heißen nicht gleich
 #
 #  Gefunden am 2026-11-25 auf `ereignisse-lesen.html`. Der Regler

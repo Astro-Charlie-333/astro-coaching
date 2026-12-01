@@ -278,6 +278,15 @@ rauch = r'''
 const {chromium}=require('playwright');
 (async()=>{
 const f=[], beugung=[]; const b=await chromium.launch();
+/* Die Uhr steht für den ganzen Lauf still. Die Seite zeichnet beim
+   Laden, die Prüfung liest eine Sekunde später — fällt dazwischen
+   eine Planetenstundengrenze, nennen beide einen anderen Herrscher,
+   und keine von beiden hat unrecht. Festgehalten wird der Augenblick
+   des Laufs und kein erfundener Tag: So bleibt jeder Bautag ein
+   anderer Himmel, aber Seite und Prüfung sehen denselben. */
+const standBild=new Date();
+const neuerRaum=async()=>{ const c=await b.newContext({viewport:{width:390,height:844}});
+  await c.clock.setFixedTime(standBild); return c; };
 const schau=async(pg,wo)=>{
   const a=await pg.evaluate(()=>({
     jetzt:document.getElementById('jetztbox').textContent.trim().length,
@@ -306,9 +315,16 @@ const schau=async(pg,wo)=>{
   if(roh.length) f.push(wo+': ungefüllte Lücke auf der Seite: '+roh.slice(0,4).join(' '));
   if(/undefined|NaN/.test(a.text)) f.push(wo+': „undefined" oder „NaN" steht auf der Seite');
   /* Und die Form, die am Planeten hängt, kommt aus der Tabelle:
-     „der Tag des Sonne" stand hier drei Tage in der Woche. */
-  const g=await pg.evaluate(()=>{ const st=AC_HIMMEL.planetenStunde(
-      Date.now()/86400000+2440587.5,52.52,13.405);
+     „der Tag des Sonne" stand hier drei Tage in der Woche.
+
+     Der Ort kommt aus `ort()` — also von der Seite und nicht aus
+     zweiter Hand. Bis zum 2026-12-01 stand hier Berlin fest,
+     während das Probeprofil in Hamburg wohnt; an 330 von 1440
+     Minuten des Tages nennen die beiden Orte einen anderen
+     Stundenherrscher, und so oft hatte diese Prüfung unrecht.
+     Die Regel dazu steht als `pruefwerk.ort_aus_zweiter_hand`. */
+  const g=await pg.evaluate(()=>{ const O=ort();
+    const st=AC_HIMMEL.planetenStunde(jetztJD(),O.lat,O.lon);
     if(st.polar) return null;
     return {tag:ZT_T.gen[st.tagesherr], std:ZT_T.gen[st.herr],
             roh:st.tagesherr, t:document.getElementById('jetztbox').innerText}; });
@@ -332,7 +348,7 @@ const schau=async(pg,wo)=>{
 };
 
 /* A · ohne Profil */
-const c1=await b.newContext({viewport:{width:390,height:844}});
+const c1=await neuerRaum();
 const p=await c1.newPage(); p.on('pageerror',e=>f.push('Skriptfehler ohne Profil: '+String(e.message).slice(0,160)));
 await p.goto('file://ZIEL'); await p.waitForTimeout(700);
 const a1=await schau(p,'ohne Profil');
@@ -352,7 +368,7 @@ const gefiltert=await p.evaluate(()=>document.querySelectorAll('#steine .st-k').
 if(!(gefiltert>0&&gefiltert<vollZahl)) f.push('der Steinfilter filtert nicht');
 
 /* B · mit erfundenem Profil */
-const c2=await b.newContext({viewport:{width:390,height:844}});
+const c2=await neuerRaum();
 await c2.addInitScript(()=>{ localStorage.setItem('ac_profile_v1',JSON.stringify({v:1,eigen:'p1',aktiv:'p1',zeigeNamen:true,liste:[
   {id:'p1',name:'Probe Zauber',alias:'',y:1994,mo:3,d:9,h:11,mi:24,tz:1,lat:52.52,lon:13.405,ort:'Berlin',
    wlat:53.55,wlon:9.99,wort:'Hamburg',eigen:true,readings:[]}]})); });
