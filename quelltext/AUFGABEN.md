@@ -1135,6 +1135,33 @@ für den ganzen Lauf stillstellt, eine Prüfung in `pruefwerk` jede
 Rauchprobe ohne stillgestellte Uhr meldet, die ihre eigene Zeit
 liest, und eine absichtlich weiterlaufende Uhr den Lauf abbricht.
 
+### 116 · Im Rad von `haeuser-karte.html` hat die Mitte keinen Namen
+Aus dem Gestaltungsdurchgang vom 2026-12-01 (Befund 01.12-1) zu
+`haeuser-karte.html` — die Seite, die Abschnitt 5 der `GESTALTERIN.md`
+als `karte.html` führt. Das Rad zeichnet 57 Textstellen. Zeichenband und
+Hausband tragen je Feld zwei davon, Glyph oder Ziffer in 17 bzw. 21
+Pixeln und darunter das Wort in 10,5 Pixeln („♉︎ Stier", „10 Beruf").
+Die Mitte trägt je Haus genau eine: fünf `text`-Elemente mit Klasse
+`kk-pl` in 21 Pixeln, die zusammen zehn Glyphen halten (`♃♇`, `♅♆`,
+`☽☿`, `☉♂♄`, `♀`). Planetennamen im Bild: null von zehn, bei 390 wie bei
+1.280 Pixeln. Die Legende `.kk-legende` erklärt stattdessen Feuer, Erde,
+Luft und Wasser — die Farben des einzigen Bandes, das schon beschriftet
+ist — und steht bei Pixel 1.008 außerhalb von `.kk-radbox`, also
+außerhalb des Ausschnitts, den jemand fotografiert. Die Namen sind
+vorhanden: `PN` in `karte-app.js` Zeile 26 führt alle zehn, und unter
+„Hier steht etwas" stehen sie beim Antippen ausgeschrieben.
+**Fertig, wenn:** im gezeichneten `haeuser-karte.html` bei 390 und bei
+1.280 Pixeln jeder Planet, der im Rad ein Glyph bekommt, im selben
+Rahmen auch seinen Namen aus `PN` trägt — als zweite Zeile unter
+`kk-pl`, wo ein Haus nur einen Bewohner hat, sonst über die Legende, die
+dafür in `.kk-radbox` umzieht —, und `bau-karte.py` nach der goldenen
+Regel aus `REGELN.md` Abschnitt 5 am gezeichneten Ergebnis abbricht,
+sobald im Rahmen ein Planetenglyph ohne den zugehörigen Namen steht.
+Gemessen am gezeichneten SVG, nicht am Quelltext, und nach Abschnitt 6e
+gegen feste erfundene Profile gehalten, deren Besetzung bekannt ist —
+eines mit einem Haus voller drei Planeten, eines mit einem einzelnen —,
+weil die Bewohner je Geburtsbild andere sind.
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
