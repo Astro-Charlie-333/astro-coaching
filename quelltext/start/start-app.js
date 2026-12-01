@@ -42,10 +42,10 @@
   /* ── Zum Bestellen ───────────────────────────────────────── */
   setz('stbtitel', S_PRODUKTE.titel);
   setz('stbsatz', S_PRODUKTE.satz);
-  function mailLink(p, zwei){
-    var zeilen = S_PRODUKTE.mail.map(function(z){
+  function mailLink(p){
+    var zeilen = (p.mail || S_PRODUKTE.mail).map(function(z){
       return z.replace('{n}', p.n).replace('{preis}', p.preis); });
-    if (zwei) zeilen = zeilen.slice(0, 9).concat(S_PRODUKTE.mailZwei, zeilen.slice(9));
+    if (p.zwei) zeilen = zeilen.slice(0, 9).concat(S_PRODUKTE.mailZwei, zeilen.slice(9));
     return 'mailto:' + S_KONTAKT.mail + '?subject='
       + encodeURIComponent(S_PRODUKTE.betreff + p.n)
       + '&body=' + encodeURIComponent(zeilen.join('\n'));
@@ -58,7 +58,7 @@
       + '<ul class="st-a-l">' + p.dabei.map(function(d){
           return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>'
       + (p.extra ? '<p class="st-p-extra">' + esc(p.extra) + '</p>' : '')
-      + '<a class="st-p-kn" href="' + esc(mailLink(p, i === 2)) + '">'
+      + '<a class="st-p-kn" href="' + esc(mailLink(p)) + '">'
       + esc(S_PRODUKTE.knopf) + '</a></div>';
   }).join(''));
   html('stbablauf', S_PRODUKTE.ablauf.map(function(x){
