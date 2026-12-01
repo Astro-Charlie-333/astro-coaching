@@ -1398,3 +1398,167 @@ Wort „neunte": Der Bau bricht ab, sobald im gezeichneten Text eine
 Häufigkeit steht, die nicht aus `zAnteil()` stammt — und ebenso, sobald
 die Seite eine Angabe, die sie rechnen kann, nur hinter `data-ab="4"`
 führt.
+
+
+### 01.12.2026 · `haeuser-karte.html` — die Karte
+
+Abschnitt 5 führt sie als `karte.html`; gebaut wird sie aus
+`quelltext/karte/` nach `haeuser-karte.html`.
+
+Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
+erfundenen Profil (09.03.1994, 11:24, Berlin). Seitenhöhe bei 390:
+4.190 Pixel, bei 1.280: 3.240 — und zwar auf beiden Stufen dieselbe
+Zahl, Wort für Wort derselbe Text. Keine Fehler in der Konsole, nichts
+läuft über den Rand. Dieselbe Einschränkung wie seit dem 06.11.: In
+dieser Umgebung sind die Schriften von Google gesperrt, die Seite
+zeichnet mit Ersatzschriften. Beurteilt wurden Hierarchie, Größen,
+Abstände und Reihenfolge — nicht das Schriftbild.
+
+Was trägt: „Dasselbe Zeichen, zwei verschiedene Häuser" ist eine Idee,
+die auf keiner anderen Seite der Plattform steht. Man wählt ein Zeichen,
+wählt zwei Häuser, und liest denselben Satz zweimal: „Du brauchst für
+deinen Umgang mit Geld und Wert lange" gegen „Du brauchst für deine
+Gruppen lange" — und darunter trennt sich, was sich trennen soll
+(`ZUHAUSE` gegen `REIBUNG`). Das ist in einer Bedienung erklärt, was
+sonst zwei Seiten Text braucht. Und was beim Antippen eines Hauses
+aufklappt, hält den Stimmen-Test mühelos: „Die Frage, die es aufmacht:
+Woran glaube ich, ohne es beweisen zu können?" und „Der Haken dabei: Du
+verlierst hier die Linie zwischen dir und den anderen" sind Sätze, die
+ein Mensch geschrieben hat. Bei 1.280 Pixeln ist die Matrix „Welcher
+Planet in welchem Haus" das beste Stück der Seite: zehn Zeilen, zwölf
+Spalten, elf rosa Felder, und man sieht in zwei Sekunden, dass bei
+diesem Menschen alles zwischen Haus 5 und Haus 10 hängt und die erste
+Hälfte des Kreises leer ist.
+
+Zwei Beobachtungen, die hier keinen Befund ergeben, weil sie der
+Prüferin gehören und sie sie schärfer stellen kann. Erstens: Die Seite
+hat keine `#nivleiste`, kein `data-ab` und kein `ac-tech` — die Stufe
+lässt sich hier nicht einstellen, und was auf Stufe 0 steht, steht auch
+auf Stufe 4. Sichtbar ist dabei unter anderem „Zwischen diesem Zeichen
+und dem natürlichen Zeichen dieses Hauses liegt ein Quadrat",
+„Sonne 18°37′ Fische", „Whole-Sign-System", „klassische Herrscher" und
+„Herrscher und Dispositoren". Zweitens: Ein Abschnitt „Was das taugt —
+und was nicht" fehlt; die Fußzeile nennt das Haussystem, aber nicht,
+was die Methode nicht kann.
+
+Die beiden Befunde handeln von den zwei Bildern dieser Seite. Beide
+zeigen auf dem Telefon nicht, was der Satz darüber verspricht.
+
+#### 01.12-1 · Von den drei Dingen im Titel bekommt eines im Bild keinen Namen
+
+**Zitat:** Über dem Rad steht, 16 Pixel: **„Außen das Zeichen, innen
+der Bereich, in der Mitte die Planeten, die dort stehen."** Im Rad
+selbst, bei 390 Pixeln 326 mal 326 groß, stehen 57 Textstellen. Das
+Zeichenband trägt je Feld zwei: das Glyph in 17 Pixeln und darunter
+**„Widder"**, **„Stier"**, **„Zwillinge"** in 10,5 Pixeln. Das Hausband
+trägt je Feld zwei: die Ziffer in 21 Pixeln und darunter **„Beruf"**,
+**„Tiefe"**, **„Rückzug"** in 10,5 Pixeln. Die Mitte trägt je Haus
+**eine**: fünf Textstellen in 21 Pixeln, die zusammen zehn Glyphen
+halten — `♃♇`, `♅♆`, `☽☿`, `☉♂♄`, `♀`. Kein einziger Planetenname steht
+im Bild, bei keiner Breite und auf keiner Stufe; nachgezählt sind es
+null von zehn. Die Legende darunter, 13 Pixel hoch bei Pixel 1.008,
+erklärt **„Feuer · Erde · Luft · Wasser"** — also die Farben des
+Bandes, das als einziges schon beschriftet ist. Die einzigen
+Buchstaben in der Mitte sind **„AC"** und **„MC"**, 10 Pixel, in
+Orange.
+
+**Kosten:** Der Screenshot-Test, und zwar am einzigen Gegenstand dieser
+Seite, der ihn bestehen kann. Das Rad ist rund, passt in einen
+Bildschirm, steht schon bei Pixel 654 und sagt etwas über sie — von
+hier wird das Bild gemacht. Bei der Freundin kommen dann zwölf
+Lebensbereiche in Alltagsdeutsch an, zwölf Zeichen in Alltagsdeutsch,
+und elf rote Marken in der Mitte, die sie nicht lesen kann. Ausgerechnet
+die Mitte ist die Schicht, die nur dieser einen Frau gehört: Die zwölf
+Hausnamen sind bei jedem Menschen dieselben, das Zeichenband dreht sich
+nur, die Planeten stehen bei jeder woanders. Die Seite beschriftet also
+das Allgemeine und lässt das Persönliche unbenannt.
+
+Dazu kommt, was `PRODUKT.md` Abschnitt 2 über die Herkunft dieser
+Zielgruppe festhält: Sie bringt ein Vokabular mit, und das Vokabular
+besteht aus **Wörtern** — „mein Mars in …", „Saturn Return". Co-Star
+und The Pattern schreiben „Mars", nicht `♂`. `♅`, `♆`, `♇` und `♄` sind
+nach der Tabelle in `REGELN.md` Abschnitt 2a kein Name, unter dem
+jemand die Sache kennt, sondern Maschinenraum. Die Umkehrung macht es
+sichtbar: Das Einzige, was in der Mitte ausgeschrieben steht, sind die
+zwei Abkürzungen, nach denen niemand gesucht hat.
+
+Und die Namen sind da. Tippt man ein Haus an, stehen sie unter „Hier
+steht etwas": „Sonne 18°37′ Fische — Du brauchst Sinn und Horizont."
+`PN` in `karte-app.js` Zeile 26 führt alle zehn. Sie schaffen es nur
+nicht ins Bild — also nicht dorthin, wo die Seite ihren Titel einlöst:
+„Häuser, Zeichen, Planeten."
+
+**Vorschlag:** Die Mitte bekommt, was die beiden Bänder schon haben —
+den Namen unter dem Zeichen. Wo ein einzelner Planet in einem Haus
+steht, passt er in dieselben 10,5 Pixel, in denen „Beruf" und „Stier"
+stehen; `karte-app.js` setzt ihn als zweite `text`-Zeile unter
+`kk-pl`, so wie `kk-zn` unter `kk-zg` und `kk-hk` unter `kk-hn` steht.
+Wo zwei oder drei zusammenstehen, reicht das Feld nicht, und dafür zieht
+die Legende um: `.kk-legende` wandert aus dem Fließtext **in**
+`.kk-radbox`, also in den Rahmen, der fotografiert wird — dieselbe
+Lehre wie am 03.11. bei „Auf einen Blick" —, und bekommt unter der
+Elementzeile eine zweite Zeile aus den Namen, die das Rad ohnehin schon
+gruppiert: „5 Ausdruck: Jupiter, Pluto · 7 Gegenüber: Uranus, Neptun ·
+8 Tiefe: Mond, Merkur · 9 Sinn: Sonne, Mars, Saturn · 10 Beruf: Venus".
+Gebaut aus `PN` und `bewohner(h)`, dieselbe Schrift, dieselbe Farbe,
+keine neue Fläche. Wird der Platz im Rahmen dabei knapp, geben die
+beiden Zehn-Pixel-Marken `AC` und `MC` ihn als Erste her: Den
+Aszendenten nennt dieselbe Seite 277 Pixel weiter oben ohnehin im
+Klartext („Dein Chart: Teska Vohwinkel · Aszendent Krebs").
+
+#### 01.12-2 · Die beste Karte der Seite beginnt auf dem Telefon mit vierzig leeren Feldern
+
+**Zitat:** Über der Matrix steht, 16 Pixel: **„Alle hundertzwanzig
+Kombinationen. Deine eigenen sind markiert — und du siehst sofort,
+welche Bereiche bei dir besetzt sind und welche leer."** Eine Zeile
+darunter, kleiner: **„Auf schmalen Bildschirmen seitlich schiebbar."**
+
+Bei 390 Pixeln ist die Tabelle 720 Pixel breit und steht in einem
+Kasten von 354 — sichtbar ist also knapp die Hälfte, und zwar beim
+Laden immer dieselbe: die Spalten 1 Auftreten, 2 Wert, 3 Sprache,
+4 Herkunft und 33 der 62 Pixel von 5 Ausdruck. Die zehn Marken dieses
+Profils liegen in den Häusern 5, 7, 8, 9 und 10. **Acht von zehn stehen
+vollständig außerhalb des Ausschnitts**; die beiden übrigen, Jupiter
+und Pluto in Haus 5, sitzen mit ihren Zeichen genau auf der Schnittkante
+bei 354 Pixeln. Was sie beim ersten Hinsehen bekommt, sind vierzig
+vollständig leere Kästchen auf 500 Pixeln Höhe. Bei 1.280 Pixeln steht
+dieselbe Tabelle vollständig und ohne Schieben da.
+
+**Kosten:** Der Screenshot-Test und der Kauf-Test, beide an derselben
+Stelle, und beide nur auf dem Telefon — also dort, wo es zählt. Der
+Satz verspricht „du siehst sofort, welche Bereiche bei dir besetzt sind
+und welche leer", und genau das ist auf dem Telefon das Einzige, was
+nicht geht: Sie sieht vier leere Spalten und weiß nicht, ob das ihr
+Chart ist oder der Anfang einer Tabelle. Dass die Seite den Mangel
+selbst ankündigt — „Auf schmalen Bildschirmen seitlich schiebbar" —
+macht es nicht besser, sondern benennt ihn: Ein Hinweis auf eine
+Bedienung ist keine Gestaltung, und wer wischen muss, um zu erfahren,
+ob überhaupt etwas da ist, wischt nicht.
+
+Teurer ist, was dabei verloren geht. Diese Matrix ist bei 1.280 Pixeln
+das Beste auf der Seite, weil sie etwas zeigt, was weder Co-Star noch
+The Pattern zeigen: nicht nur, wo etwas steht, sondern wie viel
+**nicht** besetzt ist. „Von den zwölf Häusern sind bei fast jedem
+Menschen die Hälfte leer, und sie sind trotzdem nicht ohne Aussage"
+steht zwei Absätze weiter als Text da — als Bild steht es in dieser
+Tabelle, und auf dem Telefon sieht man vom Bild die leere Hälfte ohne
+die volle. Dazu kommt die Stelle im Seitenverlauf: Die Matrix beginnt
+bei Pixel 2.680 von 4.190, also nach knapp zwei Dritteln. Wer bis
+dorthin gescrollt hat, hat sich das verdient; er bekommt vierzig weiße
+Kästchen.
+
+**Vorschlag:** Die Tabelle wird auf schmalen Bildschirmen gekippt.
+Häuser nach unten, Planeten nach rechts: zwölf Zeilen mit „9 · Sinn" im
+Zeilenkopf, in derselben Form aus Ziffer und Alltagswort, die das Rad
+zwei Bildschirme weiter oben schon benutzt, und zehn Spalten, die nur ein
+Zeichen tragen müssen. Nachgemessen mit dem vorhandenen `kk-mxscroll`
+und dem vorhandenen Tabellenstil ergibt das bei 390 Pixeln **244 Pixel
+Breite und 371 Pixel Höhe** — es bleiben 110 Pixel übrig, es wird nichts
+geschoben, und die ganze Karte steht in einem Bildschirm. Gebaut wird
+sie in `matrixBauen()` aus denselben Daten; `K_T.mxKopf` wird zum
+Zeilenkopf, die Planetenzeile zur Kopfzeile. Dann fällt auch
+`.kk-mxhint` weg, und die zwölf leeren und besetzten Häuser stehen
+untereinander in derselben Richtung, in der die Seite sie überall sonst
+zählt. Dass die zehn Spaltenköpfe dann nur noch Zeichen tragen, ist
+kein neuer Verlust, sondern derselbe wie in Befund 01.12-1 — und
+dieselbe Legende im Radrahmen deckt beide ab.
