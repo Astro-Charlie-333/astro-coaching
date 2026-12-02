@@ -1295,11 +1295,41 @@ del _t, _w
 #  `B.n.toUpperCase()` im Zeitstrahl). Das ist kein Satzanfang,
 #  sondern Typografie, und eine Regel, die bei richtiger Bauart
 #  meckert, wird abgeschaltet (REGELN.md 6e).
-_EIGENES_GROSS = re.compile(
+#  Was sie am 2026-12-02 **auch** nicht anschlagen darf, und das
+#  war ein Fehler in ihr selbst: `profil.js` bildet aus einem Namen
+#  Initialen —
+#
+#      t.map(function(x){ return x.slice(0,1).toUpperCase()+'.'; })
+#
+#  und stand deshalb acht Tage lang als „eigene Großschreibung" auf
+#  der Liste. Das ist dieselbe Klasse wie `REGELN.md` 6e, Punkt 1:
+#  Geprüft wurde eine Zeichenfolge, die meistens dabeisteht
+#  (`slice(0,1).toUpperCase`), und nicht die Form, die gemeint ist.
+#
+#  Gemeint ist: **der erste Buchstabe wird groß und der Rest bleibt
+#  stehen.** Eine Initiale macht das Gegenteil — sie wirft den Rest
+#  weg und setzt einen Punkt dahinter. Wer sie über `AC_GROSS`
+#  bildete, bekäme „Mandy." statt „M.", die Regel also falsch
+#  befolgt. Deshalb zählt eine Umwandlung, deren Ergebnis mit einem
+#  Textstück statt mit dem Rest weitergeht, nicht mit.
+_ERSTER_GROSS = re.compile(
     r'charAt\(\s*0\s*\)\s*\.\s*toUpperCase'
     r'|\.\s*slice\(\s*0\s*,\s*1\s*\)\s*\.\s*toUpperCase'
     r'|\.\s*substr\(\s*0\s*,\s*1\s*\)\s*\.\s*toUpperCase'
     r'|\.\s*toUpperCase\(\)\s*\+\s*[A-Za-z_$][\w$.\'"()\[\]|& ]*\.\s*slice\(\s*1\s*\)')
+#  „… und dahinter ein Textstück" — das ist der Punkt der Initiale,
+#  nicht der Rest des Wortes.
+_STATT_REST = re.compile(r'^\s*\(\s*\)\s*\+\s*[\'"`]')
+
+
+def _initiale(hinter):
+    """Wahr, wenn hinter der Umwandlung ein Textstück steht und der
+    Rest des Wortes nirgends wieder angeklebt wird — dann ist das
+    eine Abkürzung und kein Satzanfang."""
+    if not _STATT_REST.match(hinter):
+        return False
+    rest = re.split(r'[;}]', hinter, 1)[0]
+    return not re.search(r'\.\s*(?:slice|substr)\(\s*1\s*\)', rest)
 
 
 def eigene_grossschreibung(code):
@@ -1308,7 +1338,8 @@ def eigene_grossschreibung(code):
     warum hier keine steht."""
     code = nur_code(code)
     return [(code.count('\n', 0, m.start()) + 1, m.group(0).strip())
-            for m in _EIGENES_GROSS.finditer(code)]
+            for m in _ERSTER_GROSS.finditer(code)
+            if not _initiale(code[m.end():m.end() + 60])]
 
 
 def pruefe_grossschreibung(code, datei):
@@ -1329,7 +1360,10 @@ for _c in ["function gross(s){ return s.charAt(0).toUpperCase()+s.slice(1); }",
            "v.aspekt.charAt(0).toUpperCase()+v.aspekt.slice(1)",
            "s.slice(0,1).toUpperCase()+s.slice(1)",
            "s.substr(0,1).toUpperCase()+s.slice(1)",
-           "s.charAt( 0 ).toUpperCase()"]:
+           "s.charAt( 0 ).toUpperCase()",
+           # Ein Textstück dazwischen macht aus einem Satzanfang
+           # keine Initiale, solange der Rest dahinter wieder steht.
+           "s.slice(0,1).toUpperCase()+'' +s.slice(1)"]:
     assert eigene_grossschreibung(_c), f'müsste anschlagen: {_c}'
 # Was durchgehen muss. Eine Überschrift ganz in Großbuchstaben ist
 # kein Satzanfang, und die eine Stelle selbst darf es natürlich.
@@ -1341,6 +1375,13 @@ for _c in ["z.push(TI.titel.toUpperCase() + ' · ' + kopf.wer);",
            "/* gross(s) hieß s.charAt(0).toUpperCase()+s.slice(1) */",
            "return m[1] + m[2].toUpperCase() + s.slice(m[0].length);",
            "AC_GROSS(W.pName(k, n))",
+           # Initialen aus einem Namen: erster Buchstabe groß, Rest
+           # weg, Punkt dahinter. Das ist eine Abkürzung und kein
+           # Satzanfang — `AC_GROSS` machte daraus „Mandy." statt
+           # „M." (profil.js, 2026-12-02).
+           "if(t.length===1) return t[0].slice(0,1).toUpperCase()+'.';",
+           '''return t.map(function(x){return x.slice(0,1).toUpperCase()+".";});''',
+           "var i = n.charAt(0).toUpperCase() + '. ' + nach;",
            ""]:
     assert not eigene_grossschreibung(_c), \
         f'müsste durchgehen: {_c} → {eigene_grossschreibung(_c)}'

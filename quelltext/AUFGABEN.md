@@ -37,7 +37,9 @@ Adresse weiterleitet.
 Netlify-Konto und die Adressumstellung, also etwas außerhalb des
 Repositoriums. Die Anleitung dazu liegt in `NETLIFY-ANLEITUNG.md`.*
 
-### 99 · Elf Dateien schreiben den Satzanfang selbst groß
+### 99 · `niveau.js` schreibt den Satzanfang selbst groß
+*Hieß bis zum 2026-12-02 „Elf Dateien …". Es ist noch eine.*
+
 Gefunden beim Erledigen von Aufgabe 65 am 2026-11-27, und zwar auf
 der Seite: Auf Stufe 1 fingen drei Absätze des Readings mit einem
 kleinen Buchstaben an („deine Sonne in Krebs — …"), zwei Absätze
@@ -52,17 +54,38 @@ Lage wie bei `AC_FUELL` vor Aufgabe 94 und `AC_KOMMA` vor Aufgabe 64,
 nur zum dritten Mal: Elf Fassungen heißt, dass zehn veraltet sind,
 sobald eine klüger wird.
 
-`AC_GROSS` steht seit heute in `kern/fuellen.js`, neben `AC_FUELL`
-und `AC_KOMMA`, und findet den ersten Buchstaben auch hinter einem
-Tag. `reading-app.js` ist durch. Die übrigen elf stehen in
-`pruefe-alles.py` als `GROSS_OFFEN` und werden bei jedem Lauf
-nachgezählt; dazugekommen ist dabei eine zwölfte, die niemand
-gesucht hatte: `wiki/profil.js` führt `.slice(0,1).toUpperCase()`
-zweimal und hat keine Quelle in `quelltext/`.
+`AC_GROSS` steht seit dem 2026-11-27 in `kern/fuellen.js`, neben
+`AC_FUELL` und `AC_KOMMA`, und findet den ersten Buchstaben auch
+hinter einem Tag.
 
-`niveau/niveau.js` ist der harte Fall und gehört zuletzt angefasst:
-Die Datei lädt **jede** Seite, auch die siebenundsechzig
-handgemachten, und die kennen `kern/fuellen.js` nicht.
+*Stand vom 2026-12-02:* `GROSS_OFFEN` führt noch **eine** Datei.
+Sieben Anzeigen sind gewandert — `bereiche`, `bez`, `geist`,
+`kern/heute`, `mond`, `zauber`, `zahlen` rufen `AC_GROSS`, und ihre
+sieben `bau-*.py` halten das mit `pruefwerk.pruefe_grossschreibung`
+und je einer Gegenprobe fest. Welcher Bau den Riegel ruft, zählt
+`pruefe-alles.py` seit heute als `GROSSBAU_DURCH` nach (10 von 28);
+die Liste kann nur wachsen und bricht in beide Richtungen. Denn ein
+Riegel, der heute hält, sagt nichts darüber, ob er morgen noch
+gerufen wird (Aufgabe 100, dieselbe Lehre).
+
+Eine der zwölf stand zu Unrecht auf der Liste, und der Fehler lag in
+der Regel: `wiki/profil.js` bildet aus einem Namen **Initialen** —
+erster Buchstabe groß, Rest weg, Punkt dahinter. Geprüft wurde die
+Zeichenfolge `slice(0,1).toUpperCase`, gemeint ist aber die Form
+„erster Buchstabe groß **und der Rest bleibt stehen**"
+(`REGELN.md` 6e, Punkt 1). Über `AC_GROSS` gebildet wäre aus „M."
+ein „Mandy." geworden — die Regel also richtig befolgt und das
+Ergebnis falsch. Sie steht jetzt geschärft in `pruefwerk`, mit
+festen Beispielen für beide Richtungen.
+
+Bleibt `niveau/niveau.js`, und der Grund liegt nicht in der Datei:
+Sie wird als eigene Datei geladen, auf allen 134 Seiten, und auf 79
+davon läuft ihre Umwandlung wirklich (dort steht `window.AC_WORT`),
+ohne dass `kern/fuellen.js` mit darauf liegt. Ein Aufruf hätte dort
+keine Funktion hinter sich, und eine zweite Fassung „für den Fall"
+wäre genau das, was diese Aufgabe abschafft. Die Zeile wandert, wenn
+Aufgabe 117 durch ist — vorher ist sie nicht zu machen, sondern nur
+zu verschlimmern.
 **Fertig, wenn:** `GROSS_OFFEN` leer ist, `AC_GROSS` die einzige
 Fassung ist, jede dieser Dateien ihren Satzanfang darüber bildet, und
 eine neu eingebaute eigene Großschreibung den Lauf abbricht — was
@@ -1161,6 +1184,46 @@ Gemessen am gezeichneten SVG, nicht am Quelltext, und nach Abschnitt 6e
 gegen feste erfundene Profile gehalten, deren Besetzung bekannt ist —
 eines mit einem Haus voller drei Planeten, eines mit einem einzelnen —,
 weil die Bewohner je Geburtsbild andere sind.
+
+### 117 · 79 Seiten laden `niveau.js`, aber nicht `kern/fuellen.js`
+Gefunden beim Erledigen von Aufgabe 99 am 2026-12-02, und zwar als
+die Stelle, an der diese Aufgabe nicht weiterkam.
+
+`kern/fuellen.js` ist seit Aufgabe 94 die eine Stelle, an der aus
+einem Wert Text wird: `AC_FUELL` füllt eine Lücke, `AC_KOMMA` macht
+aus einer Zahl deutschen Text, `AC_GROSS` lässt einen Halbsatz groß
+anfangen. Jede dieser drei bricht ab, wenn der Wert fehlt, statt
+lautlos etwas Falsches auszuliefern — das ist ihr Zweck.
+
+Auf der Seite liegt sie aber nur, wo ein `bau-*.py` sie einbindet:
+auf 24 von 134 Seiten. `niveau.js` wird dagegen als eigene Datei
+geladen, und seine Nachbearbeitung läuft auf jeder Seite, auf der
+`window.AC_WORT` steht — das sind 103. Auf 79 davon liegt
+`kern/fuellen.js` nicht mit darauf.
+
+Das ist kein Schönheitsfehler, sondern die Mauer vor drei
+Aufräumaufgaben gleichzeitig: Aufgabe 99 (`AC_GROSS`, eine Datei
+offen), die elf eigenen Fassungen von `AC_KOMMA` und die
+neunzehn Hüllen um `AC_FUELL` (Aufgabe 96). Alle drei enden an
+derselben Zeile: Eine gemeinsame Stelle, die nicht überall liegt, ist
+keine gemeinsame Stelle — wer sie trotzdem ruft, braucht eine
+Ersatzfassung „für den Fall", und damit ist man wieder bei zwei.
+
+Der Weg dürfte sein, was `sw.js` und `app-start.js` schon tun: Die
+Datei liegt als eigene Datei oben, wird aus ihrer Quelle erneuert
+(Prüfung 6b hat den Mechanismus) und über `app/app-kopf.html`
+eingebunden — den gemeinsamen Kopf, den jeder Bau einsetzt. Was dabei
+zu klären ist und nicht übergangen werden darf: Die Datei läge dann
+zweimal auf einer gebauten Seite, einmal eingebettet und einmal
+verlinkt. Entweder nehmen die 24 Bauten die Einbettung heraus, oder
+der Kopf tut es nur dort, wo sie fehlt. Erst danach ist Aufgabe 99 zu
+machen.
+**Fertig, wenn:** jede Seite, die `niveau.js` lädt, auch `AC_FUELL`,
+`AC_KOMMA` und `AC_GROSS` zur Verfügung hat; keine Seite die Datei
+zweimal trägt; `pruefwerk.ruft_ohne_stelle` von jedem Bau gegen die
+gezeichnete Seite gerufen wird; und eine Seite, der die Datei fehlt,
+obwohl sie eine der drei ruft, den Lauf abbricht.
+
 
 ## Was nicht gemacht wird
 

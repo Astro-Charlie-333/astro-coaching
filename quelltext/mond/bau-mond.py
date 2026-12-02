@@ -194,6 +194,30 @@ finally:
 fehler += pruefwerk.pruefe_anzeige_satzfrei(app, 'mond-app.js', 'mond-texte.js')
 fehler += pruefwerk.pruefe_anzeige_ohne_dein(app, 'mond-app.js')
 fehler += pruefwerk.pruefe_fueller(app, 'mond-app.js')
+# ── Der große Satzanfang kommt von einer Stelle (Aufgabe 99) ────
+#      `PLANET[k].kurz(n)` liefert „deine Sonne" — eine gebeugte
+#      Form in Kleinschreibung. Wer sie an einen Absatzanfang
+#      setzt, muss sie großschreiben, und bis zum 2026-12-02 hat
+#      sich das jede Anzeige selbst gebaut: elf Fassungen unter
+#      sieben Namen, von denen keine den ersten Buchstaben hinter
+#      einem `<b>` fand. Diese Anzeige ruft jetzt `AC_GROSS` aus
+#      `kern/fuellen.js`; dieser Riegel hält, dass es dabei bleibt.
+fehler += pruefwerk.pruefe_grossschreibung(app, 'mond-app.js')
+#      Die Gegenprobe: ein grüner Riegel kann auch heißen, dass er
+#      heute nichts zu finden hatte (`REGELN.md` 6e, Nachsatz).
+_mit = app + '\nvar _gegenprobe=s.charAt(0).toUpperCase()+s.slice(1);\n'
+if not pruefwerk.pruefe_grossschreibung(_mit, 'mond-app.js'):
+    fehler.append('der Riegel gegen die eigene Großschreibung greift in '
+                  'mond-app.js nicht — dann hält er nur, was heute zufällig '
+                  'nicht dasteht')
+#      Und die Seite trägt die Stelle wirklich mit: ein Aufruf ohne
+#      `kern/fuellen.js` darauf wäre keine rote Prüfung, sondern ein
+#      stummer Fehler erst auf der gezeichneten Seite.
+_fehlt_stelle = pruefwerk.ruft_ohne_stelle(ziel.read_text(encoding='utf-8'))
+if _fehlt_stelle:
+    fehler.append('die Seite ruft ' + ', '.join(_fehlt_stelle)
+                  + ', hat aber kern/fuellen.js nicht mit darauf')
+
 
 #     Und die Gegenprobe gegen die Fehlerklasse, die ein grüner
 #     Riegel nicht ausschließt: dass er heute nur nichts zu finden

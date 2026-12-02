@@ -348,7 +348,6 @@
   function tagMonat(jd){
     var d = datVon(jd); return d.getUTCDate() + '. ' + MN_()[d.getUTCMonth()];
   }
-  function gross(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function ereignisse(b, alle){
     var K = KU(), ev = (VOR && VOR[b.k]) ? VOR[b.k].slice() : [];
     if(!alle) ev = ev.slice(0, 4);
@@ -365,7 +364,7 @@
     } else {
       art = e.form === 'durchgang' ? 'durchgang' : e.art;
       var z = e.form === 'durchgang' ? K.ziel.feld : (K.ziel[e.ziel] || K.ziel.sonst);
-      titel = gross(fuell(K.titel, { ziel:z, wand:K.wand[e.wanderer] || '' }));
+      titel = AC_GROSS(fuell(K.titel, { ziel:z, wand:K.wand[e.wanderer] || '' }));
       satz = K.tun[art] || '';
     }
     /* Derselbe Rat steht je Art nur einmal in der Leiste. */
@@ -399,7 +398,7 @@
       if(zeige.length){
         var v = zeige[0], S = vorgangSatz(v, b), art = v.form === 'durchgang' ? 'durchgang' : v.art;
         var z = v.form === 'durchgang' ? K.ziel.feld : (K.ziel[v.ziel] || K.ziel.sonst);
-        h.push('<p class="bk-gross"><b>' + esc(gross(fuell(K.titel, { ziel:z, wand:K.wand[v.wanderer] || '' }))) +
+        h.push('<p class="bk-gross"><b>' + esc(AC_GROSS(fuell(K.titel, { ziel:z, wand:K.wand[v.wanderer] || '' }))) +
                '</b> <span class="bk-art bk-' + esc(art) + '">' + esc(K.art[art] || '') + '</span></p>');
         if(S) h.push('<p>' + esc(S.was.split('. ')[0].replace(/\.$/, '') + '.') + '</p>');
         h.push('<p class="bk-zeit">' + esc(fensterZeile(v)) + '</p>');

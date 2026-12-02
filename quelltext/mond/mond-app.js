@@ -19,7 +19,6 @@ var T=MT_T;
    Ein fehlender Wert bricht dort ab, statt lautlos zu
    verschwinden (Aufgabe 94). */
 function moFuell(form,werte){ return AC_FUELL(form,werte); }
-function moGross(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
 /* „deine Venus", „dein Mond" — gebeugt an einer Stelle. */
 function moDein(k){ return B_BEUGE(B_PUNKT(k,false),'nom'); }
 /* Die Zeichennamen stehen einmal, in MT_ZEICHEN. bau-mond.py hält die
@@ -261,8 +260,8 @@ function moErklaerung(t,tr,tsr,hh){
       nah:nah, was:p[0], wie:p[1]});
     z+=x.a==='Konjunktion'?T.dZusammen:T.dGegenueber;
     if(ph!==null) z+=ph===hh
-      ? moFuell(T.dPunktGleich,{deinPunkt:moGross(moDein(x.p)), n:ph+1})
-      : moFuell(T.dPunktAnders,{deinPunkt:moGross(moDein(x.p)), n:ph+1,
+      ? moFuell(T.dPunktGleich,{deinPunkt:AC_GROSS(moDein(x.p)), n:ph+1})
+      : moFuell(T.dPunktAnders,{deinPunkt:AC_GROSS(moDein(x.p)), n:ph+1,
           bereich:H[hh].kurz, wo:H[ph].lang});
     s+=z+moFuell(T.dRadixEnde,{praxis:MT_PRAX[x.p][istNM?0:1]});
   });
