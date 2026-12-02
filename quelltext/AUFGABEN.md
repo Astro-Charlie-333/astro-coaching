@@ -1225,6 +1225,70 @@ gezeichnete Seite gerufen wird; und eine Seite, der die Datei fehlt,
 obwohl sie eine der drei ruft, den Lauf abbricht.
 
 
+### 118 · Auf `haeuser.html` steht die Systemfrage falsch herum
+Siehe Recherche vom 2026-12-02, Spur A. Der Abschnitt „Die Systemfrage"
+führt unter „Wann es keinen Unterschied macht" den Satz „Bei Planeten
+mitten in einem Zeichen, deren Haus in beiden Systemen gleich ausfällt.
+Das ist die Mehrheit." Drei Zeilen darunter steht das Gegenteil: „In
+Berlin, Kyiv oder Stockholm sind Unterschiede die Regel."
+
+Nachgerechnet mit `angles()` und `placidus()` aus der Engine stimmt der
+zweite Satz. Der Anteil der Ekliptik, auf dem Whole Sign und Placidus ein
+anderes Haus vergeben, liegt bei 58,9 % für Berlin und bei 57,7 %, wenn
+man nur die Mitte der Zeichen (10–20°) zählt — also genau den Fall, den
+der erste Satz als unproblematisch führt. Über 47° bis 55° N gemittelt
+sind es 58,4 %, und weil in `lebensbereiche.js` keine zwei Häuser zu
+derselben Bereichsmenge gehören, heißt das in jedem dieser Fälle: ein
+anderer Lebensbereich.
+
+Falsch ist auch die Begründung. Die Seite erklärt den Unterschied mit der
+Verzerrung der Hausgrößen nach Norden. Der größere Teil kommt aber daher,
+dass Quadrantensysteme am Aszendentengrad beginnen und Whole Sign an der
+Zeichengrenze — deshalb bleiben am Äquator noch 50,9 % übrig, wo die
+Seite „keinen Unterschied" erwartet. Gegen gleich große Häuser ab dem
+Aszendenten gerechnet sind es 50,4 %, unabhängig von der Breite. Die
+Breite legt nur acht Punkte obendrauf.
+
+Die Zahl gehört nicht als Prosa auf die Seite, sondern in die Daten und
+unter eine Prüfung — goldene Regel, `REGELN.md` Abschnitt 5. Das gibt
+`placidus()` zugleich seinen ersten Aufrufer: die Funktion ist in fünf
+JavaScript-Dateien definiert und wird nirgends gerufen, die Plattform
+kann den Vergleich, den diese Seite beschreibt, derzeit nicht rechnen.
+**Fertig, wenn:** beide Sätze stimmen und sich nicht mehr widersprechen;
+die Seite den Unterschied mit dem Aszendentengrad erklärt und nicht nur
+mit der Breite; der genannte Anteil als Wert in `haeuser-daten.js` steht;
+`bau-haeuser.py` ihn mit der Engine nachrechnet und bei Abweichung über
+einem Prozentpunkt abbricht; und diese Prüfung feste Beispiele unter sich
+hat (`REGELN.md` Abschnitt 6e).
+
+### 119 · `B_EHRLICH` sagt nicht, dass die Bereichseinteilung gewählt ist
+Siehe Recherche vom 2026-12-02, Spur A. Die vier Fragen in
+`bereiche/bereich-daten.js` sagen, dass die Seite nichts vorhersagt, dass
+immer irgendwo etwas läuft, dass die Deutung nicht überprüft ist und dass
+das eigene Erleben Vorrang hat. Dass die Einteilung in die zehn Bereiche
+selbst auf einer gewählten Hauskonvention beruht, sagt keine der vier —
+und an dieser Konvention hängt nach der Messung oben etwa die Hälfte der
+Zuordnungen.
+
+Der Satz muss in Alltagssprache stehen, und das ist hier kein Geschmack:
+„Whole Sign" steht in `rituale/pruefwerk.py` auf der Fachwortliste, die
+auf Stufe 0 den Bau abbricht. Die Frage kann also nicht lauten, welches
+System wir nehmen, sondern nur, dass die Zuordnung eine Leseordnung ist
+und keine Messung.
+
+*Vorsicht bei der Formulierung: Hinter „Die Rechnung ja, die Deutung
+nicht" gesetzt, liest sich ein fünfter Einschränkungssatz schnell als
+Widerruf des ganzen Angebots. Wird der Satz nicht gut, ist kein Satz
+besser als ein halbguter — dann wird diese Aufgabe mit einer Begründung
+nach „Was nicht gemacht wird" verschoben, nicht halb erledigt.*
+**Fertig, wenn:** `B_EHRLICH` eine fünfte Frage trägt, die in
+Alltagssprache sagt, dass die Zuordnung zu einem Bereich auf einer
+gewählten Einteilung beruht und wie viel daran hängt; auf Stufe 0 kein
+Fachwort sichtbar ist (`pruefe-alles.py` läuft durch); und die Antwort
+ohne das Wort „nur" auskommt, also nicht zurücknimmt, was die Seite
+leistet.
+
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
