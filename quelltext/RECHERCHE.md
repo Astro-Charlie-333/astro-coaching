@@ -1070,3 +1070,259 @@ richtige Schritt, die Sätze auf `index.html` als Vorbild zu nehmen und
 Aufgabe 71 kleiner zu machen, statt ihr eine Stelle hinzuzufügen. Ich
 habe nicht alle siebzehn im Zusammenhang gelesen, sondern nach acht
 Wendungen gesucht und gelesen, was sie zurückgaben.
+
+### 2026-12-02 · Spur A · „Das ist die Mehrheit" ist sie nicht: bei 58,9 Prozent wechselt das Haus — und damit der Lebensbereich
+
+**Gesehen:** Welcher Lebensbereich bei uns laut wird, entscheidet das
+getroffene Haus. `REGELN.md` Abschnitt 3 sortiert die zehn Bereiche nach
+Lautstärke, und `bereiche/lebensbereiche.js` hängt jeden Bereich an drei
+Hausnummern, die erste davon als Kernhaus. Das Haus kommt aus einer
+einzigen Zeile, `rituale/engine.js` Zeile 84:
+
+```js
+function haus(P,l){ return ((Math.floor(l/30)-Math.floor(P.ASC/30))%12+12)%12+1; }
+```
+
+Das ist reines Whole Sign: das Zeichen des Aszendenten ist das ganze erste
+Haus. Der Aszendentengrad selbst kommt in der Rechnung nicht vor.
+
+Dazu erklärt `haeuser.html` im Abschnitt „Die Systemfrage" die Wahl
+zwischen Whole Sign und Placidus — ehrlich und ausführlich. Unter der
+Zwischenüberschrift „Wann es keinen Unterschied macht" stehen dort aber
+zwei Sätze, die sich widersprechen, drei Zeilen auseinander, beide im
+Auslieferstand:
+
+* „Bei Planeten mitten in einem Zeichen, deren Haus in beiden Systemen
+  gleich ausfällt. **Das ist die Mehrheit.**"
+* „Je weiter nördlich, desto stärker die Verzerrung. In Berlin, Kyiv oder
+  Stockholm sind **Unterschiede die Regel**."
+
+Ich habe nachgerechnet, welcher der beiden stimmt. Gemessen wurde der
+Anteil der Ekliptik, auf dem Whole Sign und Placidus ein anderes Haus
+vergeben — gemittelt über alle Sternzeiten, also über alle Geburtsuhrzeiten
+eines Orts:
+
+| Ort | alle Längen | nur Mitte des Zeichens (10–20°) |
+|---|---|---|
+| Hamburg, 53,55° N | 59,5 % | 58,4 % |
+| Berlin, 52,52° N | 58,9 % | 57,7 % |
+| München, 48,14° N | 56,6 % | 55,2 % |
+| Äquator | 50,9 % | 50,8 % |
+
+Über 47° bis 55° N gemittelt: 58,4 %. Und weil in
+`bereiche/lebensbereiche.js` keine zwei Häuser zu derselben
+Bereichsmenge gehören, heißt „anderes Haus" in **100 %** der Fälle auch
+„andere Bereiche": 2.332.800 geprüfte Punkte, kein einziger, bei dem das
+Haus wechselt und die Bereichsmenge gleich bleibt.
+
+Gerechnet habe ich mit den Funktionen des Repos selbst — `angles()` und
+`placidus()` aus `rituale/engine.js`, die vier Zwischenspitzen zu zwölf
+ergänzt. Drei Gegenproben, weil eine selbst gerechnete Zahl sonst nichts
+wert ist:
+
+1. Die Placidus-Definition ist erfüllt: für jede gerechnete Spitze liegt
+   der zurückgelegte Anteil des halben Tagbogens auf 1/3 bzw. 2/3, größte
+   Abweichung 1,0·10⁻⁹ Grad über 180 Breiten-Sternzeit-Paare.
+2. Die Rechnung gibt das Beispiel der Seite selbst wieder. In
+   `haeuser/haeuser-daten.js` steht `HZ_BEISPIEL` fest verdrahtet:
+   14.10.1994, 13:05, Hamburg, ASC 15°46 Schütze, Sonne 20°52 Waage,
+   `wsHaus:11`, `plHaus:10`. Meine Rechnung: ASC 15°46 Schütze, Sonne
+   20°53 Waage, Whole Sign Haus 11, Placidus Haus 10. Das einzige
+   Beispiel, das die Seite zeigt, ist also selbst ein Fall, in dem das
+   Haus wechselt — bei einer Sonne auf 20°53, nicht an einer
+   Zeichengrenze.
+3. Die Höhe der Zahl kommt nicht aus Placidus. Vergleicht man Whole Sign
+   mit gleich großen Häusern ab dem Aszendentengrad, ergibt das im Mittel
+   über alle Aszendentenlagen 50,4 % — unabhängig von der Breite, reine
+   Geometrie: der Aszendent sitzt fast nie auf 0° seines Zeichens. Die
+   Breite legt nur die restlichen acht Punkte obendrauf.
+
+Punkt 3 ist der eigentliche Fachfehler der Seite. Sie erklärt den
+Unterschied mit der Verzerrung der Hausgrößen in der Nähe der Pole. Der
+überwiegende Teil kommt aber daher, dass Quadrantensysteme am
+Aszendentengrad anfangen und Whole Sign an der Zeichengrenze. Deshalb
+bleiben auch am Äquator 50,9 % übrig, wo die Seite „keinen Unterschied"
+erwartet. Dass Placidus und Koch jenseits des Polarkreises zusätzlich
+ganz ausfallen und dort Whole Sign oder gleiche Häuser empfohlen werden,
+steht in der Dokumentation einer JavaScript-Übertragung der Swiss
+Ephemeris, die dort 13 Systeme aufführt
+(`github.com/swisseph-js/swisseph/blob/main/docs/guides/house-systems.md`);
+das ist nicht die Dokumentation von Astrodienst selbst, und ich habe die
+amtliche nicht gelesen.
+
+Nebenbefund, der zur Systemfrage gehört: `function placidus` ist in fünf
+JavaScript-Dateien des Repos definiert und wird an **keiner** Stelle
+gerufen. Die Plattform kann den Vergleich, den sie beschreibt, derzeit
+nicht rechnen; das Beispiel auf `haeuser.html` ist von Hand eingetragen.
+
+**Heißt für uns:** Auf der einen Seite ist die Wahl selbst in Ordnung.
+Whole Sign ist konsequent über alle Seiten durchgezogen, es ist das
+System der hellenistischen Quellen, auf die sich die Zeitenseite ohnehin
+stützt, und wer nie vergleicht, merkt nichts. Die 58,9 % sind keine
+Inkonsistenz im Haus, sondern die Rate, mit der eine andere App etwas
+anderes sagen würde.
+
+Auf der anderen Seite steht auf unserer Erklärseite eine Zahl-Behauptung,
+die für unsere eigene Zielgruppe falsch ist. Der deutschsprachige Raum
+liegt zwischen 47° und 55° N; dort ist der Wechsel nicht die Ausnahme,
+sondern der Normalfall. Der Satz lässt sich auch tautologisch lesen
+(„bei Planeten, deren Haus gleich ausfällt" — bei denen macht es
+naturgemäß keinen Unterschied); auf der Lesart, die eine Information
+trägt, ist er falsch. Gemessen an `PRODUKT.md` Abschnitt 3 („Gerechnet,
+nicht behauptet") und `REGELN.md` Abschnitt 7 ist das die Art Satz, die
+entweder stimmt oder nicht dasteht.
+
+Und `B_EHRLICH` in `bereiche/bereich-daten.js` — die vier Fragen, die auf
+der Hauptfläche die Grenzen der Methode benennen — sagt, dass die Deutung
+nicht überprüft ist und dass das eigene Erleben Vorrang hat. Dass die
+Einteilung in Bereiche selbst auf einer Konvention beruht, und wie viel
+daran hängt, sagt keine der vier.
+
+**Vorschlag:** Zwei Aufgaben, 118 und 119.
+
+Aufgabe 118 korrigiert die beiden Sätze auf `haeuser.html` und macht die
+Behauptung prüfbar statt erzählt: die Zahl wandert in die Daten, und
+`bau-haeuser.py` rechnet sie mit der Engine nach. Das ist die goldene
+Regel aus `REGELN.md` Abschnitt 5 auf eine Prosa-Behauptung angewandt —
+und es gibt `placidus()` seinen ersten Aufrufer und seine erste Prüfung.
+
+Aufgabe 119 ergänzt `B_EHRLICH` um eine fünfte Frage in Alltagssprache.
+Alltagssprache ist dort nicht Geschmack, sondern Zwang: „Whole Sign"
+steht in `rituale/pruefwerk.py` auf der Fachwortliste, die auf Stufe 0
+den Bau abbricht. Die Frage kann also nicht lauten, welches System wir
+nehmen, sondern nur, dass die Einteilung eine gewählte ist.
+
+**Dagegen spricht:** Erstens habe ich die Ekliptik gemessen, nicht
+Geburtsbilder. Ein Chart hat zehn Punkte, nicht 360 Grad, und die Frage,
+die zählt, ist, wie oft sich eine *Lesung* ändert — nicht, wie viel
+Prozent des Tierkreises anders eingeteilt werden. Über viele Geburtstage
+hinweg verteilen sich die Planeten gleichmäßig über die Zeichen, und
+deshalb halte ich die Zahl für einen brauchbaren Näherungswert; es ist
+aber nicht dieselbe Zahl. Wer es genau wissen will, rechnet tausend
+erfundene Geburten durch und zählt, bei wie vielen sich der lauteste
+Bereich verschiebt. Das wäre die ehrlichere Zahl, und ich habe sie nicht.
+
+Zweitens: Es ist bei uns nichts kaputt. Whole Sign ist in sich
+widerspruchsfrei, überall gleich und gut begründet. Die Aufgabe 118
+repariert einen Satz, keinen Fehler in der Rechnung.
+
+Drittens, und das ist der ernsteste Einwand gegen 118: `haeuser.html`
+gehört zur Bibliothek, nicht zu den rechnenden Seiten. Wer dort landet,
+hat den Maschinenraum gewollt. An der Prüffrage aus `PRODUKT.md`
+Abschnitt 6 gemessen — könnte ein Mensch danach besser sagen, was mit ihm
+los ist — ändert ein korrigierter Satz auf einer Fachseite nichts. Es ist
+eine Richtigstellung, kein Fortschritt am Produkt. Wer den Morgen dafür
+aufwendet, hat Aufgabe 117 nicht angefasst, und die blockiert drei
+andere.
+
+Viertens gegen 119: `B_EHRLICH` hat vier Fragen, und jede weitere kostet
+Vertrauen, nicht nur Platz. „Die Rechnung ja, die Deutung nicht" ist
+schon ein starker Satz. Dahinter „und die Einteilung in Bereiche ist
+ohnehin eine Konvention, bei der Hälfte könnte es ein anderer Bereich
+sein" zu setzen, liest sich schnell als Rücknahme des ganzen Angebots.
+Die ehrliche Auflösung — die Bereiche sind eine Leseordnung und keine
+Messung — ist richtig, aber schwer zu schreiben, ohne dass sie klingt wie
+ein Widerruf. Wenn der Satz nicht gut wird, ist kein Satz besser als ein
+halbguter.
+
+Fünftens habe ich mit festem Schiefewert (23,4392911°) und einem Raster
+von 0,25° bis 1° gerechnet. Das verschiebt die erste Dezimale, nicht die
+Größenordnung. Und eine Installation von `pyswisseph`, mit der ich gegen
+eine unabhängige Fassung hätte prüfen können, war in dieser Umgebung
+nicht erlaubt — die drei Gegenproben oben sind mein Ersatz dafür, aber
+sie prüfen meine Rechnung gegen sich selbst und gegen das Repo, nicht
+gegen eine fremde Umsetzung.
+
+### 2026-12-02 · Spur A · Drei Verdachtsmomente auf derselben Spur, die alle nicht tragen
+
+**Gesehen:** Auf der Suche nach Stellen, an denen die Seite etwas fachlich
+Umstrittenes behauptet, ohne das zu sagen, habe ich drei Verdächtige
+geprüft. Alle drei halten.
+
+**Erstens die Orben.** `bereiche/bereich-rechner.js` rechnet mit Orben je
+Planet von 2,0° bis 3,0°, `monat/monat-rechner.js` mit einem einzigen
+Wert von 1,5° (`M_ORBIS`). Zwei Seiten, die beide laufende Transite gegen
+das Radix rechnen, mit verschiedenen Grenzen — das sah nach einem
+Widerspruch aus, zumal der Orbis entscheidet, wie häufig ein Winkel
+überhaupt „da" ist, und die Häufigkeit nach `REGELN.md` Abschnitt 4 auf
+jeder rechnenden Seite dasteht. Es ist aber eine begründete
+Arbeitsteilung, und sie steht als Kommentar dort: „Enger Orbis: ein
+Monatsbericht soll wenig und Deutliches nennen" (Zeile 38) und „was in
+drei Tagen vorbei ist, gehört auf die Bereichsseite" (Zeile 23). Kein
+Fund.
+
+Eine Kleinigkeit bleibt übrig: Die technische Zeile auf
+`bereiche.html`/`index.html` sagt „Orben: 2,5° bis 3° nach Planet". Im
+Rechner stehen für Sonne, Merkur und Venus 2,0°. Die untere Grenze ist
+also falsch angegeben. Das ist zu klein für eine eigene Aufgabe — wer als
+Nächstes `bereich-koerper.html` anfasst, setzt 2,0 ein.
+
+**Zweitens die Zuschreibung an Valens.** Die zodiakale Freilassung ist in
+ihrer benutzbaren Form eine Rückgewinnung des 20. Jahrhunderts aus den
+Handschriften, nicht ein Verfahren, das man bei Valens aufschlägt und
+anwendet. „Nach Vettius Valens" könnte also mehr Autorität behaupten, als
+die Sache hergibt. Sagt die Seite aber selbst:
+`zeit/zeit-koerper.html` schreibt, das Verfahren sei mit der
+hellenistischen Astrologie vergessen und erst in den letzten Jahrzehnten
+aus den Handschriften zurückgewonnen worden. `zeit/bau-zeit.py` Zeile 167
+bricht den Bau ab, wenn die Quelle Valens nicht genannt wird. Kein Fund.
+
+**Drittens die strittigen Stellen in der Freilassung selbst.** Die zwei
+Punkte, an denen sich moderne Fassungen unterscheiden, sind die Lösung
+der Bindung und die Frage, aus welchem Los gestartet wird.
+`zeit/zeit-rechner.js` setzt die Lösung der Bindung genau einmal
+(`bindungGeschehen`), rechnet die Lebensabschnitte aus Geist-Los und
+Eros-Los, und für das Eros-Los **beide** überlieferten Richtungen
+(`eros` und `erosAlt`) mit dem Kommentar, dass eine zweite Überlieferung
+es umdreht. Die allgemeinen Jahre je Zeichen summieren sich auf 211, den
+Standardwert. Kein Fund.
+
+**Dazu ein Blick nach außen, der eine bestehende Regel stützt.** Die
+einzige experimentelle Arbeit, die ich zur Frage gefunden habe, was das
+Lesen eines Horoskops tatsächlich tut, ist Clobert, Van Cappellen,
+Bourdon und Cohen, „Good day for Leos: Horoscope's influence on
+perception, cognitive performances, and creativity", `Personality and
+Individual Differences` 101, S. 348–355, 2016
+(`doi.org/10.1016/j.paid.2016.06.032`). Drei Versuche mit 195, 189 und
+193 Teilnehmenden: ein positiv gegenüber einem negativ gefassten
+Tageshoroskop veränderte, wie mehrdeutige Bilder gedeutet wurden, die
+Leistung in Aufgaben aus Intelligenztests und die Leistung in einer
+Kreativitätsaufgabe. Die Wirkung auf Leistung und Kreativität war bei
+Menschen mit geringer innerer Kontrollüberzeugung stärker.
+Kontrollbedingungen mit Horoskopen anderer Zeichen zeigten keinen
+Effekt. Ich habe nur die Verlagsseite gelesen, nicht den Volltext;
+Teststatistiken und Effektstärken liegen mir nicht vor.
+
+**Heißt für uns:** Der fachliche Unterbau der hellenistischen Seiten ist
+in Ordnung, und die drei Verdachtsmomente müssen niemandem mehr einen
+Morgen kosten. Deshalb stehen sie hier: damit sie nicht in drei Wochen
+noch einmal als Idee auftauchen.
+
+Die Arbeit von Clobert und anderen ändert nichts und bestätigt zwei
+Regeln, die es schon gibt. Dass die Tonlage einer Vorhersage messbare
+Folgen haben kann, ist das Argument für „Keine Angst als Hebel"
+(`PRODUKT.md` Abschnitt 5) und für die Pflichtzeile „Was oft zu groß
+erzählt wird" (`REGELN.md` Abschnitt 2a). Der unangenehme Teil ist der
+zweite: Die Wirkung war dort am größten, wo die innere
+Kontrollüberzeugung gering war — also am ehesten bei der Begleiteten und
+der Andersgebauten aus `PRODUKT.md` Abschnitt 2, den beiden, für die die
+Plattform ausdrücklich gebaut ist. Das ist ein Grund, die beiden Regeln
+streng zu nehmen, kein Grund, etwas Neues zu bauen.
+
+**Vorschlag:** Kein Vorschlag. Aus dieser Hälfte der Recherche folgt
+keine Aufgabe, und das ist das Ergebnis, nicht das Fehlen eines
+Ergebnisses.
+
+**Dagegen spricht:** Ein Fund ohne Vorschlag kann eine Ausrede für eine
+Woche ohne Ertrag sein, und das ist der Einwand, den ich gegen diesen
+Eintrag selbst habe. Zweitens ist „geprüft und in Ordnung" nur so viel
+wert wie die Prüfung: Ich habe bei der Freilassung die Struktur gelesen
+und die Jahressummen nachgezählt, aber nicht gegen eine zweite Umsetzung
+gerechnet und keinen Quellentext von Valens aufgeschlagen. Dass die
+Kommentare im Rechner die strittigen Stellen benennen, heißt, dass die
+Autorin sie kannte — nicht zwingend, dass die Auflösung richtig ist.
+Drittens steht die Kleinigkeit mit dem Orbis jetzt in einem
+Recherchedokument und in keiner Aufgabenliste. Genau so verschwinden
+Kleinigkeiten. Wer das für zu wichtig hält, um es dem Zufall zu
+überlassen, macht doch eine Aufgabe daraus — dann aber statt einer der
+beiden oben, nicht zusätzlich.
