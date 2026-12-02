@@ -2125,7 +2125,6 @@ function bzNrm(x){x=x%360;return x<0?x+360:x;}
 function el(i){ return document.getElementById(i); }
 function esc(s){ return String(s===undefined||s===null?'':s).replace(/[<>&"]/g,function(c){
  return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; }); }
-function gross(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
 
 var W=window.AC_WORT;
 /* „Mandys", „Lukas'" — deutsche Besitzform */
@@ -2365,7 +2364,7 @@ function bauen(pa,pb){
   if(gezeigt.length){
     var kt=gezeigt.map(function(x){
       var kopf = n<=1
-        ? BZ_FUELL(BZ_T.ktKopf,{a:esc(bes(nA)), pa:gross(bzWort(x.k.a,n)),
+        ? BZ_FUELL(BZ_T.ktKopf,{a:esc(bes(nA)), pa:AC_GROSS(bzWort(x.k.a,n)),
                                 b:esc(bes(nB)), pb:bzWort(x.k.b,n)})
         : BZ_FUELL(BZ_T.ktKopfTech,{a:esc(bes(nA)), pa:x.k.a, typ:x.k.typ,
                                     b:esc(bes(nB)), pb:x.k.b})+
@@ -2642,7 +2641,7 @@ function bzsHaeuser(S,nA,nB,n){
       BZS_HPUNKTE.filter(function(k){return X[k]!==undefined;}).map(function(k){
         var hs=bzrHaus(Y,X[k]);
         return '<li class="'+([7,8,12].indexOf(hs)>=0?'tief':'')+'">'+
-          BZ_FUELL(BZS_T.haeuserZeile,{punkt:gross(bzsWort(k,n)), bereich:INHAUS[hs-1]})+
+          BZ_FUELL(BZS_T.haeuserZeile,{punkt:AC_GROSS(bzsWort(k,n)), bereich:INHAUS[hs-1]})+
           (n>=2?BZ_FUELL(BZS_T.haeuserHausTech,{h:hs}):'')+'</li>';
       }).join('')+'</ul></div>';
   }

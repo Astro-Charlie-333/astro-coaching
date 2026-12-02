@@ -32,7 +32,6 @@ var T=ZT_T;
    Ein fehlender Wert bricht dort ab, statt lautlos zu
    verschwinden (Aufgabe 94). */
 function zFuell(form,werte){ return AC_FUELL(form,werte); }
-function zGross(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
 /* Die Zeichen stehen einmal, in ZT_ZEICHEN. */
 function zZeichen(i){ return ZT_ZEICHEN[i].n; }
 function zGlyphe(i){ return ZT_ZEICHEN[i].z; }
@@ -186,7 +185,7 @@ function zieleBauen(){
     var zh=(Math.floor(P.ASC/30)+z.haus-1)%12;
     var hr=HERRSCHER[zh];
     var hrz=Math.floor(nrm(P[hr])/30);
-    h+=zFuell(T.zFaden,{deinZielhaus:zGross(zDeinHaus(z.haus)),zeichen:zZeichen(zh),
+    h+=zFuell(T.zFaden,{deinZielhaus:AC_GROSS(zDeinHaus(z.haus)),zeichen:zZeichen(zh),
       herr:hr,herrZeichen:zZeichen(hrz),herrHaus:zHaus(haus(P,P[hr]))})+'</div>';
   } else {
     h+='<div class="z-leer">'+zFuell(T.zLeer,{planet:haupt})+'</div>';

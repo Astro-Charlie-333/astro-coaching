@@ -1560,21 +1560,28 @@ if r_riegel - RECHNER_RIEGEL:
 # hat; die Liste kann nur schrumpfen und bricht in beide Richtungen
 # (REGELN.md 6c).
 GROSS_OFFEN = {
-    'bereiche/bereich-app.js':      'gross',
-    'bez/beziehung-app.js':         'gross',
-    'geist/geist-app.js':           'gGross',
-    'kern/heute-app.js':            'an der Aufrufstelle',
-    'mond/mond-app.js':             'moGross',
-    # niveau.js lädt jede Seite, auch die siebenundsechzig
-    # handgemachten — die kennen `kern/fuellen.js` nicht. Diese Zeile
-    # wandert erst, wenn AC_GROSS überall liegt.
-    'niveau/niveau.js':             'gr in formelText',
-    'rituale/zauber-app.js':        'zGross',
-    'zahlen/zahlen-app.js':         'zGross',
-    # Zwei weitere, gefunden beim ersten Lauf dieser Prüfung: eine
-    # handgemachte Datei am Wurzelort, die keine Quelle in
-    # `quelltext/` hat und `.slice(0,1).toUpperCase()` zweimal führt.
-    'wiki/profil.js':               'zweimal, über slice(0,1)'}
+    # Sieben Anzeigen sind am 2026-12-02 gewandert: bereiche, bez,
+    # geist, kern/heute, mond, zauber, zahlen rufen `AC_GROSS`, und
+    # ihre sieben `bau-*.py` halten das jetzt mit
+    # `pruefwerk.pruefe_grossschreibung` und einer Gegenprobe fest.
+    #
+    # `wiki/profil.js` stand hier zu Unrecht: Die Datei bildet aus
+    # einem Namen Initialen — erster Buchstabe groß, Rest weg, Punkt
+    # dahinter. Über `AC_GROSS` gebildet wäre daraus „Mandy." statt
+    # „M." geworden. Die Regel hat eine Zeichenfolge geprüft und
+    # nicht die Form, die sie meint (`REGELN.md` 6e, Punkt 1); sie
+    # steht seit heute geschärft in `pruefwerk` samt Beispielen für
+    # beide Richtungen.
+    #
+    # Bleibt der harte Fall, und zwar aus einem Grund, der nicht in
+    # dieser Datei liegt: `niveau.js` wird als eigene Datei geladen,
+    # auf allen 134 Seiten — auch auf den 67 handgemachten, die
+    # `kern/fuellen.js` nirgends mit darauf haben. Solange das so
+    # ist, hätte ein Aufruf von `AC_GROSS` dort keine Funktion
+    # hinter sich. Und eine zweite Fassung „für den Fall" wäre
+    # genau das, was diese Aufgabe abschafft. Die Zeile wandert
+    # erst, wenn AC_GROSS auf jeder Seite liegt.
+    'niveau/niveau.js':             'gr in formelText'}
 _GROSS_STELLE = 'kern/fuellen.js'
 
 # Eine Datei, die oben **und** in `quelltext/` liegt, wird hier nur
@@ -1752,6 +1759,62 @@ else:
     print(f'  {len(klein_ruft)} von {len(alle_bauten)} Bauten halten die '
           f'deutsche Großschreibung über die gemeinsame Regel'
           f' — noch {len(KLEIN_OFFEN)} mit eigener Fassung oder ohne')
+
+# ── Wer den großen Satzanfang ruft, hält ihn fest (Aufgabe 99) ──
+# `GROSS_OFFEN` weiter oben zählt die Dateien, die sich die
+# Umwandlung noch selbst bauen. Es zählt aber nicht, welcher **Bau**
+# dagegen verriegelt ist — und das ist die Lücke, an der diese
+# Fehlerklasse zurückkommt: Eine Anzeige, die heute `AC_GROSS` ruft,
+# darf morgen wieder `charAt(0).toUpperCase()` schreiben, solange
+# ihr Bau nicht hinsieht. Dieselbe Lehre wie bei Aufgabe 100 und 95:
+# **Eine Prüfung, die nicht aufgerufen wird, ist keine.**
+#
+# Deshalb steht hier, wer `pruefwerk.pruefe_grossschreibung` ruft.
+# Die Liste kann nur wachsen und bricht in beide Richtungen: Wer
+# aufhört zu rufen, wird rot; wer anfängt, ohne hier zu stehen,
+# ebenso.
+GROSSBAU_DURCH = {
+    'bereiche/bau-bereiche.py', 'bez/bau-bez.py', 'ereignis/bau-ereignis.py',
+    'geist/bau-geist.py', 'kern/bau-heute.py', 'mond/bau-mond.py',
+    'niveau/bau-reading.py', 'rituale/bau-zauber.py',
+    'werkstatt/bau-werkstatt.py', 'zahlen/bau-zahlen.py'}
+_GROSSAUFRUF = re.compile(r'\bpruefwerk\.pruefe_grossschreibung\s*\(')
+
+
+def _ruft_gross(quelle):
+    return bool(_GROSSAUFRUF.search(re.sub(r'(?m)^[ \t]*#.*$', '', quelle)))
+
+
+# Feste Beispiele (REGELN.md 6e): derselbe Name steht auch im
+# Kommentar daneben und in der Meldung.
+assert _ruft_gross("fehler += pruefwerk.pruefe_grossschreibung(app, 'a.js')")
+assert _ruft_gross("  if not pruefwerk.pruefe_grossschreibung( _mit, 'a.js' ):")
+assert not _ruft_gross('# ruft pruefwerk.pruefe_grossschreibung(app, d) auf')
+assert not _ruft_gross('x = pruefe_grossschreibung')
+assert not _ruft_gross('')
+
+gross_ruft = {b for b in alle_bauten
+              if _ruft_gross((hier / b).read_text(encoding='utf-8'))}
+grossfehler = []
+if GROSSBAU_DURCH - alle_bauten:
+    grossfehler.append('steht unter DURCH, ist aber kein Bau: '
+                       + ', '.join(sorted(GROSSBAU_DURCH - alle_bauten)))
+if gross_ruft - GROSSBAU_DURCH:
+    grossfehler.append('ruft die gemeinsame Regel, steht aber nicht unter '
+                       'DURCH: ' + ', '.join(sorted(gross_ruft - GROSSBAU_DURCH))
+                       + ' — nach GROSSBAU_DURCH aufnehmen')
+if GROSSBAU_DURCH - gross_ruft:
+    grossfehler.append('steht unter DURCH, ruft die Regel aber nicht: '
+                       + ', '.join(sorted(GROSSBAU_DURCH - gross_ruft))
+                       + ' — der Riegel ist aus dem Bau gefallen')
+if grossfehler:
+    for r in grossfehler:
+        print('  GROSSER ANFANG: ' + r)
+    fehlgeschlagen.append('der Riegel gegen die eigene Großschreibung wird '
+                          'nicht überall gerufen')
+else:
+    print(f'  {len(gross_ruft)} von {len(alle_bauten)} Bauten verriegeln den'
+          f' großen Satzanfang gegen eine eigene Fassung')
 
 print('=' * 62)
 print(f'  {time.time() - t0:.0f} Sekunden')

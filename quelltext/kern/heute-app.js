@@ -994,7 +994,7 @@ function weilZeile(b){
   for(var i=0;i<L.length;i++){
     var v=L[i], titel='';
     if(v.form==='aspekt' && v.zielArt==='planet' && B_ZIEL[v.ziel]){
-      var asp=v.aspekt?v.aspekt.charAt(0).toUpperCase()+v.aspekt.slice(1):'';
+      var asp=AC_GROSS(v.aspekt||'');
       titel=bahnTitel({wanderer:v.wanderer, aspekt:asp, ziel:v.ziel});
     } else if(v.form==='durchgang'){
       titel=esc(tf(H_SEITE.weilDurch,{wanderer:v.wanderer}));

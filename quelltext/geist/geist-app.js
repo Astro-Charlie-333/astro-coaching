@@ -28,9 +28,6 @@ var T=GT_T;
    Ein fehlender Wert bricht dort ab, statt lautlos zu
    verschwinden (Aufgabe 94). */
 function gFuell(form,werte){ return AC_FUELL(form,werte); }
-/* Nur der erste Buchstabe groß — deutscher Text wird nie
-   kleingeschrieben (REGELN.md 4). */
-function gGross(s){ return String(s).charAt(0).toUpperCase()+String(s).slice(1); }
 /* Die Zeichen stehen einmal, in GT_ZEICHEN. */
 function gZeichen(i){ return GT_ZEICHEN[i].n; }
 function gGlyphe(i){ return GT_ZEICHEN[i].z; }
@@ -194,7 +191,7 @@ function bauTuer(C){
       satz:(bew.length>1?T.tuerBewViele:T.tuerBewEiner),pl:pl})+'</div>';
   else
     h+='<div class="g-bew">'+gFuell(T.tuerLeer,
-      {DeinHaus:gGross(gDeinHaus(12)),pl:pl})+'</div>';
+      {DeinHaus:AC_GROSS(gDeinHaus(12)),pl:pl})+'</div>';
   h+='</div>';
   el('tuer').innerHTML=h;
 }
@@ -271,7 +268,7 @@ function bauGlaube(C){
     h+='<p class="g-bei">'+gFuell(T.glaubeModern,{zeichen:gZeichen(z9),pl:mit,
       stellung:stellung(C[mit]),hausPunkt:gHaus(hausVon(C,C[mit]))})+'</p>';
   if(!bew.length)
-    h+='<p class="g-bei">'+gFuell(T.glaubeLeer,{DeinHaus:gGross(gDeinHaus(9)),
+    h+='<p class="g-bei">'+gFuell(T.glaubeLeer,{DeinHaus:AC_GROSS(gDeinHaus(9)),
       pl:pl,imHaus:gImHaus(ph)})+'</p>';
   else
     h+='<p class="g-bei">'+gFuell(T.glaubeBew,{n:9,wer:bew.join(T.und)})+'</p>';

@@ -22,7 +22,6 @@ function zFuell(form,werte){ return AC_FUELL(form,werte); }
    Vorher stand hier „deine "+Name, und damit „deine Ausdruck". */
 function zDein(k){ var L=Z_LABEL[k]; return L ? B_BEUGE(L,'nom') : ''; }
 function zWort(k){ var L=Z_LABEL[k]; return L ? L.wort : ''; }
-function zGross(s){ return String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1); }
 
 var Z_NAMEKEY='ac_zahlen_name';
 var zPerson=null, zSys='pyth', zOffen=null, zThema='beruf', zVerdeckt=false, zBlatt=null;
@@ -289,7 +288,7 @@ function zDetailBauen(){
   if(!zOffen){ box.innerHTML=Z_T.detailLeer; return; }
   var n=zOffen, Z=Z_ZAHL[n], T=Z_ZT[n], mein=zEigeneZahlen();
   var meta='';
-  if(mein[n]) meta+=zFuell(Z_T.metaMein,{dein:zGross(zDein(mein[n][0]))+
+  if(mein[n]) meta+=zFuell(Z_T.metaMein,{dein:AC_GROSS(zDein(mein[n][0]))+
     mein[n].slice(1).map(function(k){
       return zFuell(Z_T.undZeichen,{wort:zWort(k)}); }).join('')});
   if(Z.meister) meta+=zFuell(Z_T.metaMeister,{grund:Z.meister});
@@ -425,7 +424,7 @@ function zPasstTabelle(){
     });
     zeilen+=zFuell(Z_T.passtZeile,{klasse:(lz===mein?'ist':''), n:lz,
       titel:Z.titel.replace(/^Der |^Die /,''),
-      gut:gut.join(', '), schlecht:schlecht.join(', '), satt:zGross(Z.satt)});
+      gut:gut.join(', '), schlecht:schlecht.join(', '), satt:AC_GROSS(Z.satt)});
   });
   zEl('zpasst').innerHTML=zFuell(Z_T.passtKopf,{zeilen:zeilen})+Z_T.passtHinweis;
 }
