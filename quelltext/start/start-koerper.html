@@ -1,15 +1,40 @@
-<div class="ac-leiste"><div class="ac-leiste-inner">
+<div class="ac-leiste st-leiste" id="stleiste"><div class="ac-leiste-inner">
 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
 <circle cx="12" cy="12" r="10.5" fill="none" stroke="#A3623A" stroke-width="1"/>
 <circle cx="12" cy="12" r="4" fill="#24382F" stroke="#24382F" stroke-width="1"/></svg>
 <a class="ac-marke" href="start.html">Schwerkraft</a>
-<!-- Keine Werkzeugleiste auf der T&uuml;r. Die f&uuml;nf Links sind f&uuml;r Leute
-     gemacht, die das Werkzeug schon benutzen; wer hier zuerst landet,
-     kennt keinen davon. Das Werkzeug wird weiter unten vorgestellt, mit
-     Erkl&auml;rung. Dass diese Seite kein ac-nav hat, ist Absicht &mdash; damit
-     bleibt die Navigation auf allen anderen Seiten unver&auml;ndert gleich. -->
+<!-- Keine Werkzeugleiste auf der T&uuml;r (kein ac-nav): die Links hier
+     f&uuml;hren nur zu den Abschnitten dieser Seite. Mandy am 2.12.: mobil
+     zu erschlagen, ein Men&uuml; muss her. Auf dem Rechner stehen die
+     Abschnitte in der Leiste, auf dem Telefon hinter dem Knopf. -->
+<nav class="st-nav" aria-label="Abschnitte">
+  <a href="#stfuerwen">F&uuml;r wen</a>
+  <a href="#stbestellen">Angebote</a>
+  <a href="#stabmachen">Ablauf</a>
+  <a href="#stich">&Uuml;ber mich</a>
+  <a href="#stkontakt">Kontakt</a>
+</nav>
 <a class="st-leiste-w" href="#sttuer">Dein Bild ansehen</a>
+<button class="st-burger" id="stburger" type="button" aria-expanded="false" aria-controls="stmenue"><span class="st-burger-l" aria-hidden="true"><i></i><i></i><i></i></span><span class="st-burger-t">Men&uuml;</span></button>
 </div></div>
+
+<!-- Das Men&uuml; f&uuml;rs Telefon: eine ganze Fl&auml;che, gro&szlig;e Ziele, oben schlie&szlig;en. -->
+<div class="st-menue" id="stmenue" hidden>
+  <div class="st-menue-in">
+    <div class="st-menue-k">Schwerkraft &middot; auf dieser Seite</div>
+    <ol class="st-menue-l">
+      <li><a href="#stfuerwen"><span>01</span>F&uuml;r wen das ist</a></li>
+      <li><a href="#stmethode"><span>02</span>Wie ich arbeite</a></li>
+      <li><a href="#stbestellen"><span>03</span>Zum Bestellen</a></li>
+      <li><a href="#stangebot"><span>04</span>Mit Gespr&auml;ch</a></li>
+      <li><a href="#stabmachen"><span>05</span>Der Ablauf</a></li>
+      <li><a href="#sttuer"><span>06</span>Kostenlos ansehen</a></li>
+      <li><a href="#stich"><span>07</span>Wer ich bin</a></li>
+      <li><a href="#stkontakt"><span>08</span>Kontakt</a></li>
+    </ol>
+    <a class="st-menue-kn" href="#stbestellen">Zum Bestellen</a>
+  </div>
+</div>
 
 <!-- Der erste Bildschirm macht eine Aussage, statt die Seite
      anzuk&uuml;ndigen (ENTWURF Abschnitt 6 und 8.6). Dunkel, weil die
@@ -51,7 +76,7 @@
     <h2 class="st-h2" id="stfwtitel"></h2>
     <p class="st-sub" id="stfwsatz"></p>
   </div>
-  <div class="st-fw" id="stfw"></div>
+  <div class="st-fw st-kar" id="stfw"></div>
   <p class="st-nach" id="stfwnach"></p>
 </section>
 
@@ -63,7 +88,7 @@
     <p class="st-sub">Jede Sitzung liegt auf einer dieser drei Fragen. Die
     dritte ist die, an der sich entscheidet, ob es etwas gebracht hat.</p>
   </div>
-  <div class="st-linsen" id="stlinsen"></div>
+  <div class="st-linsen st-kar" id="stlinsen"></div>
 </section>
 
 <!-- Was es gibt: zwei Angebote, je mit Inhalt und Grenze -->
@@ -74,7 +99,7 @@
     <h2 class="st-h2" id="stbtitel"></h2>
     <p class="st-sub" id="stbsatz"></p>
   </div>
-  <div class="st-prod" id="stprod"></div>
+  <div class="st-prod st-kar" id="stprod"></div>
   <ol class="st-so st-so-hell" id="stbablauf" aria-label="So läuft die Bestellung"></ol>
   <p class="st-nach" id="stbhinweis"></p>
 </section>
@@ -86,7 +111,7 @@
     <p class="st-sub">Zwei Wege mit Coaching. Beide fangen mit demselben
     Telefonat an, und das kostet nichts.</p>
   </div>
-  <div class="st-ang" id="stang"></div>
+  <div class="st-ang st-kar" id="stang"></div>
 </section>
 
 <!-- Wie wir das abmachen: der Ablauf statt einer Zahl -->
@@ -116,6 +141,7 @@
     <h2 class="st-h2" id="stichtitel"></h2>
   </div>
   <div class="st-ich" id="stichtext"></div>
+  <button class="st-mehr" id="stmehr" type="button" aria-expanded="false" aria-controls="stichtext">Ganze Geschichte lesen</button>
 </section>
 
 </main>
@@ -126,7 +152,7 @@
   <div class="st-nicht-in">
     <h2 class="st-h2 st-h2-hell" id="stnichttitel"></h2>
     <p class="st-sub st-sub-hell" id="stnichtsub"></p>
-    <div class="st-np" id="stnp"></div>
+    <div class="st-np st-kar" id="stnp"></div>
     <div class="st-krise" id="stkrise"></div>
   </div>
 </section>

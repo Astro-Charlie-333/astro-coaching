@@ -80,7 +80,8 @@ fehlt = gesucht - ids
 if fehlt:
     fehler.append('Skript füllt IDs, die es nicht gibt: ' + ', '.join(sorted(fehlt)))
 leer = ids - gesucht - {'stbestellen', 'stfuerwen', 'stmethode', 'stangebot', 'stabmachen', 'sttuer',
-                        'stich', 'stnicht', 'stkontakt', 'stehrlich'}
+                        'stich', 'stnicht', 'stkontakt', 'stehrlich',
+                        'stleiste', 'stburger', 'stmenue', 'stmehr'}
 if leer:
     hinweise.append('IDs ohne Inhalt: ' + ', '.join(sorted(leer)))
 
@@ -261,7 +262,7 @@ if(!/Schwerkraft/.test(kopf.wort)) f.push('die Marke steht nicht im Kopf');
 /* Alle Abschnitte sind gefuellt — kein leeres Geruest. */
 const ab=await p.evaluate(()=>{
   const n=i=>{const e=document.getElementById(i);
-    return e?e.innerText.trim().length:-1;};
+    return e?e.textContent.trim().length:-1;};
   return {linsen:document.querySelectorAll('.st-li').length,
     fuerwen:document.querySelectorAll('#stfw .st-fw1').length,
     angebote:document.querySelectorAll('.st-a').length,
@@ -293,6 +294,9 @@ if(ab.kontakt<30) f.push('der Kontaktkasten ist leer');
 const ueber=await p.evaluate(()=>{
   const w=document.documentElement.clientWidth; const r=[];
   document.querySelectorAll('body *').forEach(e=>{
+    /* Karten in einer Wischreihe liegen absichtlich daneben —
+       die Reihe selbst scrollt und darf nicht überlaufen. */
+    if(e.closest('.st-kar') && !e.classList.contains('st-kar')) return;
     const b=e.getBoundingClientRect();
     if(b.width>0 && (b.right>w+1.5||b.left<-1.5))
       r.push((e.className||e.tagName)+' '+Math.round(b.right));
@@ -301,6 +305,27 @@ const ueber=await p.evaluate(()=>{
 if(ueber.length) f.push('laeuft auf 390px ueber: '+ueber.join(' | '));
 if(await p.evaluate(()=>document.documentElement.scrollWidth>
    document.documentElement.clientWidth+1)) f.push('die Seite scrollt waagerecht');
+
+/* Das Menü (2.12.): öffnet sich, jeder Link hat ein Ziel, und
+   ein Tipp darauf schließt es wieder. */
+const men=await p.evaluate(()=>{
+  const m=document.getElementById('stmenue'), k=document.getElementById('stburger');
+  if(!m||!k) return {fehlt:true};
+  const ziele=[...m.querySelectorAll('a')].map(a=>a.getAttribute('href'));
+  const tot=ziele.filter(h=>!h.startsWith('#')||!document.getElementById(h.slice(1)));
+  const kSicht=k.getBoundingClientRect().width>0;
+  k.click(); const auf=!m.hidden && document.body.classList.contains('st-offen');
+  m.querySelector('a').click(); const zu=m.hidden && !document.body.classList.contains('st-offen');
+  return {n:ziele.length,tot,kSicht,auf,zu};
+});
+if(men.fehlt) f.push('das Menü fehlt');
+else {
+  if(men.n<6) f.push('das Menü hat nur '+men.n+' Ziele');
+  if(men.tot.length) f.push('Menü-Links ohne Ziel: '+men.tot.join(', '));
+  if(!men.kSicht) f.push('der Menüknopf ist auf 390px nicht zu sehen');
+  if(!men.auf) f.push('das Menü geht nicht auf');
+  if(!men.zu) f.push('das Menü geht nach einem Tipp nicht wieder zu');
+}
 
 /* Kein Countdown, kein Zaehler — auch nicht als Deko. */
 const zaehler=await p.evaluate(()=>{

@@ -138,4 +138,62 @@
   html('stehr', '<ul class="st-ehr-l">' + S_EHRLICH.punkte.map(function(p){
     return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>');
 
+
+  /* ── Menü fürs Telefon (2.12.) ───────────────────────────────
+     Ein Knopf öffnet die Fläche, jeder Link darin schließt sie wieder.
+     Escape schließt auch. Solange sie offen ist, scrollt die Seite
+     dahinter nicht. */
+  var knopf = el('stburger'), menue = el('stmenue');
+  function menueZu(){
+    if(!menue || menue.hidden) return;
+    menue.hidden = true; knopf.setAttribute('aria-expanded','false');
+    document.body.classList.remove('st-offen');
+  }
+  function menueAuf(){
+    menue.hidden = false; knopf.setAttribute('aria-expanded','true');
+    document.body.classList.add('st-offen');
+    var erster = menue.querySelector('a'); if(erster) erster.focus();
+  }
+  if(knopf && menue){
+    knopf.addEventListener('click', function(){
+      if(menue.hidden) menueAuf(); else menueZu(); });
+    menue.addEventListener('click', function(e){
+      if(e.target.closest('a') || e.target === menue) menueZu(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ menueZu(); knopf.focus(); } });
+  }
+
+  /* Die Leiste bekommt einen Schatten, sobald die Seite läuft. */
+  var leiste = el('stleiste');
+  function schatten(){ if(leiste) leiste.classList.toggle('st-gerollt', window.scrollY > 8); }
+  window.addEventListener('scroll', schatten, {passive:true}); schatten();
+
+  /* ── Karussells: auf dem Telefon nebeneinander zum Wischen ────
+     Die Punkte darunter zeigen, wo man ist, und springen per Tipp. */
+  [].forEach.call(document.querySelectorAll('.st-kar'), function(k){
+    var n = k.children.length; if(n < 2) return;
+    var p = document.createElement('div'); p.className = 'st-punkte';
+    p.setAttribute('aria-hidden','true');
+    for(var i=0;i<n;i++){ var b=document.createElement('span'); p.appendChild(b); }
+    k.parentNode.insertBefore(p, k.nextSibling);
+    function jetzt(){
+      var x = k.scrollLeft, best = 0, d = 1e9;
+      for(var i=0;i<n;i++){ var dd=Math.abs(k.children[i].offsetLeft - k.offsetLeft - x);
+        if(dd<d){d=dd;best=i;} }
+      if(k.scrollLeft + k.clientWidth >= k.scrollWidth - 4) best = n-1;
+      for(var j=0;j<n;j++) p.children[j].classList.toggle('an', j===best);
+    }
+    [].forEach.call(p.children, function(b,i){ b.addEventListener('click', function(){
+      k.scrollTo({left:k.children[i].offsetLeft - k.offsetLeft, behavior:'smooth'}); }); });
+    k.addEventListener('scroll', jetzt, {passive:true}); jetzt();
+  });
+
+  /* ── Wer ich bin: auf dem Telefon erst der Anfang ─────────── */
+  var ich = el('stichtext'), mehr = el('stmehr');
+  if(ich && mehr){
+    ich.classList.add('st-zu');
+    mehr.addEventListener('click', function(){
+      ich.classList.remove('st-zu'); mehr.setAttribute('aria-expanded','true');
+      mehr.hidden = true; });
+  }
 })();
