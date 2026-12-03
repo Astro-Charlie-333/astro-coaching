@@ -686,6 +686,23 @@ body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
 /* Karten auf weißer Fläche: dann in Creme, sonst verschwinden sie. */
 .st-wrap > .st-ab:nth-of-type(even) :is(.st-a:not(:nth-child(2)),.st-fw1,.st-li,.st-p,.st-w,.st-schritte li,.st-so-hell li,.st-zitat,.st-k){
   background:var(--bg,#F6F1E7);}
+
+/* 3.12.: Das kleine Sonnensystem auch auf dem Telefon. Mandy: „Die cute
+   kleine Animation ist nicht dabei wie auf der Desktop Version."
+   Oben rechts im Kopf, hinter dem Text, damit die Frage weiter auf den
+   ersten Bildschirm passt. Etwas schneller als auf dem Rechner, weil es
+   kleiner ist und man die Bewegung sonst kaum sieht. */
+@media(max-width:879px){
+  .st-kopf{overflow:hidden;}
+  .st-kopf-text{position:relative;z-index:1;}
+  .st-bahnen{display:block;position:absolute;top:-30px;right:12px;width:160px;height:160px;
+    opacity:.95;pointer-events:none;}
+  .st-wort{max-width:calc(100% - 120px);text-wrap:balance;}
+}
+@media(max-width:879px) and (prefers-reduced-motion:no-preference){
+  .st-bahnen .lauf{animation-duration:40s;}
+  .st-bahnen .lauf2{animation-duration:60s;}
+}
 </style>
 </head><body class="sk-schwerkraft-arbeit">
 <a class="sk-sprung" href="#inhalt">Zum Inhalt springen</a>
