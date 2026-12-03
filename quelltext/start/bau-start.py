@@ -35,7 +35,74 @@ def lies(p):
     return p.read_text(encoding='utf-8')
 
 
-koerper = lies(hier / 'start-koerper.html')
+# Seit dem 3.12. ist Schwerkraft fünf Seiten statt einer. Mandy: „bei dem
+# Burger Menu dachte ich eher dass man dann auf andere Seiten kommt …
+# die Abschnitte sind nicht wirklich klar abgegrenzt und das Auge kommt
+# dann nicht mit. Vor allem wenn man mal an neurodivergence denkt."
+# Jede Seite hat ein Thema, eine eigene Farbe und einen eigenen Kopf.
+SEITEN = [  # Datei, Körper, Name im Menü, Kurzname in der Leiste
+    ('start.html', 'start-koerper.html', 'Start', 'Start'),
+    ('schwerkraft-angebote.html', 'sk-angebote-koerper.html', 'Angebote', 'Angebote'),
+    ('schwerkraft-arbeit.html', 'sk-arbeit-koerper.html', 'So arbeite ich', 'So arbeite ich'),
+    ('schwerkraft-ich.html', 'sk-ich-koerper.html', 'Über mich', 'Über mich'),
+    ('schwerkraft-kontakt.html', 'sk-kontakt-koerper.html', 'Kontakt', 'Kontakt'),
+]
+TITEL = {'start.html': 'Schwerkraft &middot; Coaching mit Mandy Netta',
+         'schwerkraft-angebote.html': 'Angebote &middot; Schwerkraft',
+         'schwerkraft-arbeit.html': 'So arbeite ich &middot; Schwerkraft',
+         'schwerkraft-ich.html': '&Uuml;ber mich &middot; Schwerkraft',
+         'schwerkraft-kontakt.html': 'Kontakt &middot; Schwerkraft'}
+koerper_je = {d: lies(hier / k) for d, k, _, _ in SEITEN}
+koerper = '\n'.join(koerper_je.values())
+
+
+def ent(t):
+    return (t.replace('Ü', '&Uuml;').replace('ü', '&uuml;')
+             .replace('ä', '&auml;').replace('ö', '&ouml;'))
+
+
+def leiste(aktiv):
+    """Leiste und Menü, für jede Seite mit ihrem eigenen Punkt markiert.
+    Keine Werkzeugleiste (kein ac-nav): die Links führen nur zu den
+    Schwerkraft-Seiten."""
+    def cur(d):
+        return ' aria-current="page"' if d == aktiv else ''
+    nav = ''.join(f'\n  <a href="{d}"{cur(d)}>{ent(kurz)}</a>'
+                  for d, _, _, kurz in SEITEN[1:])
+    men = ''.join(f'\n      <li><a href="{d}"{cur(d)}><span>{i:02d}</span>{ent(n)}</a></li>'
+                  for i, (d, _, n, _) in enumerate(SEITEN))
+    return f'''<a class="sk-sprung" href="#inhalt">Zum Inhalt springen</a>
+<div class="ac-leiste st-leiste" id="stleiste"><div class="ac-leiste-inner">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="10.5" fill="none" stroke="#A3623A" stroke-width="1"/>
+<circle cx="12" cy="12" r="4" fill="#24382F" stroke="#24382F" stroke-width="1"/></svg>
+<a class="ac-marke" href="start.html">Schwerkraft</a>
+<nav class="st-nav" aria-label="Seiten">{nav}
+</nav>
+<a class="st-leiste-w" href="start.html#sttuer">Dein Bild ansehen</a>
+<button class="st-burger" id="stburger" type="button" aria-expanded="false" aria-controls="stmenue"><span class="st-burger-l" aria-hidden="true"><i></i><i></i><i></i></span><span class="st-burger-t">Men&uuml;</span></button>
+</div></div>
+<div class="st-menue" id="stmenue" hidden>
+  <div class="st-menue-in">
+    <div class="st-menue-k">Schwerkraft &middot; Seiten</div>
+    <ol class="st-menue-l">{men}
+    </ol>
+    <a class="st-menue-kn" href="start.html#sttuer">Dein Bild kostenlos ansehen</a>
+  </div>
+</div>
+<div id="inhalt"></div>
+'''
+
+
+def fuss():
+    links = ' &middot; '.join(f'<a href="{d}">{ent(n)}</a>' for d, _, n, _ in SEITEN)
+    return f'''<footer class="st-fuss"><div class="st-wrap">
+  <div class="st-fuss-m" id="stfussmarke"></div>
+  <p class="sk-fuss-l">{links}</p>
+  <p class="st-fuss-z">Das Werkzeug auf dieser Seite hei&szlig;t
+  <a href="index.html">Astro-Charlie</a> und ist frei benutzbar.</p>
+</div></footer>'''
+
 daten = lies(hier / 'start-daten.js')
 app = lies(hier / 'start-app.js')
 
@@ -60,34 +127,39 @@ kopf = """<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8">
 # Seit dem 18.11. trägt die Tür denselben Look wie die Praxis: Stein,
 # Moos, Kupfer. Schwerkraft ist eine Marke; Astro-Charlie ist das
 # Werkzeug, das sie benutzt (Mandy am 17.11.).
-html = (kopf + lies(rit / 'basis.css') + "\n" + lies(hier.parent / 'wiki' / 'schwerkraft.css')
-        + "\n" + lies(hier / 'start-stil.css')
-        + '</style>\n</head><body>\n'
-        + koerper + "\n<script>\n" + daten + "\n" + app
-        + "\n</script>\n</body></html>\n")
-
+stil = (lies(rit / 'basis.css') + "\n" + lies(hier.parent / 'wiki' / 'schwerkraft.css')
+        + "\n" + lies(hier / 'start-stil.css'))
+app_kopf = (hier.parent / 'app' / 'app-kopf.html').read_text(encoding='utf-8')
+html = ''
+for d, _, _, _ in SEITEN:
+    seite = (kopf.replace('Schwerkraft &middot; Coaching mit Mandy Netta', TITEL[d])
+             + stil + '</style>\n</head><body class="sk-' + d.split('.')[0] + '">\n'
+             + leiste(d) + koerper_je[d] + '\n' + fuss()
+             + "\n<script>\n" + daten + "\n" + app + "\n</script>\n</body></html>\n")
+    seite = seite.replace('<head>', '<head>' + app_kopf, 1)
+    (wiki / d).write_text(seite, encoding='utf-8')
+    if d == 'start.html':
+        html = seite
 ziel = wiki / 'start.html'
-html = html.replace('<head>', '<head>' + (hier.parent / 'app' / 'app-kopf.html')
-                    .read_text(encoding='utf-8'), 1)
-ziel.write_text(html, encoding='utf-8')
 
 fehler, hinweise = list(startfehler), []
 
 # ── Die IDs, die das Skript füllt, gibt es auch ──────────────
-ids = set(re.findall(r'\bid="([A-Za-z0-9_-]+)"', koerper))
+ids = set(re.findall(r'\bid="([A-Za-z0-9_-]+)"', koerper + leiste('start.html') + fuss()))
 gesucht = set(re.findall(r"""\b(?:setz|html)\(['"]([A-Za-z0-9_-]+)['"]""", app))
 fehlt = gesucht - ids
 if fehlt:
     fehler.append('Skript füllt IDs, die es nicht gibt: ' + ', '.join(sorted(fehlt)))
 leer = ids - gesucht - {'stbestellen', 'stfuerwen', 'stmethode', 'stangebot', 'stabmachen', 'sttuer',
                         'stich', 'stnicht', 'stkontakt', 'stehrlich',
-                        'stleiste', 'stburger', 'stmenue', 'stmehr'}
+                        'stleiste', 'stburger', 'stmenue', 'stwohin', 'inhalt'}
 if leer:
     hinweise.append('IDs ohne Inhalt: ' + ', '.join(sorted(leer)))
 
-auf, zu = len(re.findall(r'<div\b', koerper)), len(re.findall(r'</div>', koerper))
-if auf != zu:
-    fehler.append(f'{auf} <div> gegen {zu} </div>')
+for d, k in koerper_je.items():
+    auf, zu = len(re.findall(r'<div\b', k)), len(re.findall(r'</div>', k))
+    if auf != zu:
+        fehler.append(f'{d}: {auf} <div> gegen {zu} </div>')
 
 # ── Alle Texte aus den Daten, als ein Block zum Prüfen ───────
 # Geprüft wird der Text, nicht das Markup — deshalb steht der Inhalt in
@@ -259,22 +331,84 @@ if(kopf.knoepfe!==2) f.push(kopf.knoepfe+' statt 2 Knoepfe im Kopf');
 if(kopf.knOben>844) f.push('der erste Knopf liegt unter dem ersten Bildschirm');
 if(!/Schwerkraft/.test(kopf.wort)) f.push('die Marke steht nicht im Kopf');
 
-/* Alle Abschnitte sind gefuellt — kein leeres Geruest. */
-const ab=await p.evaluate(()=>{
-  const n=i=>{const e=document.getElementById(i);
-    return e?e.textContent.trim().length:-1;};
-  return {linsen:document.querySelectorAll('.st-li').length,
-    fuerwen:document.querySelectorAll('#stfw .st-fw1').length,
-    angebote:document.querySelectorAll('.st-a').length,
-    schritte:document.querySelectorAll('.st-schritte li').length,
-    wege:document.querySelectorAll('.st-w').length,
-    grenzen:document.querySelectorAll('.st-n1').length,
-    krise:n('stkrise'), ich:n('stichtext'), ehrlich:n('stehr'),
-    kontakt:n('stkbox'),
-    mail:!!document.querySelector('.st-k-a'),
-    luecke:!!document.querySelector('.st-luecke'),
-    listen:[...document.querySelectorAll('.st-a-l')].map(u=>u.children.length)};
-});
+/* Alle Abschnitte sind gefuellt — kein leeres Geruest. Seit dem
+   3.12. verteilen sie sich auf fuenf Seiten; gezaehlt wird jede
+   Seite, und jeder Abschnitt muss auf einer davon stehen. */
+const SEITEN=SEITENLISTE;
+const ab={linsen:0,fuerwen:0,angebote:0,schritte:0,wege:0,grenzen:0,
+  krise:0,ich:0,ehrlich:0,kontakt:0,mail:false,luecke:false,listen:[]};
+const kopfe=[];
+for(const s of SEITEN){
+  const q=await (await b.newContext({viewport:{width:390,height:844}})).newPage();
+  q.on('pageerror',e=>f.push(s+': Skriptfehler: '+String(e.message).slice(0,130)));
+  await q.goto('file://WURZEL/'+s); await q.waitForTimeout(400);
+  const x=await q.evaluate(()=>{
+    const n=i=>{const e=document.getElementById(i);
+      return e?e.textContent.trim().length:0;};
+    return {linsen:document.querySelectorAll('.st-li').length,
+      fuerwen:document.querySelectorAll('#stfw .st-fw1').length,
+      angebote:document.querySelectorAll('.st-a').length,
+      schritte:document.querySelectorAll('.st-schritte li').length,
+      wege:document.querySelectorAll('.st-w').length,
+      grenzen:document.querySelectorAll('.st-n1').length,
+      krise:n('stkrise'), ich:n('stichtext'), ehrlich:n('stehr'),
+      kontakt:n('stkbox'),
+      mail:!!document.querySelector('.st-k-a'),
+      luecke:!!document.querySelector('.st-luecke'),
+      listen:[...document.querySelectorAll('.st-a-l')].map(u=>u.children.length),
+      h1:document.querySelectorAll('h1').length};
+  });
+  for(const k of ['linsen','fuerwen','angebote','schritte','wege','grenzen','krise','ich','ehrlich','kontakt'])
+    ab[k]=Math.max(ab[k],x[k]);
+  ab.mail=ab.mail||x.mail; ab.luecke=ab.luecke||x.luecke; ab.listen=ab.listen.concat(x.listen);
+  if(x.h1!==1) f.push(s+': '+x.h1+' Hauptueberschriften statt einer');
+
+  /* Auf 390 Pixeln laeuft nichts ueber. */
+  const ueber=await q.evaluate(()=>{
+    const w=document.documentElement.clientWidth; const r=[];
+    document.querySelectorAll('body *').forEach(e=>{
+      /* Karten in einer Wischreihe liegen absichtlich daneben —
+         die Reihe selbst scrollt und darf nicht überlaufen. */
+      if(e.closest('.st-kar') && !e.classList.contains('st-kar')) return;
+      if(e.closest('.sk-sprung')) return;
+      const b=e.getBoundingClientRect();
+      if(b.width>0 && (b.right>w+1.5||b.left<-1.5))
+        r.push((e.className||e.tagName)+' '+Math.round(b.right));
+    }); return r.slice(0,4);
+  });
+  if(ueber.length) f.push(s+' laeuft auf 390px ueber: '+ueber.join(' | '));
+  if(await q.evaluate(()=>document.documentElement.scrollWidth>
+     document.documentElement.clientWidth+1)) f.push(s+': die Seite scrollt waagerecht');
+
+  /* Das Menü: öffnet sich, führt zu allen fünf Seiten, markiert die
+     eigene, und ein Tipp auf den Knopf schließt es wieder. */
+  const men=await q.evaluate((selbst)=>{
+    const m=document.getElementById('stmenue'), k=document.getElementById('stburger');
+    if(!m||!k) return {fehlt:true};
+    const ziele=[...m.querySelectorAll('a')].map(a=>a.getAttribute('href').split('#')[0]);
+    const aktiv=[...m.querySelectorAll('[aria-current="page"]')].map(a=>a.getAttribute('href'));
+    const kSicht=k.getBoundingClientRect().width>0;
+    k.click(); const auf=!m.hidden && document.body.classList.contains('st-offen');
+    k.click(); const zu=m.hidden && !document.body.classList.contains('st-offen');
+    return {ziele,aktiv,kSicht,auf,zu};
+  }, s);
+  if(men.fehlt) f.push(s+': das Menü fehlt');
+  else {
+    for(const z of SEITEN) if(!men.ziele.includes(z)) f.push(s+': Menü führt nicht zu '+z);
+    if(men.aktiv.length!==1||men.aktiv[0]!==s) f.push(s+': Menü markiert die eigene Seite nicht');
+    if(!men.kSicht) f.push(s+': der Menüknopf ist auf 390px nicht zu sehen');
+    if(!men.auf) f.push(s+': das Menü geht nicht auf');
+    if(!men.zu) f.push(s+': das Menü geht nicht wieder zu');
+  }
+  /* Jeder Abschnitt hat eine sichtbare Überschrift, die sich abhebt:
+     mindestens 26px auf dem Telefon (Mandy am 3.12.: „die Überschriften
+     wie ‚Der Ablauf‘ sind so unauffällig, das geht unter"). */
+  const klein=await q.evaluate(()=>[...document.querySelectorAll('main .st-h2')]
+    .filter(h=>h.textContent.trim() && parseFloat(getComputedStyle(h).fontSize)<26)
+    .map(h=>h.textContent.trim().slice(0,30)));
+  if(klein.length) f.push(s+': Überschriften zu klein: '+klein.join(', '));
+  await q.close();
+}
 if(ab.linsen!==3) f.push(ab.linsen+' statt 3 Linsen');
 if(ab.fuerwen!==3) f.push(ab.fuerwen+' statt 3 Karten in Für wen');
 if(ab.angebote!==2) f.push(ab.angebote+' statt 2 Angebote');
@@ -285,47 +419,8 @@ if(ab.krise<200) f.push('der Krisenabschnitt ist zu kurz');
 if(ab.ich<120) f.push('„Wer ich bin" ist zu kurz');
 if(ab.ehrlich<200) f.push('der Ehrlichkeitsabschnitt ist zu kurz');
 ab.listen.forEach((n,i)=>{ if(n<3) f.push('Angebot '+(i+1)+' nennt nur '+n+' Dinge'); });
-/* Der Kontakt ist entweder eine Adresse oder eine sichtbare Luecke —
-   niemals still leer. */
 if(!ab.mail && !ab.luecke) f.push('der Kontakt ist still leer');
 if(ab.kontakt<30) f.push('der Kontaktkasten ist leer');
-
-/* Auf 390 Pixeln laeuft nichts ueber. */
-const ueber=await p.evaluate(()=>{
-  const w=document.documentElement.clientWidth; const r=[];
-  document.querySelectorAll('body *').forEach(e=>{
-    /* Karten in einer Wischreihe liegen absichtlich daneben —
-       die Reihe selbst scrollt und darf nicht überlaufen. */
-    if(e.closest('.st-kar') && !e.classList.contains('st-kar')) return;
-    const b=e.getBoundingClientRect();
-    if(b.width>0 && (b.right>w+1.5||b.left<-1.5))
-      r.push((e.className||e.tagName)+' '+Math.round(b.right));
-  }); return r.slice(0,4);
-});
-if(ueber.length) f.push('laeuft auf 390px ueber: '+ueber.join(' | '));
-if(await p.evaluate(()=>document.documentElement.scrollWidth>
-   document.documentElement.clientWidth+1)) f.push('die Seite scrollt waagerecht');
-
-/* Das Menü (2.12.): öffnet sich, jeder Link hat ein Ziel, und
-   ein Tipp darauf schließt es wieder. */
-const men=await p.evaluate(()=>{
-  const m=document.getElementById('stmenue'), k=document.getElementById('stburger');
-  if(!m||!k) return {fehlt:true};
-  const ziele=[...m.querySelectorAll('a')].map(a=>a.getAttribute('href'));
-  const tot=ziele.filter(h=>!h.startsWith('#')||!document.getElementById(h.slice(1)));
-  const kSicht=k.getBoundingClientRect().width>0;
-  k.click(); const auf=!m.hidden && document.body.classList.contains('st-offen');
-  m.querySelector('a').click(); const zu=m.hidden && !document.body.classList.contains('st-offen');
-  return {n:ziele.length,tot,kSicht,auf,zu};
-});
-if(men.fehlt) f.push('das Menü fehlt');
-else {
-  if(men.n<6) f.push('das Menü hat nur '+men.n+' Ziele');
-  if(men.tot.length) f.push('Menü-Links ohne Ziel: '+men.tot.join(', '));
-  if(!men.kSicht) f.push('der Menüknopf ist auf 390px nicht zu sehen');
-  if(!men.auf) f.push('das Menü geht nicht auf');
-  if(!men.zu) f.push('das Menü geht nach einem Tipp nicht wieder zu');
-}
 
 /* Kein Countdown, kein Zaehler — auch nicht als Deko. */
 const zaehler=await p.evaluate(()=>{
@@ -345,7 +440,8 @@ await b.close();})();
 '''
 
 pp = hier / '.probe-start.js'
-pp.write_text(probe.replace('ZIEL', str(ziel)), encoding='utf-8')
+pp.write_text(probe.replace('ZIEL', str(ziel)).replace('WURZEL', str(wiki.resolve()))
+              .replace('SEITENLISTE', json.dumps([d for d, _, _, _ in SEITEN])), encoding='utf-8')
 try:
     r = subprocess.run(['node', str(pp)], capture_output=True, text=True, timeout=120)
     if r.returncode != 0:

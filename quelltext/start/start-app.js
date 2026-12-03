@@ -159,6 +159,8 @@
       if(menue.hidden) menueAuf(); else menueZu(); });
     menue.addEventListener('click', function(e){
       if(e.target.closest('a') || e.target === menue) menueZu(); });
+    /* Zurück aus dem Verlauf: das Menü ist dann zu. */
+    window.addEventListener('pageshow', menueZu);
     document.addEventListener('keydown', function(e){
       if(e.key === 'Escape'){ menueZu(); knopf.focus(); } });
   }
@@ -188,12 +190,4 @@
     k.addEventListener('scroll', jetzt, {passive:true}); jetzt();
   });
 
-  /* ── Wer ich bin: auf dem Telefon erst der Anfang ─────────── */
-  var ich = el('stichtext'), mehr = el('stmehr');
-  if(ich && mehr){
-    ich.classList.add('st-zu');
-    mehr.addEventListener('click', function(){
-      ich.classList.remove('st-zu'); mehr.setAttribute('aria-expanded','true');
-      mehr.hidden = true; });
-  }
 })();
