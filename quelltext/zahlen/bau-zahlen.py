@@ -405,6 +405,10 @@ const liste=[
 const BREITEN=[320,360,390,600,768,1024,1440,1600];
 (async()=>{
 const b=await chromium.launch(); const f=[]; const notiz={};
+/* Was auf der Seite steht, an jeder Stelle, an der ohnehin
+   abgelesen wird. Geprueft wird in Python: Der Rauchlauf
+   berichtet, die Regel entscheidet (REGELN.md 6e). */
+const texte=[];
 const ctx=await b.newContext({viewport:{width:390,height:900}});
 const p=await ctx.newPage();
 p.on('pageerror',e=>f.push('JS: '+String(e.message).slice(0,150)));
@@ -419,6 +423,7 @@ await p.goto('file://ZIEL'); await p.waitForTimeout(800);
 const bad=/undefined|NaN|\[object|&[a-z]+;|sie machst|dein Sonne/;
 async function schlecht(wo){
   const t=await p.evaluate(()=>document.body.innerText);
+  texte.push([wo,t]);
   const m=t.match(bad); if(m) f.push('schlechter Text bei '+wo+': "'+
     t.slice(Math.max(0,t.indexOf(m[0])-50), t.indexOf(m[0])+50).replace(/\n/g,' ')+'"');
 }
@@ -621,7 +626,7 @@ notiz.ohneProfil.adresse=await p2.evaluate(
   ()=>document.querySelectorAll('#zwohnerg .z-wohnerg').length);
 f2.forEach(x=>f.push('ohne Profil: '+x));
 
-console.log(JSON.stringify({notiz,fehler:[...new Set(f)]}));
+console.log(JSON.stringify({notiz,fehler:[...new Set(f)],texte}));
 await b.close();})();
 """.replace('ZIEL', str(ziel)), encoding='utf-8')
 
@@ -679,6 +684,31 @@ finally:
 if pr:
     for x in pr['fehler']:
         fehler.append(x)
+    # ── Keine Zahl im sichtbaren Text trägt einen Punkt ─────────
+    #     `REGELN.md` Abschnitt 4 verlangt das Komma, und die Regel
+    #     dafür steht seit dem 2026-11-26 an einer Stelle — gerufen
+    #     hat sie bis zum 2026-12-03 fast niemand (Aufgabe 100).
+    #     Die Zahl mit dem Punkt entsteht erst beim Zeichnen; kein
+    #     Blick in den Quelltext findet sie. Auf dieser Seite wiegt
+    #     das besonders: Sie rechnet Quoten und Abweichungen aus.
+    #
+    #     Gelesen wird an jeder Stelle, an der die Rauchprobe ohnehin
+    #     abliest — welche Zahlen dastehen, entscheidet die gewählte
+    #     Zahl und die Schule, also wäre eine Prüfung an einer
+    #     Stelle eine, deren Fall heute nicht vorkam (REGELN.md 6e).
+    _texte = pr.get('texte') or []
+    if len(_texte) < 5:
+        fehler.append(f'die Rauchprobe hat nur {len(_texte)} Lagen gelesen'
+                      ' — ohne Text prüft die Zahlenregel nichts')
+    for _lage, _text in _texte:
+        fehler += pruefwerk.pruefe_dezimalpunkte(_text, f'der Seite ({_lage})')
+    #     Und die Gegenprobe: ein grüner Riegel kann auch heißen, dass
+    #     er heute nichts zu finden hatte (REGELN.md 6e).
+    if _texte and not pruefwerk.pruefe_dezimalpunkte(
+            _texte[0][1] + '\nOrbis 3.00 Grad'):
+        fehler.append('die Zahlenprüfung schlägt auf dem Text dieser Seite '
+                      'nicht mehr an — dann hält sie nur, was heute '
+                      'zufällig nicht dasteht')
     s, n = pr['notiz'], pr['notiz']['start']
     if n['karten'] != 8:        fehler.append(f'{n["karten"]} statt 8 Karten im Blatt')
     if n['segmente'] != 9:      fehler.append(f'{n["segmente"]} statt 9 Ringsegmente')
