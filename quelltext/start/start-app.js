@@ -43,11 +43,17 @@
   setz('stbtitel', S_PRODUKTE.titel);
   setz('stbsatz', S_PRODUKTE.satz);
   function mailLink(p){
-    var zeilen = (p.mail || S_PRODUKTE.mail).map(function(z){
-      return z.replace('{n}', p.n).replace('{preis}', p.preis); });
-    if (p.zwei) zeilen = zeilen.slice(0, 9).concat(S_PRODUKTE.mailZwei, zeilen.slice(9));
+    var zeilen = [];
+    (p.mail || S_PRODUKTE.mail).forEach(function(z){
+      if (z === '{zwei}') { if (p.zwei) zeilen = zeilen.concat(S_PRODUKTE.mailZwei); }
+      else if (z === '{ende}') zeilen = zeilen.concat(S_PRODUKTE.mailEnde);
+      else zeilen.push(z);
+    });
+    zeilen = zeilen.map(function(z){
+      return z.replace('{strich}', S_PRODUKTE.strich).replace('{n}', p.n)
+              .replace('{en}', p.en || p.n).replace('{preis}', p.preis); });
     return 'mailto:' + S_KONTAKT.mail + '?subject='
-      + encodeURIComponent(S_PRODUKTE.betreff + p.n)
+      + encodeURIComponent(S_PRODUKTE.betreff + p.n + ' / ' + (p.en || p.n))
       + '&body=' + encodeURIComponent(zeilen.join('\n'));
   }
   html('stprod', S_PRODUKTE.liste.map(function(p, i){
@@ -124,8 +130,11 @@
      Solange keine Adresse eingetragen ist, steht hier eine sichtbare
      Lücke. Keine erfundene Adresse, kein Formular ins Nichts. */
   if(S_KONTAKT.mail){
-    html('stkbox', '<div class="st-k"><a class="st-k-a" href="mailto:'
-      + esc(S_KONTAKT.mail) + '">' + esc(S_KONTAKT.mail) + '</a>'
+    var kontaktLink = 'mailto:' + S_KONTAKT.mail
+      + (S_KONTAKT.vorlage ? '?subject=' + encodeURIComponent(S_KONTAKT.betreff)
+        + '&body=' + encodeURIComponent(S_KONTAKT.vorlage.join('\n')) : '');
+    html('stkbox', '<div class="st-k"><a class="st-k-a" href="'
+      + esc(kontaktLink) + '">' + esc(S_KONTAKT.mail) + '</a>'
       + '<p class="st-k-z">' + esc(S_KONTAKT.zusatz) + '</p></div>');
   } else {
     html('stkbox', '<div class="st-luecke"><b>'
