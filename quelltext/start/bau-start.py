@@ -35,6 +35,23 @@ def lies(p):
     return p.read_text(encoding='utf-8')
 
 
+# Das Werkzeug (Astro-Charlie) ist von Schwerkraft aus vorerst nicht zu
+# sehen. Mandy am 4.12.: „für den Anfang rausnehmen sich selbst ein Bild
+# von sich zu machen. Da das noch nicht richtig gut ist … erst mal nur als
+# Website nutzen für mein Coaching ohne Spielwiese für andere … und zu
+# einem späteren Zeitpunkt integrieren." Zum Wiedereinblenden: True.
+# Dann kommen der Abschnitt „Ein Anfang, der nichts kostet", der erste
+# Knopf im Kopf und die Links in Leiste, Menü und Fuß zurück.
+WERKZEUG_SICHTBAR = False
+
+
+def werkzeug(t):
+    """Behält die Blöcke <!--WERKZEUG:an--> oder <!--WERKZEUG:aus-->."""
+    weg = 'aus' if WERKZEUG_SICHTBAR else 'an'
+    t = re.sub(r'<!--WERKZEUG:%s-->.*?<!--/WERKZEUG-->' % weg, '', t, flags=re.S)
+    return re.sub(r'<!--/?WERKZEUG(?::an|:aus)?-->', '', t)
+
+
 # Seit dem 3.12. ist Schwerkraft fünf Seiten statt einer. Mandy: „bei dem
 # Burger Menu dachte ich eher dass man dann auf andere Seiten kommt …
 # die Abschnitte sind nicht wirklich klar abgegrenzt und das Auge kommt
@@ -52,7 +69,7 @@ TITEL = {'start.html': 'Schwerkraft &middot; Coaching mit Mandy Netta',
          'schwerkraft-arbeit.html': 'So arbeite ich &middot; Schwerkraft',
          'schwerkraft-ich.html': '&Uuml;ber mich &middot; Schwerkraft',
          'schwerkraft-kontakt.html': 'Kontakt &middot; Schwerkraft'}
-koerper_je = {d: lies(hier / k) for d, k, _, _ in SEITEN}
+koerper_je = {d: werkzeug(lies(hier / k)) for d, k, _, _ in SEITEN}
 koerper = '\n'.join(koerper_je.values())
 
 
@@ -71,6 +88,12 @@ def leiste(aktiv):
                   for d, _, _, kurz in SEITEN[1:])
     men = ''.join(f'\n      <li><a href="{d}"{cur(d)}><span>{i:02d}</span>{ent(n)}</a></li>'
                   for i, (d, _, n, _) in enumerate(SEITEN))
+    if WERKZEUG_SICHTBAR:
+        knopf = '<a class="st-leiste-w" href="start.html#sttuer">Dein Bild ansehen</a>'
+        menue_kn = '<a class="st-menue-kn" href="start.html#sttuer">Dein Bild kostenlos ansehen</a>'
+    else:
+        knopf = '<a class="st-leiste-w" href="schwerkraft-kontakt.html">Schreib mir</a>'
+        menue_kn = '<a class="st-menue-kn" href="schwerkraft-angebote.html">Zu den Angeboten</a>'
     return f'''<a class="sk-sprung" href="#inhalt">Zum Inhalt springen</a>
 <div class="ac-leiste st-leiste" id="stleiste"><div class="ac-leiste-inner">
 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -79,7 +102,7 @@ def leiste(aktiv):
 <a class="ac-marke" href="start.html">Schwerkraft</a>
 <nav class="st-nav" aria-label="Seiten">{nav}
 </nav>
-<a class="st-leiste-w" href="start.html#sttuer">Dein Bild ansehen</a>
+{knopf}
 <button class="st-burger" id="stburger" type="button" aria-expanded="false" aria-controls="stmenue"><span class="st-burger-l" aria-hidden="true"><i></i><i></i><i></i></span><span class="st-burger-t">Men&uuml;</span></button>
 </div></div>
 <div class="st-menue" id="stmenue" hidden>
@@ -87,7 +110,7 @@ def leiste(aktiv):
     <div class="st-menue-k">Schwerkraft &middot; Seiten</div>
     <ol class="st-menue-l">{men}
     </ol>
-    <a class="st-menue-kn" href="start.html#sttuer">Dein Bild kostenlos ansehen</a>
+    {menue_kn}
   </div>
 </div>
 <div id="inhalt"></div>
@@ -96,11 +119,13 @@ def leiste(aktiv):
 
 def fuss():
     links = ' &middot; '.join(f'<a href="{d}">{ent(n)}</a>' for d, _, n, _ in SEITEN)
+    werkzeug_satz = ('  <p class="st-fuss-z">Das Werkzeug auf dieser Seite hei&szlig;t\n'
+                     '  <a href="index.html">Astro-Charlie</a> und ist frei benutzbar.</p>'
+                     if WERKZEUG_SICHTBAR else '')
     return f'''<footer class="st-fuss"><div class="st-wrap">
   <div class="st-fuss-m" id="stfussmarke"></div>
   <p class="sk-fuss-l">{links}</p>
-  <p class="st-fuss-z">Das Werkzeug auf dieser Seite hei&szlig;t
-  <a href="index.html">Astro-Charlie</a> und ist frei benutzbar.</p>
+{werkzeug_satz}
 </div></footer>'''
 
 daten = lies(hier / 'start-daten.js')
@@ -148,6 +173,8 @@ fehler, hinweise = list(startfehler), []
 ids = set(re.findall(r'\bid="([A-Za-z0-9_-]+)"', koerper + leiste('start.html') + fuss()))
 gesucht = set(re.findall(r"""\b(?:setz|html)\(['"]([A-Za-z0-9_-]+)['"]""", app))
 fehlt = gesucht - ids
+if not WERKZEUG_SICHTBAR:  # der Abschnitt ist ausgeblendet, das Skript läuft ins Leere
+    fehlt -= {'sttuertitel', 'sttuertext', 'stwege'}
 if fehlt:
     fehler.append('Skript füllt IDs, die es nicht gibt: ' + ', '.join(sorted(fehlt)))
 leer = ids - gesucht - {'stbestellen', 'stfuerwen', 'stmethode', 'stangebot', 'stabmachen', 'sttuer',
@@ -328,6 +355,20 @@ if(!kopf.frage) f.push('der Kopf hat keine Frage');
 if(kopf.frage && !kopf.frage.endsWith('?')) f.push('die Kopfzeile ist keine Frage: '+kopf.frage.slice(0,50));
 if(kopf.hoehe>700) f.push('die Frage endet erst bei '+kopf.hoehe+'px — nicht auf dem ersten Bildschirm');
 if(kopf.knoepfe!==2) f.push(kopf.knoepfe+' statt 2 Knoepfe im Kopf');
+/* Ist das Werkzeug ausgeblendet, fuehrt von Schwerkraft kein Link
+   mehr hinein (Mandy am 4.12.). */
+if(!WSICHT){
+  for(const s of SEITENLISTE){
+    const q=await (await b.newContext()).newPage(); await q.goto('file://WURZEL/'+s);
+    const rein=await q.evaluate(()=>[...document.querySelectorAll('a[href]')]
+      .map(a=>a.getAttribute('href').split('#')[0])
+      .filter(h=>h && !/^(start|schwerkraft-[a-z]+)\.html$/.test(h) && !/^(mailto:|https?:)/.test(h)));
+    if(rein.length) f.push(s+' verlinkt noch ins Werkzeug: '+rein.slice(0,4).join(', '));
+    const charlie=await q.evaluate(()=>/Astro-Charlie|Werkzeug/.test(document.body.innerText));
+    if(charlie) f.push(s+' nennt noch das Werkzeug');
+    await q.close();
+  }
+}
 if(kopf.knOben>844) f.push('der erste Knopf liegt unter dem ersten Bildschirm');
 if(!/Schwerkraft/.test(kopf.wort)) f.push('die Marke steht nicht im Kopf');
 
@@ -413,7 +454,7 @@ if(ab.linsen!==3) f.push(ab.linsen+' statt 3 Linsen');
 if(ab.fuerwen!==3) f.push(ab.fuerwen+' statt 3 Karten in Für wen');
 if(ab.angebote!==2) f.push(ab.angebote+' statt 2 Angebote');
 if(ab.schritte!==4) f.push(ab.schritte+' statt 4 Schritte im Ablauf');
-if(ab.wege!==3) f.push(ab.wege+' statt 3 Wege hinein');
+if(ab.wege!==WEGE) f.push(ab.wege+' statt '+WEGE+' Wege hinein');
 if(ab.grenzen<4) f.push('nur '+ab.grenzen+' Grenzen — zu wenige');
 if(ab.krise<200) f.push('der Krisenabschnitt ist zu kurz');
 if(ab.ich<120) f.push('„Wer ich bin" ist zu kurz');
@@ -441,7 +482,7 @@ await b.close();})();
 
 pp = hier / '.probe-start.js'
 pp.write_text(probe.replace('ZIEL', str(ziel)).replace('WURZEL', str(wiki.resolve()))
-              .replace('SEITENLISTE', json.dumps([d for d, _, _, _ in SEITEN])), encoding='utf-8')
+              .replace('WSICHT', 'true' if WERKZEUG_SICHTBAR else 'false').replace('WEGE', '3' if WERKZEUG_SICHTBAR else '0').replace('SEITENLISTE', json.dumps([d for d, _, _, _ in SEITEN])), encoding='utf-8')
 try:
     r = subprocess.run(['node', str(pp)], capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
