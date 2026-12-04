@@ -557,17 +557,6 @@ section[id],header{scroll-margin-top:64px;}
 html{scroll-behavior:smooth;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.st-menue{animation:none;}}
 
-/* Weiterlesen bei „Wer ich bin" */
-.st-mehr{display:none;}
-@media(max-width:699px){
-  .st-ich.st-zu > :not(:first-child){display:none;}
-  .st-ich.st-zu > p:first-child{margin-bottom:0;}
-  .st-ich.st-zu + .st-mehr{display:inline-flex;align-items:center;gap:8px;margin-top:14px;
-    border:0;background:#fff;color:var(--text,#1B1B1B);border-radius:999px;padding:11px 18px;
-    font:inherit;font-weight:600;font-size:15px;cursor:pointer;}
-  .st-ich.st-zu + .st-mehr::after{content:"↓";color:var(--sk-kupfer,#F05A28);}
-}
-
 /* ── Telefon: kürzer, ruhiger, zum Wischen ──────────────────── */
 .st-punkte{display:none;}
 @media(max-width:699px){
@@ -607,46 +596,144 @@ html{scroll-behavior:smooth;}
   .st-s-d{font-size:14.2px;}
   .st-nicht{margin-top:44px;padding:40px 0 36px;}
 }
+
+/* ═══ 3.12.: Fünf Seiten, klare Abschnitte ═══════════════════
+   Mandy: „die Überschriften wie ‚Der Ablauf' sind so unauffällig …
+   die Abschnitte sind nicht wirklich klar abgegrenzt und das Auge
+   kommt dann nicht mit. Vor allem wenn man mal an neurodivergence
+   denkt." Darum: jede Seite eine Farbe, jeder Abschnitt eine eigene
+   Fläche, jede Überschrift groß, mit Marke darüber und Balken darunter. */
+body{--akz:var(--sk-kupfer,#F05A28);--akz-text:#fff;--akz-hell:#FCE4D6;}
+body.sk-schwerkraft-arbeit{--akz:#11897C;--akz-hell:#D3EEEA;}
+body.sk-schwerkraft-ich{--akz:#F2B33D;--akz-text:#1B1B1B;--akz-hell:#FBEACB;}
+body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
+
+.sk-sprung{position:absolute;left:12px;top:-60px;z-index:60;background:#1B1B1B;color:#fff;
+  padding:10px 14px;border-radius:10px;}
+.sk-sprung:focus{top:10px;}
+.st-nav a[aria-current="page"]{background:var(--akz);color:var(--akz-text);}
+.st-menue-l a[aria-current="page"]{color:var(--sk-kupfer-hell,#F2B33D);}
+.st-menue-l a[aria-current="page"]::after{content:"hier";margin-left:auto;font-family:var(--mono);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#CFE0FF;}
+
+/* Seitenkopf der Unterseiten */
+.sk-seitenkopf{background:var(--akz);color:var(--akz-text);}
+.sk-seitenkopf-in{max-width:1040px;margin:0 auto;padding:44px 20px 40px;position:relative;}
+.sk-seitenkopf-in::after{content:"";position:absolute;right:20px;bottom:-1px;width:120px;height:60px;
+  border-radius:120px 120px 0 0;background:var(--bg,#F6F1E7);opacity:.95;}
+.sk-seitenkopf-k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.85;margin-bottom:12px;}
+.sk-seitenkopf-t{color:inherit;font-family:var(--serif);font-weight:600;font-size:clamp(34px,8.5vw,60px);
+  line-height:1.04;letter-spacing:-.02em;margin:0 0 12px;max-width:16ch;}
+.sk-seitenkopf-s{font-size:17px;line-height:1.55;max-width:46ch;margin:0;opacity:.95;}
+
+/* Abschnitte: eigene Fläche, klarer Anfang */
+.st-wrap > .st-ab{padding:56px 0 52px;position:relative;}
+.st-wrap > .st-ab + .st-ab,
+.st-wrap > .st-ab + .sk-weiter{margin-top:0;}
+.st-wrap > .st-ab:nth-of-type(even){background:#fff;box-shadow:0 0 0 100vmax #fff;
+  clip-path:inset(0 -100vmax);}
+.st-ue{margin-bottom:26px;}
+.st-ue-k{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;background:var(--akz);color:var(--akz-text);
+  padding:6px 12px;border-radius:999px;margin-bottom:14px;}
+.st-h2{font-size:clamp(30px,7.4vw,44px)!important;line-height:1.1;letter-spacing:-.015em;
+  font-weight:600;margin:0 0 12px;}
+.st-h2::after{content:"";display:block;width:56px;height:6px;border-radius:6px;
+  background:var(--akz);margin-top:14px;}
+.st-h2-hell::after{background:var(--sk-kupfer-hell,#F2B33D);}
+.st-ehr .st-h3{font-size:clamp(24px,6vw,32px);}
+
+/* Startseite: vier Türen */
+.sk-tueren{display:grid;gap:12px;grid-template-columns:1fr;}
+@media(min-width:700px){.sk-tueren{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}}
+.sk-tuer{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;
+  column-gap:14px;align-items:center;text-decoration:none;color:#1B1B1B;
+  border-radius:24px;padding:20px 20px 20px 18px;background:var(--t-bg);
+  transition:transform .15s ease;}
+.sk-tuer::after{content:"→";grid-row:1 / span 2;grid-column:3;font-size:22px;}
+.sk-tuer:hover{transform:translateY(-2px);}
+.sk-tuer-n{grid-row:1 / span 2;width:44px;height:44px;border-radius:50%;background:var(--t-akz);
+  color:var(--t-text);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:600;}
+.sk-tuer b{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15;}
+.sk-tuer > span:last-of-type{font-size:14.5px;line-height:1.45;color:#3E3A33;}
+.sk-tuer.sk-orange{--t-bg:#FCE4D6;--t-akz:#F05A28;--t-text:#fff;}
+.sk-tuer.sk-petrol{--t-bg:#D3EEEA;--t-akz:#11897C;--t-text:#fff;}
+.sk-tuer.sk-senf{--t-bg:#FBEACB;--t-akz:#F2B33D;--t-text:#1B1B1B;}
+.sk-tuer.sk-kobalt{--t-bg:#DCE6FB;--t-akz:#1F4FD8;--t-text:#fff;}
+
+/* Weiter am Seitenende */
+.sk-weiter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;
+  margin:8px 0 56px;padding:22px 22px;border-radius:24px;background:#1B1B1B;color:#fff;
+  text-decoration:none;}
+.sk-weiter-k{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sk-kupfer-hell,#F2B33D);}
+.sk-weiter-t{grid-column:1;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2;}
+.sk-weiter-p{grid-column:2;grid-row:1 / span 2;width:48px;height:48px;border-radius:50%;
+  background:var(--akz);color:var(--akz-text);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.sk-fuss-l{font-size:14.5px;line-height:2;margin:10px 0;}
+.sk-fuss-l a{white-space:nowrap;}
+.st-fuss .st-wrap{padding-top:8px;padding-bottom:8px;}
+
+@media(max-width:699px){
+  .st-wrap > .st-ab{padding:44px 0 40px;}
+  .sk-seitenkopf-in{padding:34px 20px 34px;}
+  .sk-seitenkopf-in::after{width:80px;height:40px;}
+  .sk-seitenkopf-s{font-size:16px;}
+}
+
+/* Karten auf weißer Fläche: dann in Creme, sonst verschwinden sie. */
+.st-wrap > .st-ab:nth-of-type(even) :is(.st-a:not(:nth-child(2)),.st-fw1,.st-li,.st-p,.st-w,.st-schritte li,.st-so-hell li,.st-zitat,.st-k){
+  background:var(--bg,#F6F1E7);}
+
+/* 3.12.: Das kleine Sonnensystem auch auf dem Telefon. Mandy: „Die cute
+   kleine Animation ist nicht dabei wie auf der Desktop Version."
+   Oben rechts im Kopf, hinter dem Text, damit die Frage weiter auf den
+   ersten Bildschirm passt. Etwas schneller als auf dem Rechner, weil es
+   kleiner ist und man die Bewegung sonst kaum sieht. */
+@media(max-width:879px){
+  .st-kopf{overflow:hidden;}
+  .st-kopf-text{position:relative;z-index:1;}
+  .st-bahnen{display:block;position:absolute;top:-30px;right:12px;width:160px;height:160px;
+    opacity:.95;pointer-events:none;}
+  .st-wort{max-width:calc(100% - 120px);text-wrap:balance;}
+}
+@media(max-width:879px) and (prefers-reduced-motion:no-preference){
+  .st-bahnen .lauf{animation-duration:40s;}
+  .st-bahnen .lauf2{animation-duration:60s;}
+}
 </style>
-</head><body>
+</head><body class="sk-start">
+<a class="sk-sprung" href="#inhalt">Zum Inhalt springen</a>
 <div class="ac-leiste st-leiste" id="stleiste"><div class="ac-leiste-inner">
 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
 <circle cx="12" cy="12" r="10.5" fill="none" stroke="#A3623A" stroke-width="1"/>
 <circle cx="12" cy="12" r="4" fill="#24382F" stroke="#24382F" stroke-width="1"/></svg>
 <a class="ac-marke" href="start.html">Schwerkraft</a>
-<!-- Keine Werkzeugleiste auf der T&uuml;r (kein ac-nav): die Links hier
-     f&uuml;hren nur zu den Abschnitten dieser Seite. Mandy am 2.12.: mobil
-     zu erschlagen, ein Men&uuml; muss her. Auf dem Rechner stehen die
-     Abschnitte in der Leiste, auf dem Telefon hinter dem Knopf. -->
-<nav class="st-nav" aria-label="Abschnitte">
-  <a href="#stfuerwen">F&uuml;r wen</a>
-  <a href="#stbestellen">Angebote</a>
-  <a href="#stabmachen">Ablauf</a>
-  <a href="#stich">&Uuml;ber mich</a>
-  <a href="#stkontakt">Kontakt</a>
+<nav class="st-nav" aria-label="Seiten">
+  <a href="schwerkraft-angebote.html">Angebote</a>
+  <a href="schwerkraft-arbeit.html">So arbeite ich</a>
+  <a href="schwerkraft-ich.html">&Uuml;ber mich</a>
+  <a href="schwerkraft-kontakt.html">Kontakt</a>
 </nav>
-<a class="st-leiste-w" href="#sttuer">Dein Bild ansehen</a>
+<a class="st-leiste-w" href="start.html#sttuer">Dein Bild ansehen</a>
 <button class="st-burger" id="stburger" type="button" aria-expanded="false" aria-controls="stmenue"><span class="st-burger-l" aria-hidden="true"><i></i><i></i><i></i></span><span class="st-burger-t">Men&uuml;</span></button>
 </div></div>
-
-<!-- Das Men&uuml; f&uuml;rs Telefon: eine ganze Fl&auml;che, gro&szlig;e Ziele, oben schlie&szlig;en. -->
 <div class="st-menue" id="stmenue" hidden>
   <div class="st-menue-in">
-    <div class="st-menue-k">Schwerkraft &middot; auf dieser Seite</div>
+    <div class="st-menue-k">Schwerkraft &middot; Seiten</div>
     <ol class="st-menue-l">
-      <li><a href="#stfuerwen"><span>01</span>F&uuml;r wen das ist</a></li>
-      <li><a href="#stmethode"><span>02</span>Wie ich arbeite</a></li>
-      <li><a href="#stbestellen"><span>03</span>Zum Bestellen</a></li>
-      <li><a href="#stangebot"><span>04</span>Mit Gespr&auml;ch</a></li>
-      <li><a href="#stabmachen"><span>05</span>Der Ablauf</a></li>
-      <li><a href="#sttuer"><span>06</span>Kostenlos ansehen</a></li>
-      <li><a href="#stich"><span>07</span>Wer ich bin</a></li>
-      <li><a href="#stkontakt"><span>08</span>Kontakt</a></li>
+      <li><a href="start.html" aria-current="page"><span>00</span>Start</a></li>
+      <li><a href="schwerkraft-angebote.html"><span>01</span>Angebote</a></li>
+      <li><a href="schwerkraft-arbeit.html"><span>02</span>So arbeite ich</a></li>
+      <li><a href="schwerkraft-ich.html"><span>03</span>&Uuml;ber mich</a></li>
+      <li><a href="schwerkraft-kontakt.html"><span>04</span>Kontakt</a></li>
     </ol>
-    <a class="st-menue-kn" href="#stbestellen">Zum Bestellen</a>
+    <a class="st-menue-kn" href="start.html#sttuer">Dein Bild kostenlos ansehen</a>
   </div>
 </div>
-
+<div id="inhalt"></div>
 <!-- Der erste Bildschirm macht eine Aussage, statt die Seite
      anzuk&uuml;ndigen (ENTWURF Abschnitt 6 und 8.6). Dunkel, weil die
      dunklen Fl&auml;chen das St&auml;rkste sind, was diese Gestaltung hat. -->
@@ -658,7 +745,7 @@ html{scroll-behavior:smooth;}
     <p class="st-satz" id="stsatz"></p>
     <div class="st-knoepfe">
       <a class="st-kn st-kn-1" href="#sttuer">Erst mal dein Bild ansehen</a>
-      <a class="st-kn st-kn-2" href="#stbestellen">Was ich anbiete</a>
+      <a class="st-kn st-kn-2" href="schwerkraft-angebote.html">Was ich anbiete</a>
     </div>
     <ol class="st-so" id="stso" aria-label="So funktioniert es"></ol>
     <p class="st-rolle" id="strolle"></p>
@@ -680,59 +767,22 @@ html{scroll-behavior:smooth;}
 
 <main class="st-wrap">
 
-<!-- Für wen: Text in start-daten.js (S_FUERWEN) -->
-<section class="st-ab" id="stfuerwen">
+<!-- Die Startseite ist kurz (Mandy am 3.12.: das Men&uuml; soll auf
+     eigene Seiten f&uuml;hren, und die Abschnitte m&uuml;ssen klar getrennt
+     sein, gerade f&uuml;r neurodivergente Augen). Hier stehen nur die
+     T&uuml;ren; was dahinter liegt, hat jeweils eine eigene Seite. -->
+<section class="st-ab" id="stwohin">
   <div class="st-ue">
-    <div class="st-ue-k">Vielleicht bist das du</div>
-    <h2 class="st-h2" id="stfwtitel"></h2>
-    <p class="st-sub" id="stfwsatz"></p>
+    <div class="st-ue-k">Was du hier findest</div>
+    <h2 class="st-h2">Wo willst du hin?</h2>
+    <p class="st-sub">Vier Seiten, jede mit genau einem Thema. Du musst nichts der Reihe nach lesen.</p>
   </div>
-  <div class="st-fw st-kar" id="stfw"></div>
-  <p class="st-nach" id="stfwnach"></p>
-</section>
-
-<!-- Wie ich arbeite: drei Linsen, drei Karten -->
-<section class="st-ab" id="stmethode">
-  <div class="st-ue">
-    <div class="st-ue-k">Wie ich arbeite</div>
-    <h2 class="st-h2">Dasselbe Leben, dreimal angesehen</h2>
-    <p class="st-sub">Jede Sitzung liegt auf einer dieser drei Fragen. Die
-    dritte ist die, an der sich entscheidet, ob es etwas gebracht hat.</p>
+  <div class="sk-tueren">
+    <a class="sk-tuer sk-orange" href="schwerkraft-angebote.html"><span class="sk-tuer-n">01</span><b>Angebote</b><span>Was du bestellen kannst, was es mit Gespr&auml;ch gibt, und was es kostet</span></a>
+    <a class="sk-tuer sk-petrol" href="schwerkraft-arbeit.html"><span class="sk-tuer-n">02</span><b>So arbeite ich</b><span>F&uuml;r wen das ist, wie eine Sitzung aufgebaut ist, und was das hier nicht ist</span></a>
+    <a class="sk-tuer sk-senf" href="schwerkraft-ich.html"><span class="sk-tuer-n">03</span><b>&Uuml;ber mich</b><span>Wer hinter Schwerkraft steht und warum ich das mache</span></a>
+    <a class="sk-tuer sk-kobalt" href="schwerkraft-kontakt.html"><span class="sk-tuer-n">04</span><b>Kontakt</b><span>Zwei S&auml;tze per Mail reichen f&uuml;r den Anfang</span></a>
   </div>
-  <div class="st-linsen st-kar" id="stlinsen"></div>
-</section>
-
-<!-- Was es gibt: zwei Angebote, je mit Inhalt und Grenze -->
-<!-- Zum Bestellen: Text und Preise in start-daten.js (S_PRODUKTE) -->
-<section class="st-ab" id="stbestellen">
-  <div class="st-ue">
-    <div class="st-ue-k">Was es gibt</div>
-    <h2 class="st-h2" id="stbtitel"></h2>
-    <p class="st-sub" id="stbsatz"></p>
-  </div>
-  <div class="st-prod st-kar" id="stprod"></div>
-  <ol class="st-so st-so-hell" id="stbablauf" aria-label="So läuft die Bestellung"></ol>
-  <p class="st-nach" id="stbhinweis"></p>
-</section>
-
-<section class="st-ab" id="stangebot">
-  <div class="st-ue">
-    <div class="st-ue-k">Mit Gespräch</div>
-    <h2 class="st-h2">Wenn du reden willst</h2>
-    <p class="st-sub">Zwei Wege mit Coaching. Beide fangen mit demselben
-    Telefonat an, und das kostet nichts.</p>
-  </div>
-  <div class="st-ang st-kar" id="stang"></div>
-</section>
-
-<!-- Wie wir das abmachen: der Ablauf statt einer Zahl -->
-<section class="st-ab" id="stabmachen">
-  <div class="st-ue">
-    <div class="st-ue-k">Der Ablauf</div>
-    <h2 class="st-h2" id="stabtitel"></h2>
-  </div>
-  <ol class="st-schritte" id="stschritte"></ol>
-  <p class="st-nach" id="stabnach"></p>
 </section>
 
 <!-- Die T&uuml;r, die nichts kostet -->
@@ -745,56 +795,14 @@ html{scroll-behavior:smooth;}
   <div class="st-wege" id="stwege"></div>
 </section>
 
-<!-- Wer ich bin -->
-<section class="st-ab" id="stich">
-  <div class="st-ue">
-    <div class="st-ue-k">Hinter der Seite</div>
-    <h2 class="st-h2" id="stichtitel"></h2>
-  </div>
-  <div class="st-ich" id="stichtext"></div>
-  <button class="st-mehr" id="stmehr" type="button" aria-expanded="false" aria-controls="stichtext">Ganze Geschichte lesen</button>
-</section>
-
 </main>
 
-<!-- Was das hier nicht ist: der zweite dunkle Block. Er steht absichtlich
-     vor dem Kontakt und nicht im Kleingedruckten. -->
-<section class="st-nicht" id="stnicht">
-  <div class="st-nicht-in">
-    <h2 class="st-h2 st-h2-hell" id="stnichttitel"></h2>
-    <p class="st-sub st-sub-hell" id="stnichtsub"></p>
-    <div class="st-np st-kar" id="stnp"></div>
-    <div class="st-krise" id="stkrise"></div>
-  </div>
-</section>
-
-<main class="st-wrap">
-
-<!-- Kontakt. Die Adresse steht an einer Stelle in start-daten.js. -->
-<section class="st-ab" id="stkontakt">
-  <div class="st-ue">
-    <div class="st-ue-k">Wenn du magst</div>
-    <h2 class="st-h2">Schreib mir zwei S&auml;tze</h2>
-    <p class="st-sub">Worum es geht, und ob du eher an das Einmalige oder
-    an die Begleitung denkst. Mehr braucht es nicht f&uuml;r den Anfang.</p>
-  </div>
-  <div id="stkbox"></div>
-</section>
-
-<!-- Der Ehrlichkeitsabschnitt. REGELN.md Abschnitt 7. -->
-<section class="st-ab st-ehr" id="stehrlich">
-  <h2 class="st-h3" id="stehrtitel"></h2>
-  <div id="stehr"></div>
-</section>
-
-<footer class="st-fuss">
+<footer class="st-fuss"><div class="st-wrap">
   <div class="st-fuss-m" id="stfussmarke"></div>
+  <p class="sk-fuss-l"><a href="start.html">Start</a> &middot; <a href="schwerkraft-angebote.html">Angebote</a> &middot; <a href="schwerkraft-arbeit.html">So arbeite ich</a> &middot; <a href="schwerkraft-ich.html">&Uuml;ber mich</a> &middot; <a href="schwerkraft-kontakt.html">Kontakt</a></p>
   <p class="st-fuss-z">Das Werkzeug auf dieser Seite hei&szlig;t
   <a href="index.html">Astro-Charlie</a> und ist frei benutzbar.</p>
-</footer>
-
-</main>
-
+</div></footer>
 <script>
 /* ── Start: der Inhalt der öffentlichen Seite ─────────────────
    Mandy am 2.11.: „SCHWERKRAFT ist auf jeden Fall der Name."
@@ -1315,6 +1323,8 @@ var S_EHRLICH = {
       if(menue.hidden) menueAuf(); else menueZu(); });
     menue.addEventListener('click', function(e){
       if(e.target.closest('a') || e.target === menue) menueZu(); });
+    /* Zurück aus dem Verlauf: das Menü ist dann zu. */
+    window.addEventListener('pageshow', menueZu);
     document.addEventListener('keydown', function(e){
       if(e.key === 'Escape'){ menueZu(); knopf.focus(); } });
   }
@@ -1344,14 +1354,6 @@ var S_EHRLICH = {
     k.addEventListener('scroll', jetzt, {passive:true}); jetzt();
   });
 
-  /* ── Wer ich bin: auf dem Telefon erst der Anfang ─────────── */
-  var ich = el('stichtext'), mehr = el('stmehr');
-  if(ich && mehr){
-    ich.classList.add('st-zu');
-    mehr.addEventListener('click', function(){
-      ich.classList.remove('st-zu'); mehr.setAttribute('aria-expanded','true');
-      mehr.hidden = true; });
-  }
 })();
 
 </script>

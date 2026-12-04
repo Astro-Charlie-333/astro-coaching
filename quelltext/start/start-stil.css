@@ -364,17 +364,6 @@ section[id],header{scroll-margin-top:64px;}
 html{scroll-behavior:smooth;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.st-menue{animation:none;}}
 
-/* Weiterlesen bei „Wer ich bin" */
-.st-mehr{display:none;}
-@media(max-width:699px){
-  .st-ich.st-zu > :not(:first-child){display:none;}
-  .st-ich.st-zu > p:first-child{margin-bottom:0;}
-  .st-ich.st-zu + .st-mehr{display:inline-flex;align-items:center;gap:8px;margin-top:14px;
-    border:0;background:#fff;color:var(--text,#1B1B1B);border-radius:999px;padding:11px 18px;
-    font:inherit;font-weight:600;font-size:15px;cursor:pointer;}
-  .st-ich.st-zu + .st-mehr::after{content:"↓";color:var(--sk-kupfer,#F05A28);}
-}
-
 /* ── Telefon: kürzer, ruhiger, zum Wischen ──────────────────── */
 .st-punkte{display:none;}
 @media(max-width:699px){
@@ -413,4 +402,111 @@ html{scroll-behavior:smooth;}
   .st-schritte li{padding:13px 15px;gap:12px;}
   .st-s-d{font-size:14.2px;}
   .st-nicht{margin-top:44px;padding:40px 0 36px;}
+}
+
+/* ═══ 3.12.: Fünf Seiten, klare Abschnitte ═══════════════════
+   Mandy: „die Überschriften wie ‚Der Ablauf' sind so unauffällig …
+   die Abschnitte sind nicht wirklich klar abgegrenzt und das Auge
+   kommt dann nicht mit. Vor allem wenn man mal an neurodivergence
+   denkt." Darum: jede Seite eine Farbe, jeder Abschnitt eine eigene
+   Fläche, jede Überschrift groß, mit Marke darüber und Balken darunter. */
+body{--akz:var(--sk-kupfer,#F05A28);--akz-text:#fff;--akz-hell:#FCE4D6;}
+body.sk-schwerkraft-arbeit{--akz:#11897C;--akz-hell:#D3EEEA;}
+body.sk-schwerkraft-ich{--akz:#F2B33D;--akz-text:#1B1B1B;--akz-hell:#FBEACB;}
+body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
+
+.sk-sprung{position:absolute;left:12px;top:-60px;z-index:60;background:#1B1B1B;color:#fff;
+  padding:10px 14px;border-radius:10px;}
+.sk-sprung:focus{top:10px;}
+.st-nav a[aria-current="page"]{background:var(--akz);color:var(--akz-text);}
+.st-menue-l a[aria-current="page"]{color:var(--sk-kupfer-hell,#F2B33D);}
+.st-menue-l a[aria-current="page"]::after{content:"hier";margin-left:auto;font-family:var(--mono);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#CFE0FF;}
+
+/* Seitenkopf der Unterseiten */
+.sk-seitenkopf{background:var(--akz);color:var(--akz-text);}
+.sk-seitenkopf-in{max-width:1040px;margin:0 auto;padding:44px 20px 40px;position:relative;}
+.sk-seitenkopf-in::after{content:"";position:absolute;right:20px;bottom:-1px;width:120px;height:60px;
+  border-radius:120px 120px 0 0;background:var(--bg,#F6F1E7);opacity:.95;}
+.sk-seitenkopf-k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.85;margin-bottom:12px;}
+.sk-seitenkopf-t{color:inherit;font-family:var(--serif);font-weight:600;font-size:clamp(34px,8.5vw,60px);
+  line-height:1.04;letter-spacing:-.02em;margin:0 0 12px;max-width:16ch;}
+.sk-seitenkopf-s{font-size:17px;line-height:1.55;max-width:46ch;margin:0;opacity:.95;}
+
+/* Abschnitte: eigene Fläche, klarer Anfang */
+.st-wrap > .st-ab{padding:56px 0 52px;position:relative;}
+.st-wrap > .st-ab + .st-ab,
+.st-wrap > .st-ab + .sk-weiter{margin-top:0;}
+.st-wrap > .st-ab:nth-of-type(even){background:#fff;box-shadow:0 0 0 100vmax #fff;
+  clip-path:inset(0 -100vmax);}
+.st-ue{margin-bottom:26px;}
+.st-ue-k{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;background:var(--akz);color:var(--akz-text);
+  padding:6px 12px;border-radius:999px;margin-bottom:14px;}
+.st-h2{font-size:clamp(30px,7.4vw,44px)!important;line-height:1.1;letter-spacing:-.015em;
+  font-weight:600;margin:0 0 12px;}
+.st-h2::after{content:"";display:block;width:56px;height:6px;border-radius:6px;
+  background:var(--akz);margin-top:14px;}
+.st-h2-hell::after{background:var(--sk-kupfer-hell,#F2B33D);}
+.st-ehr .st-h3{font-size:clamp(24px,6vw,32px);}
+
+/* Startseite: vier Türen */
+.sk-tueren{display:grid;gap:12px;grid-template-columns:1fr;}
+@media(min-width:700px){.sk-tueren{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}}
+.sk-tuer{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;
+  column-gap:14px;align-items:center;text-decoration:none;color:#1B1B1B;
+  border-radius:24px;padding:20px 20px 20px 18px;background:var(--t-bg);
+  transition:transform .15s ease;}
+.sk-tuer::after{content:"→";grid-row:1 / span 2;grid-column:3;font-size:22px;}
+.sk-tuer:hover{transform:translateY(-2px);}
+.sk-tuer-n{grid-row:1 / span 2;width:44px;height:44px;border-radius:50%;background:var(--t-akz);
+  color:var(--t-text);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:600;}
+.sk-tuer b{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15;}
+.sk-tuer > span:last-of-type{font-size:14.5px;line-height:1.45;color:#3E3A33;}
+.sk-tuer.sk-orange{--t-bg:#FCE4D6;--t-akz:#F05A28;--t-text:#fff;}
+.sk-tuer.sk-petrol{--t-bg:#D3EEEA;--t-akz:#11897C;--t-text:#fff;}
+.sk-tuer.sk-senf{--t-bg:#FBEACB;--t-akz:#F2B33D;--t-text:#1B1B1B;}
+.sk-tuer.sk-kobalt{--t-bg:#DCE6FB;--t-akz:#1F4FD8;--t-text:#fff;}
+
+/* Weiter am Seitenende */
+.sk-weiter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;
+  margin:8px 0 56px;padding:22px 22px;border-radius:24px;background:#1B1B1B;color:#fff;
+  text-decoration:none;}
+.sk-weiter-k{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sk-kupfer-hell,#F2B33D);}
+.sk-weiter-t{grid-column:1;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2;}
+.sk-weiter-p{grid-column:2;grid-row:1 / span 2;width:48px;height:48px;border-radius:50%;
+  background:var(--akz);color:var(--akz-text);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.sk-fuss-l{font-size:14.5px;line-height:2;margin:10px 0;}
+.sk-fuss-l a{white-space:nowrap;}
+.st-fuss .st-wrap{padding-top:8px;padding-bottom:8px;}
+
+@media(max-width:699px){
+  .st-wrap > .st-ab{padding:44px 0 40px;}
+  .sk-seitenkopf-in{padding:34px 20px 34px;}
+  .sk-seitenkopf-in::after{width:80px;height:40px;}
+  .sk-seitenkopf-s{font-size:16px;}
+}
+
+/* Karten auf weißer Fläche: dann in Creme, sonst verschwinden sie. */
+.st-wrap > .st-ab:nth-of-type(even) :is(.st-a:not(:nth-child(2)),.st-fw1,.st-li,.st-p,.st-w,.st-schritte li,.st-so-hell li,.st-zitat,.st-k){
+  background:var(--bg,#F6F1E7);}
+
+/* 3.12.: Das kleine Sonnensystem auch auf dem Telefon. Mandy: „Die cute
+   kleine Animation ist nicht dabei wie auf der Desktop Version."
+   Oben rechts im Kopf, hinter dem Text, damit die Frage weiter auf den
+   ersten Bildschirm passt. Etwas schneller als auf dem Rechner, weil es
+   kleiner ist und man die Bewegung sonst kaum sieht. */
+@media(max-width:879px){
+  .st-kopf{overflow:hidden;}
+  .st-kopf-text{position:relative;z-index:1;}
+  .st-bahnen{display:block;position:absolute;top:-30px;right:12px;width:160px;height:160px;
+    opacity:.95;pointer-events:none;}
+  .st-wort{max-width:calc(100% - 120px);text-wrap:balance;}
+}
+@media(max-width:879px) and (prefers-reduced-motion:no-preference){
+  .st-bahnen .lauf{animation-duration:40s;}
+  .st-bahnen .lauf2{animation-duration:60s;}
 }
