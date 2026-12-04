@@ -164,7 +164,7 @@ var S_ANGEBOT = [
    dabei:['Ein Gespräch über die drei, vier Stellen in deinem Bild, an '
         + 'denen bei dir am meisten hängt',
           'Eine schriftliche Zusammenfassung danach, in normalem Deutsch',
-          'Zugang zu deinem Bild in diesem Werkzeug, dauerhaft'],
+          'Dein Geburtsbild als Grafik zum Behalten'],
    nicht:'Keine Vorhersage, kein Jahresausblick, keine Entscheidung, die '
        + 'ich für dich treffe.'},
   {n:'Die Begleitung', art:'sechs Sitzungen über etwa drei Monate',
@@ -349,7 +349,7 @@ var S_EHRLICH = {
    + 'Geschichte — und teils aus der astrologischen Überlieferung, die '
    + 'keinen Wirksamkeitsnachweis hat. Ich sage dir in der Sitzung, was '
    + 'woher kommt.',
-   'Rechnen kann dieses Werkzeug: Positionen, Häuser, exakte Tage. Das '
+   'Genau rechnen lässt sich: Positionen, Häuser, exakte Tage. Das '
    + 'ist Astronomie und nachprüfbar. Was diese Positionen bedeuten, ist '
    + 'Deutung und nicht nachprüfbar.',
    'Ich fange gerade an und arbeite mit meinen ersten Klient:innen. Das '
