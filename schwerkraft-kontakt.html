@@ -703,6 +703,18 @@ body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
   .st-bahnen .lauf{animation-duration:40s;}
   .st-bahnen .lauf2{animation-duration:60s;}
 }
+
+/* Kontakt farbig (Mandy am 4.12.): kräftiges Blau, die Adresse als
+   heller Knopf darin. Gilt auch auf weißer Fläche. */
+.st-wrap > .st-ab .st-k,.st-k{background:var(--sk-kobalt,#1F4FD8)!important;color:#fff;
+  border:0;padding:26px 22px;position:relative;overflow:hidden;}
+.st-k::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;
+  border-radius:50%;background:var(--sk-kupfer-hell,#F2B33D);opacity:.9;}
+.st-k-a{position:relative;z-index:1;background:#fff;color:var(--sk-kobalt,#1F4FD8);
+  font-weight:600;}
+.st-k-a::after{content:" →";color:var(--sk-kupfer,#F05A28);}
+.st-k-a:hover{background:#FBEACB;color:var(--sk-kobalt,#1F4FD8);}
+.st-k-z{position:relative;z-index:1;color:#E3EAFB;}
 </style>
 </head><body class="sk-schwerkraft-kontakt">
 <a class="sk-sprung" href="#inhalt">Zum Inhalt springen</a>
@@ -871,7 +883,7 @@ var S_PRODUKTE = {
       + 'Übersicht und schicke sie dir als eigene Seite für Handy und '
       + 'Laptop. Zum Behalten, Nachlesen und Teilen.',
   liste: [
-   {n:'Dein Bild', preis:'49 €', kurz:'Wer du bist, auf einen Blick',
+   {n:'Dein Bild', en:'Your chart', preis:'49 €', kurz:'Wer du bist, auf einen Blick',
     dabei:['Dein Kern, dein Gefühl, wie du wirkst, Liebe und Beruf, in '
          + 'Alltagssprache',
            'Dein Geburtsbild als Grafik, alle Planeten einfach erklärt',
@@ -879,26 +891,36 @@ var S_PRODUKTE = {
     extra:'Gibt es auch für dein Kind, gern beides zusammen.'},
    /* Mandy am 1.12.: das eigene Kind als eigenes Angebot. Rahmen wie
       am 30.11. besprochen: verstehen statt festlegen, keine Prognosen. */
-   {n:'Dein Kind', preis:'49 €', kurz:'Wie dein Kind tickt',
+   {n:'Dein Kind', en:'Your child', preis:'49 €', kurz:'Wie dein Kind tickt',
     dabei:['Was dein Kind braucht, um sich sicher und verstanden zu fühlen',
            'Sein Temperament, seine Stärken, wie es lernt und spielt',
            'Ideen, wie du es im Alltag gut begleitest'],
     extra:'Ohne Etiketten und ohne Vorhersagen: Es geht ums Verstehen, '
          + 'nicht ums Festlegen. Auch schön als Geschenk für Eltern.',
-    mail:['Hallo Mandy,', '', 'ich möchte bestellen: {n} ({preis})', '',
-          'Mein Name:', 'Name und Alter des Kindes:',
-          'Geburtsdatum des Kindes:',
-          'Geburtszeit (so genau wie möglich, steht oft in der Geburtsurkunde):',
-          'Geburtsort:',
-          'Ein, zwei Sätze zum Kind (was es mag, was dich gerade beschäftigt):',
-          '', 'Als Geschenk? ja / nein', '', 'Liebe Grüße']},
-   {n:'Dein Jahr 2027', preis:'89 €', kurz:'Dein Jahr, Monat für Monat',
+    /* Eigene Vorlage: hier geht es um die Daten des Kindes. */
+    mail:['Hallo Mandy, / Hi Mandy,', '',
+          'ich möchte bestellen / I would like to order:',
+          '→ {n} / {en} ({preis})', '',
+          '{strich}', 'DEIN KIND · YOUR CHILD', '{strich}',
+          'Name und Alter / Name and age:', '',
+          'Geburtsdatum / Date of birth:', '',
+          'Geburtszeit / Time of birth:',
+          '(so genau wie möglich, steht oft in der Geburtsurkunde',
+          ' as exact as possible, often on the birth certificate)', '',
+          'Geburtsort / Place of birth:', '',
+          '{strich}', 'ÜBER EUCH · ABOUT YOU', '{strich}',
+          'Dein Name / Your name:', '',
+          'Ein, zwei Sätze zum Kind / One or two sentences about your child:',
+          '(was es mag, was dich gerade beschäftigt',
+          ' what they love, what is on your mind)', '', '',
+          '{ende}']},
+   {n:'Dein Jahr 2027', en:'Your year 2027', preis:'89 €', kurz:'Dein Jahr, Monat für Monat',
     dabei:['Dein Dezember und das ganze Jahr 2027, mit den Höhepunkten',
            'Die großen Themen: Beruf, Liebe, Familie, Energie',
            'Die wichtigsten Termine und Fragen für jede Jahreszeit'],
     extra:'Auch als Geschenk: Du bekommst einen Gutschein, die '
          + 'beschenkte Person schickt mir später ihre Daten.'},
-   {n:'Ihr zwei', preis:'69 €', kurz:'Wie ihr zusammen tickt',
+   {n:'Ihr zwei', en:'The two of you', preis:'69 €', kurz:'Wie ihr zusammen tickt',
     dabei:['Was euch anzieht und wo es reibt',
            'Eure gemeinsamen Themen und was euch stärkt',
            'Für Paare, Freundinnen oder Familie'],
@@ -912,16 +934,42 @@ var S_PRODUKTE = {
   hinweis: 'Alle Preise sind Endpreise. Ein Gespräch ist bei diesen '
          + 'Übersichten nicht dabei. Wenn du danach reden möchtest, geht '
          + 'das über die Angebote weiter unten.',
-  betreff: 'Bestellung: ',
-  mail: ['Hallo Mandy,', '',
-         'ich möchte bestellen: {n} ({preis})', '',
-         'Name:', 'Geburtsdatum:',
-         'Geburtszeit (so genau wie möglich, steht oft in der Geburtsurkunde):',
-         'Geburtsort:',
-         'Ein, zwei Sätze zu meinem Leben gerade (Beruf, Familie, was mich beschäftigt):',
-         '', 'Als Geschenk? ja / nein', '', 'Liebe Grüße'],
-  mailZwei: ['', 'Zweite Person (mit ihrem Einverständnis):',
-             'Name:', 'Geburtsdatum:', 'Geburtszeit:', 'Geburtsort:']
+  /* Die Bestellmail (Mandy am 4.12.): klar gegliedert, sobald sie sich
+     öffnet, und immer auf Deutsch und Englisch, „denn es gibt ja auch
+     english speaking Leute". Jede Zeile erst Deutsch, dann Englisch.
+     {strich} wird eine Trennlinie, {zwei} der Block für die zweite
+     Person (nur bei „Ihr zwei"), {ende} der gemeinsame Schluss. */
+  betreff: 'Bestellung / Order: ',
+  strich: '────────────────────────',
+  mail: ['Hallo Mandy, / Hi Mandy,', '',
+         'ich möchte bestellen / I would like to order:',
+         '→ {n} / {en} ({preis})', '',
+         '{strich}', 'ÜBER DICH · ABOUT YOU', '{strich}',
+         'Name:', '',
+         'Geburtsdatum / Date of birth:', '',
+         'Geburtszeit / Time of birth:',
+         '(so genau wie möglich, steht oft in der Geburtsurkunde',
+         ' as exact as possible, often on the birth certificate)', '',
+         'Geburtsort / Place of birth:', '',
+         '{zwei}',
+         '{strich}', 'GERADE BEI DIR · RIGHT NOW', '{strich}',
+         'Ein, zwei Sätze zu deinem Leben gerade',
+         'One or two sentences about your life right now:',
+         '(Beruf, Familie, was dich beschäftigt / work, family, what is on your mind)',
+         '', '',
+         '{ende}'],
+  mailZwei: ['{strich}', 'ZWEITE PERSON · SECOND PERSON',
+             '(mit ihrem Einverständnis / with their consent)', '{strich}',
+             'Name:', '',
+             'Geburtsdatum / Date of birth:', '',
+             'Geburtszeit / Time of birth:', '',
+             'Geburtsort / Place of birth:', ''],
+  mailEnde: ['{strich}', 'NOCH KURZ · ONE MORE THING', '{strich}',
+             'Als Geschenk? / As a gift?',
+             'ja / nein · yes / no', '',
+             'Sprache der Übersicht / Language of your overview:',
+             'Deutsch / English', '',
+             'Liebe Grüße / Best wishes', '']
 };
 
 var S_ANGEBOT = [
@@ -1097,7 +1145,17 @@ var S_TUER = {
    erfundenen Adresse, und bau-start.py sagte es im Bau als Hinweis. */
 var S_KONTAKT = {
   mail: 'netta.mandy@gmail.com',
-  zusatz: 'Einfach per Mail, ohne Formular und ohne Newsletter.',
+  zusatz: 'Einfach per Mail, ohne Formular und ohne Newsletter. '
+    + 'Gern auch auf Englisch.',
+  /* Eine leere Mail ist schwer anzufangen: darum eine kleine Vorlage,
+     zweisprachig wie die Bestellungen (4.12.). */
+  betreff: 'Anfrage / Inquiry',
+  vorlage: ['Hallo Mandy, / Hi Mandy,', '',
+            'Worum es geht / What it is about:', '', '',
+            'Was ich mir wünsche / What I am hoping for:',
+            '(ein Gespräch, eine Übersicht, erst mal eine Frage',
+            ' a conversation, an overview, just a question for now)', '', '',
+            'Liebe Grüße / Best wishes', ''],
   lueckeTitel: 'Hier fehlt noch die Adresse',
   luecke: 'Sobald die Mailadresse für Schwerkraft steht, kommt sie in '
     + 'start-daten.js an eine Stelle (S_KONTAKT.mail) — und erscheint '
@@ -1168,11 +1226,17 @@ var S_EHRLICH = {
   setz('stbtitel', S_PRODUKTE.titel);
   setz('stbsatz', S_PRODUKTE.satz);
   function mailLink(p){
-    var zeilen = (p.mail || S_PRODUKTE.mail).map(function(z){
-      return z.replace('{n}', p.n).replace('{preis}', p.preis); });
-    if (p.zwei) zeilen = zeilen.slice(0, 9).concat(S_PRODUKTE.mailZwei, zeilen.slice(9));
+    var zeilen = [];
+    (p.mail || S_PRODUKTE.mail).forEach(function(z){
+      if (z === '{zwei}') { if (p.zwei) zeilen = zeilen.concat(S_PRODUKTE.mailZwei); }
+      else if (z === '{ende}') zeilen = zeilen.concat(S_PRODUKTE.mailEnde);
+      else zeilen.push(z);
+    });
+    zeilen = zeilen.map(function(z){
+      return z.replace('{strich}', S_PRODUKTE.strich).replace('{n}', p.n)
+              .replace('{en}', p.en || p.n).replace('{preis}', p.preis); });
     return 'mailto:' + S_KONTAKT.mail + '?subject='
-      + encodeURIComponent(S_PRODUKTE.betreff + p.n)
+      + encodeURIComponent(S_PRODUKTE.betreff + p.n + ' / ' + (p.en || p.n))
       + '&body=' + encodeURIComponent(zeilen.join('\n'));
   }
   html('stprod', S_PRODUKTE.liste.map(function(p, i){
@@ -1249,8 +1313,11 @@ var S_EHRLICH = {
      Solange keine Adresse eingetragen ist, steht hier eine sichtbare
      Lücke. Keine erfundene Adresse, kein Formular ins Nichts. */
   if(S_KONTAKT.mail){
-    html('stkbox', '<div class="st-k"><a class="st-k-a" href="mailto:'
-      + esc(S_KONTAKT.mail) + '">' + esc(S_KONTAKT.mail) + '</a>'
+    var kontaktLink = 'mailto:' + S_KONTAKT.mail
+      + (S_KONTAKT.vorlage ? '?subject=' + encodeURIComponent(S_KONTAKT.betreff)
+        + '&body=' + encodeURIComponent(S_KONTAKT.vorlage.join('\n')) : '');
+    html('stkbox', '<div class="st-k"><a class="st-k-a" href="'
+      + esc(kontaktLink) + '">' + esc(S_KONTAKT.mail) + '</a>'
       + '<p class="st-k-z">' + esc(S_KONTAKT.zusatz) + '</p></div>');
   } else {
     html('stkbox', '<div class="st-luecke"><b>'
