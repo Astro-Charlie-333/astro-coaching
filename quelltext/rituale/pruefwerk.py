@@ -19,6 +19,7 @@ die gemeint ist, und sie wird gegen feste Beispiele gehalten — die
 Seite gebaut wird. Bricht eine Regel, bricht sie dort und nicht an der
 Seite des Tages.
 """
+import json
 import re
 
 # ═══════════════════════════════════════════════════════════════
@@ -1456,22 +1457,36 @@ del _c
 #  Das ist dieselbe Lage wie bei `pruefe_handgriffe` vor dem 5.11.:
 #  eine Regel in acht Dateien ist nach der ersten Verschärfung in
 #  sieben davon veraltet (REGELN.md Abschnitt 5). Deshalb steht die
-#  Liste jetzt hier. Die acht Bauten ziehen nach; welcher noch seine
-#  eigene führt, zählt `pruefe-alles.py` nach.
+#  Liste jetzt hier. Welcher Bau sie ruft, zählt `pruefe-alles.py`
+#  als `STUFE0_DURCH` nach.
+#
+#  Diese Liste ist die **Vereinigung** der acht, und das Zusammenlegen
+#  war selbst der Befund (2026-12-04): Jede der acht kannte Wörter,
+#  die den anderen sieben fehlten. „Aszendenten" stand nur in
+#  `bau-monat.py`, „Rückläufig" mit großem R nur in `bau-ich.py`,
+#  „Composite" nur in `bau-bez.py`, „Placidus" nur in `bau-nd.py` und
+#  `bau-leitfaden.py`, die Knoten nur in dreien. Auf allen übrigen
+#  Seiten durften diese Wörter auf Stufe 0 stehen — nicht weil das
+#  entschieden war, sondern weil acht Listen nie gleichzeitig
+#  nachgezogen werden.
 #
 #  Gemessen wird am **gezeichneten** Ergebnis und nicht an den Daten:
 #  Ein Fachwort kann aus einer Tafel kommen, die die Seite erst beim
 #  Rendern aufschlägt (REGELN.md 6e).
 STUFE0_VERBOTEN = (
     ['Sonne', 'Mond', 'Merkur', 'Venus', 'Mars', 'Jupiter', 'Saturn',
-     'Uranus', 'Neptun', 'Pluto', 'Lilith', 'Chiron']
-    + ['Haus', 'Häuser', 'Hauses', 'Stellium', 'Planet', 'Planeten']
+     'Uranus', 'Neptun', 'Pluto', 'Lilith', 'Chiron', 'Juno', 'Vertex']
+    + ['Haus', 'Häuser', 'Hauses', 'Stellium', 'Planet', 'Planeten',
+       'Placement', 'Placements']
     + ['Aspekt', 'Aspekte', 'Konjunktion', 'Opposition', 'Quadrat',
        'Trigon', 'Sextil', 'Orbis', 'Orben']
-    + ['Transit', 'Transite', 'Aszendent', 'Deszendent', 'Medium Coeli',
+    + ['Transit', 'Transite', 'Aszendent', 'Aszendenten', 'Deszendent',
+       'Deszendenten', 'Medium Coeli', 'Coeli', 'Imum',
        'rückläufig', 'winkelhaft', 'Radix', 'Ekliptik', 'Dispositor',
-       'Profektion', 'Firdaria', 'Aphesis', 'Whole Sign', 'Whole-Sign',
-       'tropisch', 'Herrscher']
+       'Profektion', 'Firdaria', 'Aphesis', 'Whole', 'Whole Sign',
+       'Whole-Sign', 'Placidus', 'tropisch', 'Herrscher']
+    + ['Mondknoten', 'Nordknoten', 'Südknoten']
+    + ['Synastrie', 'Composite', 'Progression', 'Progressionen']
     # „Chart" steht mit Absicht **nicht** auf dieser Liste. Es ist
     # kein Fachwort, sondern das Wort, unter dem die Zielgruppe die
     # Sache kennt — dieselbe Unterscheidung wie in `REGELN.md` 2a
@@ -1481,20 +1496,41 @@ STUFE0_VERBOTEN = (
     + ['Widder', 'Stier', 'Zwillinge', 'Krebs', 'Löwe', 'Jungfrau',
        'Waage', 'Skorpion', 'Schütze', 'Steinbock', 'Wassermann', 'Fische']
 )
-# Ein Wort steht hier als Wort und nicht als Zeichenfolge: „Haus"
-# darf nicht an „Zuhause" anschlagen und „Mars" nicht an „Marsch".
-_STUFE0 = {w: re.compile(r'(?<![A-Za-zÄÖÜäöüß])' + re.escape(w)
-                         + r'(?![A-Za-zÄÖÜäöüß])')
-           for w in STUFE0_VERBOTEN}
+# Was hier **nicht** hineingehört, obwohl eine der acht Listen es
+# führte: ein Wort, das nur auf einer Seite Mechanik ist. „Grad" und
+# „Zeichen" sind in der Ohne-Netz-Seite Fachsprache, im Satz „ein
+# Zeichen setzen" aber Alltag; „Ebene 1" und „Lösung der Bindung"
+# kennt nur die Zeitseite. Solche Wörter gehen als `extra` mit und
+# nicht in die gemeinsame Liste — sonst schlägt die Regel irgendwo
+# auf Alltagssprache an und wird dort abgeschaltet (REGELN.md 6e).
+
+
+def _wortmuster(w):
+    """Ein Wort steht hier als Wort und nicht als Zeichenfolge: „Haus"
+    darf nicht an „Zuhause" anschlagen und „Mars" nicht an „Marsch".
+
+    Steht der Eintrag klein, trägt er am Satzanfang einen großen
+    Buchstaben — „Rückläufig" ist dasselbe Fachwort wie „rückläufig".
+    `bau-ich.py` führte beide Formen deshalb einzeln; gemeint ist die
+    Form und nicht die Schreibung (REGELN.md 6e, Punkt 1). Umgekehrt
+    gilt es nicht: Deutsche Substantive stehen groß, und ein
+    kleingeschriebenes „stier" wäre ein anderes Wort.
+    """
+    kopf = re.escape(w[0])
+    if w[:1].islower():
+        kopf = '[%s%s]' % (re.escape(w[0].upper()), re.escape(w[0]))
+    return re.compile(r'(?<![A-Za-zÄÖÜäöüß])' + kopf + re.escape(w[1:])
+                      + r'(?![A-Za-zÄÖÜäöüß])')
+
+
+_STUFE0 = {w: _wortmuster(w) for w in STUFE0_VERBOTEN}
 
 
 def fachwoerter_auf_stufe0(text, extra=()):
     """Welche Fachwörter in `text` sichtbar sind. `extra` sind die
     Wörter, die nur diese Seite kennt."""
     gefunden = [w for w in STUFE0_VERBOTEN if _STUFE0[w].search(text)]
-    gefunden += [w for w in extra
-                 if re.search(r'(?<![A-Za-zÄÖÜäöüß])' + re.escape(w)
-                              + r'(?![A-Za-zÄÖÜäöüß])', text)]
+    gefunden += [w for w in extra if _wortmuster(w).search(text)]
     return sorted(set(gefunden))
 
 
@@ -1515,10 +1551,22 @@ for _t, _w in [('Krebs-Anteil: Du spürst zuerst', ['Krebs']),
                 ['Haus', 'Planeten']),
                ('Stellium im 11. Haus, 3 Faktoren.',
                 ['Haus', 'Stellium']),
-               ('Whole Sign, tropisch.', ['Whole Sign', 'tropisch']),
+               ('Whole Sign, tropisch.', ['Whole', 'Whole Sign', 'tropisch']),
                ('Sonne Trigon Uranus', ['Sonne', 'Trigon', 'Uranus']),
                ('der Aszendent in Skorpion', ['Aszendent', 'Skorpion']),
-               ('Stellium im 9. Haus', ['Haus', 'Stellium'])]:
+               ('Stellium im 9. Haus', ['Haus', 'Stellium']),
+               # Die Formen, die vorher nur je eine der acht Listen
+               # kannte: die gebeugte Form und der große Satzanfang.
+               ('Über den Aszendenten kommt das herein', ['Aszendenten']),
+               ('Rückläufig heißt hier nicht Stillstand', ['rückläufig']),
+               ('Im Composite zeigt sich die Synastrie',
+                ['Composite', 'Synastrie']),
+               ('Placidus oder Whole Sign — Hausspitzen nach Placidus',
+                ['Placidus', 'Whole', 'Whole Sign']),
+               ('Dein Nordknoten steht dem Südknoten gegenüber',
+                ['Nordknoten', 'Südknoten']),
+               ('Das Medium Coeli, auch Imum Coeli genannt',
+                ['Coeli', 'Imum', 'Medium Coeli'])]:
     assert fachwoerter_auf_stufe0(_t) == sorted(_w), \
         f'müsste anschlagen: {_t} → {fachwoerter_auf_stufe0(_t)}'
 # Was durchgehen muss. Ein Fachwort als Teil eines Alltagsworts ist
@@ -1535,14 +1583,111 @@ for _t in ['Zuhause und Herkunft',
            'Was dir weniger liegt',
            # „Chart" ist ein Name und kein Fachwort (REGELN.md 2a).
            'Ein Chart sagt nicht, wie dein Leben ausgeht.',
+           # Und die Wörter, die nur eine Seite als Mechanik kennt:
+           # Hier sind sie Alltag und müssen durchgehen.
+           'Ein Zeichen setzen, statt zu warten',
+           'Ein gewisser Grad an Sicherheit reicht dir',
+           'Zwei Ebenen, die nichts voneinander wissen',
            '']:
     assert fachwoerter_auf_stufe0(_t) == [], \
         f'müsste durchgehen: {_t} → {fachwoerter_auf_stufe0(_t)}'
-# Und die Wörter, die nur eine Seite kennt, zählen mit.
+# Und die Wörter, die nur eine Seite kennt, zählen mit — nach
+# derselben Formregel wie die gemeinsame Liste.
 assert fachwoerter_auf_stufe0('Los des Dämons', extra=['Los des']) == ['Los des']
+assert fachwoerter_auf_stufe0('Ein Zeichen', extra=['Zeichen']) == ['Zeichen']
+assert fachwoerter_auf_stufe0('hermetisch gedacht',
+                              extra=['hermetisch']) == ['hermetisch']
+assert fachwoerter_auf_stufe0('Hermetisch gedacht',
+                              extra=['hermetisch']) == ['hermetisch']
+# Die Formregel gilt nur in eine Richtung: Ein kleiner Eintrag wird
+# am Satzanfang groß, ein großer wird nie klein.
+assert fachwoerter_auf_stufe0('Tropisch gerechnet') == ['tropisch']
+assert fachwoerter_auf_stufe0('tropisch gerechnet') == ['tropisch']
+assert fachwoerter_auf_stufe0('Der Herrscher dieses Feldes') == ['Herrscher']
+assert fachwoerter_auf_stufe0('wer hier herrscher spielt') == []
 assert 'Krebs' in pruefe_stufe0('Krebs-Anteil')[0]
 assert pruefe_stufe0('Dein Gefühl') == []
 del _t, _w
+
+
+# ── Dieselbe Liste für eine Rauchprobe im Browser ───────────────
+#  Fünf Bauten entscheiden im Browser und nicht in Python: Sie
+#  melden nur ihre Fehlerliste zurück, nicht den gelesenen Text.
+#  Vor dem 2026-12-04 trugen sie deshalb eine **zweite** Fassung der
+#  Wortliste, von Hand in JavaScript geschrieben — und damit war die
+#  Zahl der Fassungen nicht acht, sondern dreizehn.
+#
+#  Diese Funktion gibt dieselbe Liste als JavaScript heraus, aus
+#  demselben `_wortmuster`. Wer ein Wort hier einträgt, hat es dort
+#  mit; wer die Formregel verschärft, verschärft sie dort mit.
+# Die zwei Sätze, mit denen eine Rauchprobe sich selbst nachmisst.
+# Keiner von beiden steht auf einer Seite: Der erste trägt eine
+# gebeugte Form und einen großen Satzanfang und muss anschlagen, der
+# zweite ist Alltagssprache und muss durchgehen.
+_JS_PROBE = 'über den Aszendenten in Skorpion, Rückläufig gedacht'
+_JS_ALLTAG = 'Du beruhigst dich, indem du etwas in Ordnung bringst.'
+
+
+def _stufe0_paare(extra=()):
+    """Jedes Wort mit dem Muster, das es trifft."""
+    return [[w, _wortmuster(w).pattern]
+            for w in list(STUFE0_VERBOTEN) + list(extra)]
+
+
+def stufe0_js(extra=(), name='AC_STUFE0'):
+    """Ein JS-Stück, das `name(text)` bereitstellt: die Fachwörter,
+    die in `text` sichtbar sind — nach derselben Regel wie
+    `fachwoerter_auf_stufe0`."""
+    paare = _stufe0_paare(extra)
+    # Die Gegenprobe reist mit (REGELN.md 6e): Ein Riegel, der auf der
+    # Seite nichts findet, kann heißen, dass dort nichts steht — oder
+    # dass er nicht mehr prüft. Beide Sätze stehen auf keiner Seite,
+    # und was sie treffen müssen, rechnet Python aus derselben Regel
+    # aus. Der Test läuft beim Laden der Probe und bricht sie ab,
+    # bevor die erste Seite geöffnet wird.
+    treffer = fachwoerter_auf_stufe0(_JS_PROBE, extra)
+    return ('const %s_L=%s;\n'
+            'const %s=t=>%s_L.filter(p=>new RegExp(p[1]).test(t))'
+            '.map(p=>p[0]).sort();\n'
+            '(function(){const g=%s(%s);\n'
+            ' for(const w of %s) if(g.indexOf(w)<0)'
+            " throw new Error('die Stufe-0-Regel prüft nichts mehr: '"
+            "+w+' fehlt');\n"
+            " if(%s(%s).length)"
+            " throw new Error('die Stufe-0-Regel schlägt auf "
+            "Alltagssprache an');})();\n"
+            % (name, json.dumps(paare, ensure_ascii=False), name, name,
+               name, json.dumps(_JS_PROBE, ensure_ascii=False),
+               json.dumps(treffer, ensure_ascii=False),
+               name, json.dumps(_JS_ALLTAG, ensure_ascii=False)))
+
+
+# Feste Beispiele (REGELN.md 6e). Geprüft wird nicht, dass ein Text
+# dasteht, sondern dass die herausgegebenen Muster dasselbe treffen
+# wie die Python-Regel. Die Syntax der Vorschau ist in beiden
+# Sprachen dieselbe, also lässt sich das hier nachrechnen — und
+# genau daran bricht es, wenn jemand die Formregel nur auf einer
+# der beiden Seiten verschärft.
+for _t in ['Krebs-Anteil: Du spürst zuerst',
+           'Über den Aszendenten kommt das herein',
+           'Rückläufig heißt hier nicht Stillstand',
+           'Das Medium Coeli, auch Imum Coeli genannt',
+           'Zuhause und Herkunft',
+           'ein Marschbefehl, kein Wunsch',
+           'wer hier herrscher spielt',
+           'Ein Zeichen setzen, statt zu warten',
+           '']:
+    assert sorted({w for w, m in _stufe0_paare(['Zeichen'])
+                   if re.search(m, _t)}) \
+        == fachwoerter_auf_stufe0(_t, extra=['Zeichen']), \
+        f'JS-Muster und Python-Regel laufen auseinander: {_t}'
+# Und das Stück ist eines, das ein Browser lesen kann.
+assert stufe0_js().startswith('const AC_STUFE0_L=[')
+assert 'const AC_STUFE0=t=>' in stufe0_js()
+assert 'const EIGEN=t=>' in stufe0_js(name='EIGEN')
+assert '"Zeichen"' in stufe0_js(extra=['Zeichen'])
+assert '"Zeichen"' not in stufe0_js()
+del _t
 
 
 # ═══════════════════════════════════════════════════════════════

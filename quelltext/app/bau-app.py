@@ -243,14 +243,22 @@ if auf != zu:
 
 # 4 · Auf Stufe 0 keine Fachsprache. Die Ohne-Netz-Seite hat keine
 #     Stufenleiste, also gilt für sie durchgehend Stufe 0.
-JARGON = ['Planet', 'Haus', 'Aspekt', 'Transit', 'Konjunktion', 'Quadrat', 'Trigon',
-          'Sextil', 'Orbis', 'Aszendent', 'Radix', 'Grad', 'Zeichen', 'rückläufig',
-          'Merkur', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptun', 'Pluto',
-          'Mond', 'Sonne']
+#     Die Wortliste stand hier bis zum 2026-12-04 eigenständig und
+#     führte 24 Wörter — die gemeinsame Liste in `pruefwerk` führt
+#     73 (Aufgabe 101). „Grad" und „Zeichen" gehen als `extra` mit:
+#     Auf dieser Seite sind sie Mechanik, in „ein Zeichen setzen"
+#     wären sie Alltag, und eine Regel, die überall auf Alltag
+#     anschlägt, wird überall abgeschaltet (REGELN.md 6e).
+NUR_HIER = ('Grad', 'Zeichen')
 sichtbar = ' '.join(ohne.get(k, '') for k in ohne) + ' ' + re.sub(r'<[^>]+>', ' ', koerper)
-for wort in JARGON:
-    if re.search(r'(?<![A-Za-zÄÖÜäöüß])' + wort + r'(?![A-Za-zÄÖÜäöüß])', sichtbar):
-        fehler.append('Fachsprache auf Stufe 0: ' + wort)
+fehler += pruefwerk.pruefe_stufe0(sichtbar, 'der Ohne-Netz-Seite', extra=NUR_HIER)
+#     Gegenprobe: ein grüner Riegel kann auch heißen, dass er heute
+#     nichts zu finden hatte (REGELN.md 6e).
+if not pruefwerk.pruefe_stufe0(sichtbar + ' Orbis zum Aszendenten',
+                               extra=NUR_HIER):
+    fehler.append('die Stufe-0-Regel schlägt auf dem Text dieser Seite nicht '
+                  'mehr an — dann hält sie nur, was heute zufällig nicht '
+                  'dasteht')
 
 # 5 · Der gemeinsame Kopf und das Manifest sagen dieselbe Farbe.
 #     Fehlerklasse: zwei Orte für eine Farbe, die auseinanderlaufen.

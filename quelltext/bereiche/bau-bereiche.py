@@ -733,19 +733,9 @@ if 'download' not in app or 'Blob' not in app:
 # Diese Wörter dürfen in keinem Text stehen, den ein Laie auf
 # Stufe 0 sieht. Sie gehören in die Felder mit "tech" und in
 # Elemente mit der Klasse ac-tech.
-VERBOTEN = (
-    ['Sonne', 'Mond', 'Merkur', 'Venus', 'Mars', 'Jupiter', 'Saturn',
-     'Uranus', 'Neptun', 'Pluto', 'Lilith', 'Chiron']
-    + ['Haus', 'Häuser', 'Hauses']
-    + ['Aspekt', 'Aspekte', 'Konjunktion', 'Opposition', 'Quadrat',
-       'Trigon', 'Sextil', 'Orbis', 'Orben']
-    + ['Transit', 'Transite', 'Aszendent', 'Deszendent', 'Medium Coeli',
-       'rückläufig', 'winkelhaft', 'Radix', 'Ekliptik', 'Dispositor',
-       'Profektion', 'Firdaria', 'Aphesis', 'Whole Sign', 'Whole-Sign']
-    + ['Widder', 'Stier', 'Zwillinge', 'Krebs', 'Löwe', 'Jungfrau',
-       'Waage', 'Skorpion', 'Schütze', 'Steinbock', 'Wassermann', 'Fische']
-)
-# Geprüft wird nicht hier, sondern am Ende, wenn alle Sätze
+# Die Liste stand hier bis zum 2026-12-04 eigenständig und war die
+# erste von acht Fassungen; `pruefwerk` führt sie jetzt für alle
+# (Aufgabe 101). Geprüft wird nicht hier, sondern am Ende, wenn alle Sätze
 # gesammelt sind. Fehlerklasse, aufgefallen bei Aufgabe 3: Ein Satz,
 # der weiter unten zu lay_texte dazukommt — die Sätze der
 # Auswahlleiste taten das seit dem 22.10. —, lief an dieser Prüfung
@@ -1060,9 +1050,7 @@ for href in set(re.findall(r'href="([a-z0-9-]+\.html)"', koerper)):
 # die Liste zugemacht, damit ein späterer Sammler nicht lautlos an
 # dieser Prüfung vorbeikommt, sondern den Bau abbricht.
 for wo, text in lay_texte:
-    for v in VERBOTEN:
-        if re.search(r'(?<![A-Za-zÄÖÜäöüß])' + re.escape(v) + r'(?![A-Za-zÄÖÜäöüß])', text):
-            fehler.append(f'Fachwort "{v}" steht im Laientext {wo}: "{text[:70]}…"')
+    fehler += pruefwerk.pruefe_stufe0(text, f'im Laientext {wo}')
     if '°' in text:
         fehler.append(f'Gradzeichen im Laientext {wo}')
 
@@ -1353,11 +1341,12 @@ for(const y of [1958,1971,1983,1996]) for(const h of [4,11,17,22]){
    h, mi:(i*13)%60, tz:1, lat:52.52, lon:13.405, ort:'Berlin',
    wlat:52.52, wlon:13.405, wort:'Berlin', eigen:i===1, readings:[]});
 }
-/* Auf Stufe 0 darf keines dieser Wörter sichtbar sein. */
-const JARGON=['Konjunktion','Opposition','Quadrat','Trigon','Sextil','Orbis',
-  'Transit','Aszendent','winkelhaft','rückläufig','Radix','Whole',
-  'Pluto','Neptun','Uranus','Saturn','Jupiter','Merkur',
-  'Profektion','Firdaria','Dispositor','Ekliptik'];
+/* Auf Stufe 0 darf kein Fachwort sichtbar sein. Die Liste stand hier
+   bis zum 2026-12-04 als JS-Kopie und führte 22 Wörter — ohne ein
+   einziges Tierkreiszeichen, obwohl die Python-Liste derselben Datei
+   alle zwölf führte (Aufgabe 101). Sie kommt jetzt aus
+   `rituale/pruefwerk.py`, mit ihrer Gegenprobe. */
+/*STUFE0*/
 const BREITEN=[320,360,390,768,1024,1440];
 (async()=>{
 const b=await chromium.launch(); const f=[];
@@ -1598,10 +1587,7 @@ await p.waitForTimeout(400);
 
 /* Stufe 0: kein Fachwort irgendwo sichtbar. */
 await p.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(0); }); await p.waitForTimeout(300);
-notiz.stufe0=await p.evaluate(J=>{
-  const t=document.body.innerText;
-  return J.filter(w=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+w+'(?![A-Za-zÄÖÜäöüß])').test(t));
-}, JARGON);
+notiz.stufe0=AC_STUFE0(await p.evaluate(()=>document.body.innerText));
 notiz.techSichtbar0=await p.evaluate(()=>[...document.querySelectorAll('.ac-tech')]
   .filter(e=>e.offsetParent!==null).length);
 
@@ -1739,8 +1725,7 @@ async function holen(sel){
 }
 function befund(d){
   return { name:d.name, laenge:d.text.length, fehler:d.fehler||'',
-    jargon:JARGON.filter(w=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+w+'(?![A-Za-zÄÖÜäöüß])')
-             .test(d.text)),
+    jargon:AC_STUFE0(d.text),
     fehlendeTeile:TEILE.filter(x=>d.text.indexOf(x)<0),
     schlecht:(d.text.match(/undefined|NaN|\[object|\{\w+\}/)||[''])[0] };
 }
@@ -1877,7 +1862,10 @@ for(const w of BREITEN){
 try{ await b.close(); }catch(e){}
 console.log(JSON.stringify({fehler:f, notiz, texte}, null, 1));
 })();
-""".replace('ZIEL', str(ziel_voll)), encoding='utf-8')
+""".replace('/*STUFE0*/', pruefwerk.stufe0_js())
+   .replace('ZIEL', str(ziel_voll)), encoding='utf-8')
+if 'AC_STUFE0' not in probe.read_text(encoding='utf-8'):
+    raise SystemExit('die Stufe-0-Liste ist nicht in die Rauchprobe gekommen')
 
 r = subprocess.run(['node', str(probe)], capture_output=True, text=True, cwd='/tmp')
 if r.returncode != 0:
@@ -2330,8 +2318,7 @@ probe.unlink(missing_ok=True)
 kprobe = hier / '_probe-kurz.js'
 kprobe.write_text(r"""
 const {chromium}=(function(){const orte=[process.env.AC_PLAYWRIGHT,'playwright','/opt/npm-tools/node_modules/playwright'];for(const o of orte){if(!o)continue;try{return require(o);}catch(e){}}throw new Error('Playwright fehlt');})();
-const JARGON=['Konjunktion','Opposition','Quadrat','Trigon','Sextil','Orbis','Transit','Aszendent',
-  'rückläufig','Radix','Pluto','Neptun','Uranus','Saturn','Jupiter','Merkur','Haus'];
+/*STUFE0*/
 (async()=>{
 const b=await chromium.launch(), p=await b.newPage({viewport:{width:390,height:900}}), f=[];
 p.on('pageerror',e=>f.push('JS: '+e.message));
@@ -2346,14 +2333,14 @@ for(const k of ks){
   await p.evaluate(k=>{ location.hash='ber-'+k; window.dispatchEvent(new HashChangeEvent('hashchange')); },k);
   await p.evaluate(k=>{ const a=document.querySelector('#bueber .b-u[data-k="'+k+'"]'); if(a) a.click(); },k);
   await p.waitForTimeout(250);
-  const r=await p.evaluate(J=>{ const s=document.querySelector('.b-kurz'); if(!s) return null;
-    const t=document.body.innerText;
+  const r=await p.evaluate(()=>{ const s=document.querySelector('.b-kurz'); if(!s) return null;
     return {k:s.id, bl:s.querySelectorAll('.bk-blk').length, leiste:!!s.querySelector('.bk-leiste,.bk-kommt p'),
-      jargon:J.filter(w=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+w+'(?![A-Za-zÄÖÜäöüß])').test(t)),
+      text:document.body.innerText,
       tech:[...document.querySelectorAll('.ac-tech')].filter(e=>e.offsetParent!==null).length,
       grenze:s.querySelectorAll('.b-grenze').length, voll:document.querySelectorAll('.b-blk').length,
-      tief:(document.getElementById('tiefgang')||{}).offsetParent!==null}; }, JARGON);
+      tief:(document.getElementById('tiefgang')||{}).offsetParent!==null}; });
   if(!r){ f.push(k+': keine Kurzfassung'); continue; }
+  r.jargon=AC_STUFE0(r.text);
   if(r.k!=='ber-'+k) f.push(k+': gezeigt wird '+r.k);
   if(r.bl!==4) f.push(k+': '+r.bl+' Kästen statt 4');
   if(!r.leiste) f.push(k+': keine Zeitleiste');
@@ -2366,7 +2353,10 @@ for(const k of ks){
 const w=await p.evaluate(()=>document.body.scrollWidth); if(w>392) f.push('zu breit: '+w);
 await b.close(); console.log(JSON.stringify(f));
 })().catch(e=>{ console.log(JSON.stringify(['Probe abgebrochen: '+e.message])); });
-""".replace('KURZ', str(ziel)), encoding='utf-8')
+""".replace('/*STUFE0*/', pruefwerk.stufe0_js())
+   .replace('KURZ', str(ziel)), encoding='utf-8')
+if 'AC_STUFE0' not in kprobe.read_text(encoding='utf-8'):
+    raise SystemExit('die Stufe-0-Liste ist nicht in die Kurzprobe gekommen')
 _kr = subprocess.run(['node', str(kprobe)], capture_output=True, text=True, cwd='/tmp')
 try:
     for x in json.loads((_kr.stdout.strip().splitlines() or ['[]'])[-1]):

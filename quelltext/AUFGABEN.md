@@ -175,9 +175,77 @@ der Liste: „Chart" gehört **nicht** hinein. Es ist kein Fachwort,
 sondern das Wort, unter dem die Zielgruppe die Sache kennt
 (`PRODUKT.md` Abschnitt 2, Punkt 1 und `REGELN.md` 2a).
 **Fertig, wenn:** keine Wortliste mehr in einem `bau-*.py` steht,
-alle acht `pruefwerk.pruefe_stufe0` rufen, `pruefe-alles.py`
-nachzählt, welcher Bau sie ruft, und ein Fachwort, das auf Stufe 0
-auf einer dieser Seiten erscheint, den Bau abbricht.
+alle `pruefwerk.pruefe_stufe0` oder `pruefwerk.stufe0_js` rufen,
+`pruefe-alles.py` nachzählt, welcher Bau sie ruft, und ein Fachwort,
+das auf Stufe 0 auf einer dieser Seiten erscheint, den Bau abbricht.
+
+*Stand vom 2026-12-04:* Die gemeinsame Liste ist jetzt die
+**Vereinigung** der acht, und das Zusammenlegen war selbst der
+Befund: Jede der acht kannte Wörter, die den anderen sieben fehlten.
+„Aszendenten" stand nur in `bau-monat.py`, „Rückläufig" mit großem R
+nur in `bau-ich.py`, „Composite" nur in `bau-bez.py`, „Placidus" nur
+in `bau-nd.py` und `bau-leitfaden.py`, die Knoten nur in dreien.
+Auf allen übrigen Seiten durften diese Wörter auf Stufe 0 stehen —
+nicht weil das entschieden war, sondern weil acht Listen nie
+gleichzeitig nachgezogen werden. 73 Wörter statt 59, 22, 18 oder 11.
+
+Dabei ist die Schreibung zur Form geworden (`REGELN.md` 6e, Punkt 1):
+Ein kleingeschriebener Eintrag trägt am Satzanfang einen großen
+Buchstaben, „Rückläufig" ist also dasselbe Fachwort wie „rückläufig"
+und braucht keine zweite Zeile. Umgekehrt gilt es nicht.
+
+Zwei Zählungen waren falsch, und beide in der Aufgabe selbst:
+
+* **Es sind nicht acht Listen, sondern dreizehn.** Fünf Bauten
+  entscheiden im Browser und nicht in Python — sie melden nur ihre
+  Fehlerliste zurück. Die trugen die Wortliste ein **zweites** Mal,
+  von Hand in JavaScript, und `bau-bereiche.py` führte sie damit
+  dreimal: einmal in Python mit allen zwölf Zeichen, zweimal in JS
+  mit keinem einzigen. `pruefwerk.stufe0_js` gibt dieselbe Liste
+  jetzt als JavaScript heraus, aus demselben Wortmuster, und ihre
+  Gegenprobe reist mit: zwei Sätze, die auf keiner Seite stehen,
+  laufen beim Laden der Probe und brechen sie ab, bevor die erste
+  Seite geöffnet wird.
+* **`bau-start.py` und `mach-content.py` gehören nicht dazu.** Ihre
+  `VERBOTEN` ist Verkäufersprache und Mystik-Vokabular — eine andere
+  Regel mit keinem Fachwort darin. Dafür führen vier Bauten eine
+  Fachwortliste, die hier nie genannt wurden:
+  `begleitung/bau-begleitung.py`, `haeuser/bau-haeuser.py`,
+  `mond/bau-mond.py`, `planeten/bau-planeten.py`.
+
+`STUFE0_DURCH` führt jetzt **9 von 28**: `app`, `bereiche`, `bez`,
+`ereignis`, `kern/ich`, `leitfaden`, `monat`, `nd`, `niveau/reading`
+— jeder mit einer Gegenprobe, die den Bau abbricht, wenn die Regel
+auf dem Text dieser Seite nichts mehr findet. Der Zähler bricht in
+beide Richtungen: ein Bau, der den Aufruf verliert, fällt auf; einer,
+der ihn dazubekommt und unter OFFEN steht, auch.
+
+Und der erste Aufruf hat gleich etwas gefunden, auf
+`ereignisse-lesen.html` und auf Stufe 0: „ein Planet dreht — die
+intensivsten Wochen" stand in der Beschreibung, die dort **statt**
+des Fachworts gezeigt wird, und die Liste fremder Rechner trug
+„Secondary Progressions", „Progressionsrechner" und
+„Transitrechner" offen auf jeder Stufe, weil ihr Absatz als einziger
+der drei kein `data-ab` hatte. Beides ist repariert.
+
+*Was noch offen ist:* 19 Bauten, davon fünf mit eigener Liste
+(`begleitung`, `haeuser`, `mond`, `planeten`, `zeit`). `zeit` ist
+dabei nicht nur ein Aufruf, sondern Aufgabe 121 — die Seite zeigt auf
+Stufe 0 zwölf Tierkreiszeichen als Kapitelnamen.
+
+*Und eine Prüfung, die nicht gebaut wurde, mit Grund:* Ein Riegel
+gegen eine **neue** eigene Wortliste lag nahe — „drei oder mehr
+Fachwörter in Anführungszeichen in einer Zeile" — und war fertig
+geschrieben, samt festen Beispielen. Gegen alle 28 Bauten gehalten
+schlug er in 13 an, und in den meisten zu Unrecht:
+`['Sonne','Mond','Merkur']` ist in `bau-karte.py` die Liste der
+Punkte, die die Karte zeichnet, und keine Verbotsliste. Die beiden
+sind als Zeichenfolge nicht zu unterscheiden — gemeint ist nicht die
+Aufzählung, sondern dass sie gegen einen Text gehalten wird.
+Das ist `REGELN.md` 6e, Punkt 1, und derselbe Fall wie die Initialen
+in `wiki/profil.js` bei Aufgabe 99: die Regel richtig befolgt und
+das Ergebnis falsch. Was die Klasse stattdessen hält, ist der Zähler
+in beide Richtungen plus die Gegenprobe je Bau.
 
 ### 102 · Der globale Wissensstand schreibt auf einer Seite mit, die ihn nicht benutzt
 Gefunden beim Erledigen von Aufgabe 65 am 2026-11-27, beim ersten
@@ -2028,6 +2096,59 @@ landet.
 ---
 
 *Gefunden am 2026-11-26 beim Erledigen von Aufgabe 64.*
+
+### 121 · Auf `zeiten.html` heißen die zwölf Kapitel nach den Tierkreiszeichen
+Gefunden beim Erledigen von Aufgabe 101 am 2026-12-04, beim ersten
+Aufruf der gemeinsamen Wortliste auf dieser Seite. Gemeldet wurden
+zehn Fachwörter auf Stufe 0 — „Aszendenten, Fische, Häuser,
+Jungfrau, Krebs, Löwe, Schütze, Skorpion, Steinbock, Wassermann".
+
+Der Grund steht in `zeit-daten.js`: `ZT_KAPITEL[0].n` ist `'Widder'`,
+`[1].n` ist `'Stier'`, und so weiter durch alle zwölf. Der Name eines
+Lebenskapitels **ist** der Name eines Zeichens, und `zeit-app.js`
+setzt ihn an acht Stellen als Beschriftung: in die Tabelle, auf die
+Knöpfe des Zeitstrahls, in die `aria-label`, in die kleine Übersicht.
+Daneben liegt in derselben Tafel ein `bild` — „anfangen und allein
+losgehen" —, also genau die Alltagssprache, die dort stehen müsste,
+nur als Satzteil und nicht als Überschrift.
+
+Dass es bisher niemandem auffiel, hat einen Grund: Die eigene Liste
+dieses Baus führte elf Wörter, darunter „Aphesis" und „Dispositor",
+und **kein einziges Tierkreiszeichen**. Sie prüfte das Seltene und
+ließ das Offensichtliche stehen. Das ist dieselbe Lehre wie bei
+Aufgabe 70, die für die Karten derselben Seite schon festhält, dass
+ein genanntes Zeichen erklärt gehört.
+
+Zwei Dinge sind dabei zu entscheiden, und beide gehören Mandy:
+wie die zwölf Kapitel auf Stufe 0 heißen — kurz genug für eine
+Tabellenzelle und einen Knopf —, und ob der Zeichenname ab Stufe 1
+oder erst ab Stufe 2 dazukommt.
+**Fertig, wenn:** auf Stufe 0 kein Tierkreiszeichen und kein „Haus"
+auf der Seite steht, jedes Kapitel dort einen Namen in Alltagssprache
+trägt, der Zeichenname ab der entschiedenen Stufe in `ac-tech`
+dazukommt, `bau-zeit.py` `pruefwerk.pruefe_stufe0` am gezeichneten
+Text ruft und damit nach `STUFE0_DURCH` wandert — und ein Zeichenname,
+der auf Stufe 0 zurückkommt, den Bau abbricht.
+
+### 122 · Vier Bauten führen eine Fachwortliste, die niemand gezählt hat
+Gefunden beim Erledigen von Aufgabe 101 am 2026-12-04. Aufgabe 101
+nannte acht Bauten; zwei davon (`bau-start.py`, `mach-content.py`)
+führen gar keine Fachwortliste, sondern eine für Verkäufersprache.
+Dafür führen vier, die nirgends genannt waren, eine eigene:
+`begleitung/bau-begleitung.py`, `haeuser/bau-haeuser.py`,
+`mond/bau-mond.py` und `planeten/bau-planeten.py` — jeweils als
+JS-Kopie in der Rauchprobe, mit dem von Hand geschriebenen
+`const wort=(t,x)=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+x+…)` daneben.
+
+Sie sind damit vier weitere Fassungen derselben Regel, und sie waren
+in der Zählung nicht einmal bekannt. Die Umstellung ist je Bau klein:
+Die Liste weicht `pruefwerk.stufe0_js()`, der Aufruf bleibt, und die
+Gegenprobe reist im Stück mit.
+**Fertig, wenn:** diese vier `pruefwerk.stufe0_js` oder
+`pruefe_stufe0` rufen, keine eigene Liste und keine von Hand
+geschriebene Wortgrenze mehr dafür in ihnen steht, `STUFE0_DURCH`
+sie führt — und ein Fachwort, das auf Stufe 0 auf einer dieser vier
+Seiten erscheint, den Bau abbricht.
 
 ### 104 · Der Wissensregler auf `ophiuchus.html` ändert nichts
 Beim Abgleich des gezeichneten Ergebnisses über alle fünf Stufen

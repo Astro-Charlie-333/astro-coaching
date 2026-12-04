@@ -347,23 +347,12 @@ for blockname, blk in (('I_AUF', ablk if m_auf else ''),
                           'nicht, was aus der Reibung folgt')
 
 # ── Auf Stufe 0 kein Fachwort ──────────────────────────────────
-# Dieselbe Liste wie in bau-bereiche.py. Sie gilt für alles, was ein
-# Laie im neuen Abschnitt zu sehen bekommt.
-VERBOTEN = (
-    ['Sonne', 'Mond', 'Merkur', 'Venus', 'Mars', 'Jupiter', 'Saturn',
-     'Uranus', 'Neptun', 'Pluto', 'Lilith', 'Chiron']
-    + ['Haus', 'Häuser', 'Hauses']
-    + ['Aspekt', 'Aspekte', 'Konjunktion', 'Opposition', 'Quadrat',
-       'Trigon', 'Sextil', 'Orbis', 'Orben']
-    + ['Transit', 'Transite', 'Aszendent', 'Deszendent', 'Herrscher',
-       'Radix', 'Ekliptik', 'rückläufig', 'Rückläufig', 'winkelhaft']
-    + ['Widder', 'Stier', 'Zwillinge', 'Krebs', 'Löwe', 'Jungfrau',
-       'Waage', 'Skorpion', 'Schütze', 'Steinbock', 'Wassermann', 'Fische']
-)
+# Die Liste stand hier bis zum 2026-12-04 eigenständig — „dieselbe
+# Liste wie in bau-bereiche.py" sagte der Kommentar, und sie war es
+# schon damals nicht: Diese kannte „Herrscher", jene „Aphesis". Jetzt
+# ruft dieser Bau die gemeinsame (Aufgabe 101).
 for wo, text in lay_texte:
-    for v in VERBOTEN:
-        if re.search(r'(?<![A-Za-zÄÖÜäöüß])' + re.escape(v) + r'(?![A-Za-zÄÖÜäöüß])', text):
-            fehler.append(f'Fachwort "{v}" im Laientext {wo}: "{text[:60]}…"')
+    fehler += pruefwerk.pruefe_stufe0(text, f'im Laientext {wo}')
     if '°' in text:
         fehler.append(f'Gradzeichen im Laientext {wo}')
     if re.search(r'\d\.\d', text):
@@ -637,11 +626,11 @@ const LEUTE=[
  {id:'ic',y:1943,mo:7, d:29,h:12,mi:0, lat:53.55,lon:9.99},
  {id:'id',y:2003,mo:1, d:8, h:3, mi:33,lat:50.11,lon:8.68},
  {id:'ie',y:1976,mo:10,d:19,h:17,mi:5, lat:48.21,lon:16.37}];
-const JARGON=['Sonne','Mond','Merkur','Venus','Mars','Jupiter','Saturn','Uranus',
- 'Neptun','Pluto','Haus','Häuser','Aspekt','Konjunktion','Opposition','Quadrat',
- 'Trigon','Sextil','Orbis','rückläufig','Rückläufig','Herrscher','Aszendent',
- 'Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion',
- 'Schütze','Steinbock','Wassermann','Fische'];
+/* Die Wortliste stand bis zum 2026-12-04 hier als JS-Kopie und
+   führte 35 Wörter, darunter „rückläufig" und „Rückläufig" einzeln —
+   weil die Schreibung geprüft wurde und nicht die Form
+   (REGELN.md 6e, Punkt 1). Gemeldet wird jetzt der gezeichnete Text,
+   gelesen wird er in Python gegen die gemeinsame Liste (Aufgabe 101). */
 const auf={};
 for(const L of LEUTE){
   const c=await b.newContext({viewport:{width:390,height:1000}});
@@ -677,7 +666,7 @@ for(const L of LEUTE){
       tech:document.querySelectorAll('#ichauf .ac-tech').length,
       techOffen:[...document.querySelectorAll('#ichauf .ac-tech')]
                   .filter(e=>e.offsetParent!==null).length,
-      jargon:J.filter(w=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+w+'(?![A-Za-zÄÖÜäöüß])').test(t)),
+      text:t,
       luecke:(t.match(/\{\w+\}/)||[''])[0],
       schlecht:(t.match(/undefined|NaN|\[object|null/)||[''])[0],
       grenzen:document.querySelectorAll('#ichaufgrenze p').length,
@@ -685,7 +674,7 @@ for(const L of LEUTE){
       leit:((document.getElementById('ichleit')||{}).innerText||'').trim(),
       vorzeile:(document.getElementById('ichaufvor')||{}).innerText||'',
       breit:document.body.scrollWidth };
-  }, JARGON);
+  });
   await c.close();
 }
 notiz.auf=auf;
@@ -784,12 +773,9 @@ if pr:
         if '°' in erst or '′' in erst:
             fehler.append('Gradzeichen im ersten Bildschirm: '
                           + repr(erst[:120]))
-        for wort in VERBOTEN:
-            if re.search(r'(?<![A-Za-zÄÖÜäöüß])' + re.escape(wort)
-                         + r'(?![A-Za-zÄÖÜäöüß])', erst):
-                fehler.append(f'Fachwort "{wort}" im ersten Bildschirm — dort steht, '
-                              'was mit diesem Menschen los ist, nicht woran man '
-                              'es abliest')
+        for _m in pruefwerk.pruefe_stufe0(erst, 'dem ersten Bildschirm'):
+            fehler.append(_m + ' — dort steht, was mit diesem Menschen los '
+                          'ist, nicht woran man es abliest')
         leit = (b.get('leit') or '').strip()
         if len(leit) < 70:
             fehler.append(f'der Kopf führt nicht mit einem Satz über diesen '
@@ -955,9 +941,20 @@ if pr:
         if a['techOffen']:
             fehler.append(f'{wer}: {a["techOffen"]} Mechanikzeilen schon auf '
                           'Stufe 0 sichtbar')
-        if a['jargon']:
-            fehler.append(f'{wer}: Fachsprache auf Stufe 0 sichtbar: '
-                          + ', '.join(a['jargon']))
+        # Auf Stufe 0 kein Fachwort — gegen die gemeinsame Liste und
+        # am gezeichneten Text gemessen (Aufgabe 101).
+        _auf = a.get('text') or ''
+        if len(_auf) < 100:
+            fehler.append(f'{wer}: die Probe hat nur {len(_auf)} Zeichen aus '
+                          'dem Abschnitt gelesen — ohne Text prüft die '
+                          'Stufe-0-Regel nichts')
+        fehler += pruefwerk.pruefe_stufe0(_auf, f'{wer}, Stufe 0')
+        # Gegenprobe (REGELN.md 6e): schlägt die Regel auf diesem Text
+        # überhaupt noch an?
+        if not pruefwerk.pruefe_stufe0(_auf + '\nRückläufig im 3. Haus'):
+            fehler.append(f'{wer}: die Stufe-0-Regel schlägt auf diesem Text '
+                          'nicht mehr an — dann hält sie nur, was heute '
+                          'zufällig nicht dasteht')
         if a['luecke']:
             fehler.append(f'{wer}: offene Lücke im Text: {a["luecke"]}')
         if a['schlecht']:
