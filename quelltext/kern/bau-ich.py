@@ -442,6 +442,9 @@ probe.write_text(r"""
 const {chromium}=(function(){const orte=[process.env.AC_PLAYWRIGHT,'playwright','/opt/npm-tools/node_modules/playwright'];for(const o of orte){if(!o)continue;try{return require(o);}catch(e){}}throw new Error('Playwright nicht gefunden. AC_PLAYWRIGHT setzen oder playwright installieren.');})();
 (async()=>{
 const b=await chromium.launch(); const f=[]; const notiz={};
+/* Was auf der Seite steht, je Stufe. Geprueft wird in Python:
+   Der Rauchlauf berichtet, die Regel entscheidet (REGELN.md 6e). */
+const texte=[];
 const p=await (await b.newContext({viewport:{width:390,height:900}})).newPage();
 p.on('pageerror',e=>f.push(String(e.message).slice(0,130)));
 await p.addInitScript(()=>localStorage.setItem('ac_profile_v1',JSON.stringify(
@@ -487,6 +490,8 @@ await q0.addInitScript(()=>localStorage.setItem('ac_profile_v1',JSON.stringify(
   wlat:52.52,wlon:13.405,wort:'Berlin',eigen:true,readings:[]}]})));
 await q0.goto('file://ZIEL'); await q0.waitForTimeout(1100);
 await q0.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(0); });
+await q0.waitForTimeout(350);
+texte.push(['Stufe 0',await q0.evaluate(()=>document.body.innerText)]);
 await q0.waitForTimeout(400);
 const bau=await q0.evaluate(()=>{
   /* Eine geschlossene Klappe nimmt ihrem Inhalt im Browser nicht
@@ -580,6 +585,8 @@ bau.leerOffen=await q0.evaluate(()=>
 /* Stufe 2: die Mechanik muss wirklich erscheinen. Eine Wartemarke
    auf einer Seite ohne Stufenschalter wäre für immer unsichtbar. */
 await q0.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(2); });
+await q0.waitForTimeout(350);
+texte.push(['Stufe 2',await q0.evaluate(()=>document.body.innerText)]);
 await q0.waitForTimeout(400);
 const stufe2=await q0.evaluate(()=>({
   techOffen:[...document.querySelectorAll('.ich-wrap .ac-tech')]
@@ -693,7 +700,7 @@ for(let i=0;i<ids.length;i++) for(let j=i+1;j<ids.length;j++){
 notiz.gleichMittel=paare?Math.round(100*summe/paare):100;
 notiz.gleichSchlimmster=Math.round(100*schlimm);
 
-console.log(JSON.stringify({vor,nach,bau,sprung,stufe2,notiz,fehler:[...new Set(f)]}));
+console.log(JSON.stringify({vor,nach,bau,sprung,stufe2,notiz,fehler:[...new Set(f)],texte}));
 await b.close();})();
 """.replace('ZIEL', str(ziel)), encoding='utf-8')
 try:
@@ -710,6 +717,30 @@ if pr:
     v, n = pr['vor'], pr['nach']
     for f_ in pr['fehler']:
         fehler.append('JS-Fehler: ' + f_)
+    # ── Keine Zahl im sichtbaren Text trägt einen Punkt ─────────
+    #     `REGELN.md` Abschnitt 4 verlangt das Komma, und die Regel
+    #     dafür steht seit dem 2026-11-26 an einer Stelle — gerufen
+    #     hat sie bis zum 2026-12-03 fast niemand (Aufgabe 100). Die
+    #     Zahl mit dem Punkt entsteht erst beim Zeichnen; kein Blick
+    #     in den Quelltext findet sie. Auf der Startseite stand
+    #     deshalb heute „1.1°" statt „1,1°".
+    #
+    #     Gelesen wird auf Stufe 0 und auf Stufe 2: Grade und Orben
+    #     gibt es erst oben — eine Prüfung an einer Stelle wäre eine,
+    #     deren Fall heute nicht vorkam (REGELN.md 6e).
+    _texte = pr.get('texte') or []
+    if len(_texte) < 2:
+        fehler.append(f'die Rauchprobe hat nur {len(_texte)} von zwei Stufen '
+                      'gelesen — ohne Text prüft die Zahlenregel nichts')
+    for _lage, _text in _texte:
+        fehler += pruefwerk.pruefe_dezimalpunkte(_text, f'der Seite ({_lage})')
+    #     Und die Gegenprobe: ein grüner Riegel kann auch heißen, dass
+    #     er heute nichts zu finden hatte (REGELN.md 6e).
+    if _texte and not pruefwerk.pruefe_dezimalpunkte(
+            _texte[0][1] + '\nOrbis 3.00 Grad'):
+        fehler.append('die Zahlenprüfung schlägt auf dem Text dieser Seite '
+                      'nicht mehr an — dann hält sie nur, was heute '
+                      'zufällig nicht dasteht')
     if v['haeuser'] != 12:      fehler.append(f'nur {v["haeuser"]} Hauszeilen')
     if v['radfelder'] != 12:    fehler.append(f'nur {v["radfelder"]} Radfelder')
     if v['transit'] < 8:        fehler.append(f'nur {v["transit"]} Transitpunkte im Ring')

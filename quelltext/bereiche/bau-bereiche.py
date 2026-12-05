@@ -1361,6 +1361,10 @@ const JARGON=['Konjunktion','Opposition','Quadrat','Trigon','Sextil','Orbis',
 const BREITEN=[320,360,390,768,1024,1440];
 (async()=>{
 const b=await chromium.launch(); const f=[];
+/* Was auf der Seite steht, an jeder Stelle, an der ohnehin
+   abgelesen wird. Geprueft wird in Python: Der Rauchlauf
+   berichtet, die Regel entscheidet (REGELN.md 6e). */
+const texte=[];
 /* Die Notizen werden vorbelegt, und zwar mit Werten, die die
    Urteile unten durchfallen lassen. Fehlerklasse aus der
    Fehlerprobe vom 23.10.: bricht die Probe in der Mitte ab (eine
@@ -1398,6 +1402,7 @@ await p.goto(ORT); await p.waitForTimeout(900);
 const bad=/undefined|NaN|\[object|&[a-z]+;|Invalid Date|\w\.\.(?!\.)|\s\.|,,|\[\[|null/;
 async function schlecht(wo){
   const t=await p.evaluate(()=>document.body.innerText);
+  texte.push([wo,t]);
   const m=t.match(bad); if(m) f.push('schlechter Text bei '+wo+': "'+
     t.slice(Math.max(0,t.indexOf(m[0])-60), t.indexOf(m[0])+60).replace(/\n/g,' ')+'"');
 }
@@ -1870,7 +1875,7 @@ for(const w of BREITEN){
          + String((e && e.message) || e).slice(0,200));
 }
 try{ await b.close(); }catch(e){}
-console.log(JSON.stringify({fehler:f, notiz}, null, 1));
+console.log(JSON.stringify({fehler:f, notiz, texte}, null, 1));
 })();
 """.replace('ZIEL', str(ziel_voll)), encoding='utf-8')
 
@@ -1886,6 +1891,32 @@ else:
         erg = None
     if erg:
         fehler.extend(erg['fehler'])
+        # ── Keine Zahl im sichtbaren Text trägt einen Punkt ─────
+        #     `REGELN.md` Abschnitt 4 verlangt das Komma, und die
+        #     Regel dafür steht seit dem 2026-11-26 an einer Stelle —
+        #     gerufen hat sie bis zum 2026-12-03 fast niemand
+        #     (Aufgabe 100). Die Zahl mit dem Punkt entsteht erst
+        #     beim Zeichnen; kein Blick in den Quelltext findet sie.
+        #
+        #     Gelesen wird an jeder Stelle, an der die Rauchprobe
+        #     ohnehin abliest: Welche Zahlen dastehen, entscheidet der
+        #     gewählte Bereich und die Stufe — eine Prüfung an einer
+        #     Stelle wäre eine, deren Fall heute nicht vorkam
+        #     (REGELN.md 6e).
+        _texte = erg.get('texte') or []
+        if len(_texte) < 4:
+            fehler.append(f'die Rauchprobe hat nur {len(_texte)} Lagen '
+                          'gelesen — ohne Text prüft die Zahlenregel nichts')
+        for _lage, _text in _texte:
+            fehler += pruefwerk.pruefe_dezimalpunkte(_text,
+                                                     f'der Seite ({_lage})')
+        #     Und die Gegenprobe: ein grüner Riegel kann auch heißen,
+        #     dass er heute nichts zu finden hatte (REGELN.md 6e).
+        if _texte and not pruefwerk.pruefe_dezimalpunkte(
+                _texte[0][1] + '\nOrbis 3.00 Grad'):
+            fehler.append('die Zahlenprüfung schlägt auf dem Text dieser '
+                          'Seite nicht mehr an — dann hält sie nur, was '
+                          'heute zufällig nicht dasteht')
         n = erg['notiz']
         s = n['start']
         if s['bereiche'] != 10:

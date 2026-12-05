@@ -1650,7 +1650,7 @@ else:
 # ── Wer eine Seite zeichnet, liest ihre Zahlen nach (Aufgabe 65) ──
 # `pruefwerk.pruefe_dezimalpunkte` gibt es seit dem 2026-11-26, und
 # sie fängt eine Fehlerklasse, die kein Blick in den Quelltext findet:
-# Die Zahl entsteht erst beim Rendern. Gerufen hat sie bis heute genau
+# Die Zahl entsteht erst beim Rendern. Gerufen hat sie lange genau
 # ein Bau — und auf `reading.html` stand deshalb weiter „(1.6°)" und
 # „Feuer 0.0 · Erde 6.0".
 #
@@ -1658,18 +1658,35 @@ else:
 # **Eine Prüfung, die nicht aufgerufen wird, ist keine.** Hier wird
 # nachgezählt, welcher Bau mit einer Rauchprobe sie am gezeichneten
 # Text aufruft. Die Liste kann nur schrumpfen.
+#
+# Stand vom 2026-12-03: sechs Bauten dazu, und der erste davon hat
+# gleich etwas gefunden — auf der **Startseite** stand „1.1°", „2.6°"
+# und „Orbis 3.00°", also auf der Seite, die jede Besucherin zuerst
+# sieht. `heute-app.js` hat die Zahl mit `toFixed` selbst zu Text
+# gemacht, statt über `AC_KOMMA`; die Balkenbreite im `style` bleibt
+# beim Punkt, weil CSS ihn verlangt.
+#
+# Was den Zuwachs vorher aufgehalten hat, lag in der Regel selbst:
+# Sie las ein Geburtsdatum in deutscher Schreibung („9.3.1975") als
+# krumme Zahl, und damit konnte keine Seite sie rufen, die Daten
+# zeigt — die meisten Arbeitsseiten der Praxis also. Seit dem
+# 2026-12-03 erkennt `pruefwerk` ein Datum an seiner Form
+# (REGELN.md 6e, Punkt 1), und `praxis.html` ruft die Regel.
 PUNKT_OFFEN = {
     'analyse/bau-analyse.py', 'begleitung/bau-begleitung.py',
-    'bereiche/bau-bereiche.py', 'bez/bau-bez.py', 'dossier/bau-dossier.py',
+    'bez/bau-bez.py', 'dossier/bau-dossier.py',
     'ereignis/bau-ereignis.py', 'geist/bau-geist.py',
-    'haeuser/bau-haeuser.py', 'karte/bau-karte.py', 'kern/bau-heute.py',
-    'kern/bau-ich.py', 'leitfaden/bau-leitfaden.py', 'monat/bau-monat.py',
-    'mond/bau-mond.py', 'nd/bau-nd.py', 'planeten/bau-planeten.py',
+    'haeuser/bau-haeuser.py', 'karte/bau-karte.py',
+    'leitfaden/bau-leitfaden.py', 'monat/bau-monat.py',
+    'nd/bau-nd.py', 'planeten/bau-planeten.py',
     'raeume/bau-raeume.py', 'rituale/bau-zauber.py', 'start/bau-start.py',
-    'zahlen/bau-zahlen.py', 'zeit/bau-zeit.py', 'app/bau-app.py',
+    'zeit/bau-zeit.py', 'app/bau-app.py',
     'baukasten/bau-baukasten.py', 'schriften/bau-schriften.py',
-    'karte/bau-tiefe.py', 'werkstatt/bau-werkstatt.py'}
-PUNKT_DURCH = {'oph/bau-oph.py', 'niveau/bau-reading.py'}
+    'karte/bau-tiefe.py'}
+PUNKT_DURCH = {'oph/bau-oph.py', 'niveau/bau-reading.py',
+               'bereiche/bau-bereiche.py', 'kern/bau-heute.py',
+               'kern/bau-ich.py', 'mond/bau-mond.py',
+               'werkstatt/bau-werkstatt.py', 'zahlen/bau-zahlen.py'}
 
 _PUNKTAUFRUF = re.compile(r'\bpruefwerk\.pruefe_dezimalpunkte\s*\(')
 

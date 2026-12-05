@@ -1211,13 +1211,43 @@ del _sauber
 # Deshalb sperrt der Blick nach vorn nur Ziffern und das Komma.
 _ZAHLKETTE = re.compile(r'(?<![\d,.])\d+(?:\.\d+)+(?![\d,])')
 
+#  Ein Geburtsdatum ist keine krumme Zahl
+#
+#  Nachgetragen am 2026-12-03 (Aufgabe 100). `praxis.html` druckt
+#  Geburtsdaten in deutscher Schreibung — „9.3.1975" —, und die
+#  Zahlenregel las darin eine Zahl mit zwei Punkten. Solange sie das
+#  tut, kann keine Seite sie rufen, die Daten zeigt, und das sind die
+#  meisten Arbeitsseiten der Praxis.
+#
+#  Erkannt wird die Form, die gemeint ist (REGELN.md 6e, Punkt 1):
+#  Tag-Punkt-Monat-Punkt-Jahr, mit Tag 1 bis 31, Monat 1 bis 12 und
+#  vierstelligem Jahr. Nicht „irgendwo stehen zwei Punkte zwischen
+#  Ziffern" — das ist wieder ein Wort, das meistens dabeisteht.
+#
+#  **Was absichtlich nicht dazugehört:** das Datum ohne Jahr
+#  („22.11."). Es ist der Form nach nicht von einer Zahl am Satzende
+#  zu unterscheiden, und „für den Skorpion 6.7." muss anschlagen —
+#  dieselben zwei Punkte, dieselbe Stellung. Wer hier die Grenze
+#  verschieben will, braucht erst eine Form, die beide Fälle trennt;
+#  der Blick auf das nächste Zeichen ist keine.
+_DATUM = re.compile(r'(?<![\d,.])(?:0?[1-9]|[12]\d|3[01])\.'
+                    r'(?:0?[1-9]|1[0-2])\.'
+                    r'\d{4}(?!\d)')
+
+
+def _ohne_datumsangaben(text):
+    """Der Text, in dem jedes deutsche Kalenderdatum durch Leerzeichen
+    ersetzt ist. Gleiche Länge, damit die Blicke vor und zurück der
+    Zahlenregel weiter auf dieselben Nachbarn treffen."""
+    return _DATUM.sub(lambda m: ' ' * len(m.group(0)), text)
+
 
 def dezimalpunkte(text):
     """Jede Zahl im sichtbaren Text, die einen Punkt als
     Dezimaltrenner trägt. Rückgabe sind die Zahlen selbst, damit die
     Meldung zeigt, wonach man auf der Seite sucht."""
     raus = []
-    for m in _ZAHLKETTE.finditer(text):
+    for m in _ZAHLKETTE.finditer(_ohne_datumsangaben(text)):
         teile = m.group(0).split('.')
         if any(len(t) != 3 for t in teile[1:]):
             raus.append(m.group(0))
@@ -1263,8 +1293,30 @@ for _t in ['44,6 Tage',                   # so ist es richtig
            'zu je 27 Grad 41 Minuten',
            '97,5 Prozent',
            '17° Krebs 19\'',
+           # Ein Geburtsdatum in deutscher Schreibung ist ein Datum und
+           # keine Zahl (Aufgabe 100, Nachtrag vom 2026-11-28).
+           '9.3.1975',
+           'geboren am 9.3.1975 in Kiel',
+           '09.03.1975',
+           'vom 1.1.2000 bis zum 31.12.2024',
+           'Probelauf: 28.10.2026, 11 Uhr',
+           # Und ein Datum deckt die Zahl daneben nicht mit zu.
            '']:
     assert dezimalpunkte(_t) == [], f'müsste durchgehen: {_t} → {dezimalpunkte(_t)}'
+# Was trotz eines Datums im Satz anschlagen muss: Die Maske gilt dem
+# Datum und nicht dem Rest der Zeile.
+for _t, _w in [('geboren am 9.3.1975, Orbis 3.00°', ['3.00']),
+               ('44.6 Tage nach dem 1.1.2000', ['44.6']),
+               # Kein Datum: Tag über 31, Monat über 12, Jahr zu kurz.
+               # Keines davon wird abgedeckt, also steht die ganze
+               # krumme Kette in der Meldung.
+               ('44.13.1975', ['44.13.1975']),
+               ('9.33.1975', ['9.33.1975']),
+               ('9.3.197', ['9.3.197']),
+               # Die Zahl am Satzende bleibt eine Zahl (siehe oben).
+               ('und für den Skorpion 6.7. Der Schlangenträger', ['6.7'])]:
+    assert dezimalpunkte(_t) == _w, (f'müsste anschlagen: {_t} → '
+                                     f'{dezimalpunkte(_t)}')
 # Und die Meldung nennt die Zahl, nicht nur, dass es eine gibt.
 assert '44.6' in pruefe_dezimalpunkte('44.6 Tage')[0]
 assert pruefe_dezimalpunkte('44,6 Tage') == []

@@ -123,6 +123,34 @@ Solange die Regel ein Datum für eine krumme Zahl hält, kann keine
 Seite sie rufen, die Daten zeigt — und das sind die meisten
 Arbeitsseiten der Praxis.
 
+*Stand vom 2026-12-03:* Die Lücke in der Regel ist zu. `pruefwerk`
+erkennt ein deutsches Kalenderdatum jetzt an seiner Form — Tag 1 bis
+31, Monat 1 bis 12, vierstelliges Jahr — und deckt es ab, bevor die
+Zahlenregel liest; feste Beispiele in beide Richtungen stehen
+darunter, auch für den Fall, dass neben dem Datum doch eine krumme
+Zahl steht. `praxis.html` ruft die Regel seither.
+
+`PUNKT_DURCH` führt jetzt **8 von 28** (vorher 2): dazu gekommen sind
+`bereiche`, `kern/heute`, `kern/ich`, `mond`, `werkstatt` und
+`zahlen`, jeder mit einer Gegenprobe, die den Bau abbricht, wenn die
+Regel auf dem Text dieser Seite nichts mehr findet.
+
+Und der erste Aufruf hat gleich etwas gefunden, und zwar auf der
+**Startseite**: „Neptun gegenüber deinem Mars 1.1°", „2.6°",
+„Orbis 3.00°" — auf Stufe 0 und auf Stufe 3. `heute-app.js` hat die
+Zahl mit `toFixed` selbst zu Text gemacht, an acht Stellen. Dass
+keine Quelltextregel das fand, hat einen Grund: Die Datei stand nie
+auf `KOMMA_OFFEN`, denn sie hatte keine eigene Kommafassung — sie
+schrieb den Punkt einfach hin. Genau dafür ist eine Regel am
+gezeichneten Text da. Die Balkenbreite im `style` behält den Punkt,
+weil CSS ihn verlangt.
+
+Was bleibt, ist der größere Teil und steht schon oben: Die
+restlichen 20 Bauten melden ihren gezeichneten Text nicht an Python.
+Ohne diese Meldung gibt es nichts nachzulesen, und sie ist je Bau
+ein paar Zeilen in der Rauchprobe — keine Zeile, die man nebenbei
+mitnimmt.
+
 ### 101 · Die Stufe-0-Wortliste steht in acht Bauten einzeln
 Gefunden beim Erledigen von Aufgabe 65 am 2026-11-27. `REGELN.md`
 Abschnitt 2 ist die Grundregel der Plattform und Abschnitt 5
@@ -1287,6 +1315,38 @@ gewählten Einteilung beruht und wie viel daran hängt; auf Stufe 0 kein
 Fachwort sichtbar ist (`pruefe-alles.py` läuft durch); und die Antwort
 ohne das Wort „nur" auskommt, also nicht zurücknimmt, was die Seite
 leistet.
+
+### 120 · Das Datum ohne Jahr hält die Zahlenregel von `zauber.html` fern
+Gefunden beim Erledigen von Aufgabe 100 am 2026-12-03. Die
+Zahlenregel erkennt seit heute ein Datum an seiner Form, aber nur
+die Form **mit** Jahr: „9.3.1975" geht durch, „22.11." schlägt als
+krumme Zahl an.
+
+Das war eine Entscheidung und keine Nachlässigkeit — sie steht im
+Kommentar der Regel. „22.11." ist der Form nach nicht von einer Zahl
+am Satzende zu unterscheiden, und „für den Skorpion 6.7." **muss**
+anschlagen: dieselben zwei Punkte, dieselbe Stellung. Ein Blick auf
+das nächste Zeichen trennt die beiden nicht, sondern ist wieder ein
+Wort, das meistens dabeisteht (`REGELN.md` 6e, Punkt 1).
+
+Nur steht diese Form wirklich auf einer Seite: `wannKurz` in
+`zauber-app.js` setzt Tag und Datum ohne Jahr ein, sobald der leere
+Mondlauf an einem anderen Tag endet — „Vorbei ist es So, 22.11.,
+08:23 Uhr", derselbe Satz wie in Aufgabe 89. Solange die Regel darin
+eine Zahl liest, kann `rituale/bau-zauber.py` sie nicht rufen, und
+`PUNKT_OFFEN` kommt an dieser Stelle nicht weiter.
+
+Zwei Wege, und der zweite ist vermutlich der richtige: Entweder
+findet jemand eine Form, die das Datum ohne Jahr von der Zahl am
+Satzende trennt — oder die Anzeige schreibt das Jahr mit, so wie
+`ztKurz` in `zeit-app.js` es längst tut. Dann ist es ein Datum nach
+der Form, die die Regel kennt, und Aufgabe 89 wird im gleichen
+Zug einfacher.
+**Fertig, wenn:** entschieden und begründet ist, welcher der beiden
+Wege es wird; `rituale/bau-zauber.py` die Zahlenregel am
+gezeichneten Text ruft und unter `PUNKT_DURCH` steht; und ein
+absichtlich eingesetztes „1.6°" den Bau abbricht, während der Satz
+mit dem Datum durchgeht — beides mit festen Beispielen.
 
 
 ## Was nicht gemacht wird
