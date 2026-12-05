@@ -420,11 +420,7 @@ probe = r'''
 const {chromium}=(function(){const orte=[process.env.AC_PLAYWRIGHT,'playwright','/opt/npm-tools/node_modules/playwright'];for(const o of orte){if(!o)continue;try{return require(o);}catch(e){}}throw new Error('Playwright nicht gefunden.');})();
 (async()=>{
 const f=[]; const b=await chromium.launch();
-const VERBOTEN=['Konjunktion','Quadrat','Trigon','Sextil','Opposition','Orbis','Transit','Transite','Aszendent','Deszendent','Composite',
- 'Haus','Häuser','Hauses','Mondknoten','Nordknoten','Südknoten','MC','IC','Planet','Planeten','Vertex','Chiron','Juno','Lilith',
- 'Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische',
- 'Sonne','Mond','Merkur','Venus','Mars','Jupiter','Saturn','Uranus','Neptun','Pluto','Synastrie'];
-const wort=(t,x)=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+x+'(?![A-Za-zÄÖÜäöüß])').test(t);
+/*STUFE0*/
 const PROFILE={v:1,eigen:'p1',aktiv:'p1',zeigeNamen:true,bereiche:[],liste:[
  {id:'p1',name:'Lena Probe',alias:'',y:1985,mo:4,d:2,h:9,mi:40,tz:2,lat:52.52,lon:13.405,ort:'Berlin',eigen:true,readings:[]},
  {id:'p2',name:'Mira Test',alias:'',y:1990,mo:4,d:9,h:11,mi:5,tz:2,lat:48.14,lon:11.58,ort:'München',eigen:false,readings:[]},
@@ -477,7 +473,7 @@ if(!sprung) f.push('ein Link unter „Was dafür spricht" führt ins Leere');
 /* B · Stufe 0: keine Fachsprache */
 await p.evaluate(()=>AC_NIV.setzen(0)); await p.waitForTimeout(350);
 const t0=await p.evaluate(()=>document.querySelector('.wrap').innerText);
-const m0=VERBOTEN.filter(x=>wort(t0,x));
+const m0=AC_STUFE0(t0);
 if(m0.length) f.push('Stufe 0, Fachsprache sichtbar: '+m0.join(', '));
 if(/\d°/.test(t0)) f.push('Stufe 0: Gradzahlen sichtbar');
 L=await lage(); if(!L.seele||L.marker<3||L.china!==2) f.push('auf Stufe 0 fehlen Abschnitte');
@@ -514,6 +510,16 @@ for(const [alt,anker] of [['synastrie.html','lesen'],['synastrie-vertiefung.html
 console.log(JSON.stringify({fehler:f})); await b.close();})();
 '''
 pp = hier / '.probe-bez.js'
+# Die Wortliste kommt aus `rituale/pruefwerk.py` und nicht von Hand
+# (Aufgabe 101). „MC" und „IC" gehen als `extra` mit: Sie sind hier
+# Mechanik, stehen aber auf 22 bzw. 12 Seiten der Plattform auch im
+# Fachtext, und eine zweibuchstabige Zeichenfolge in der gemeinsamen
+# Liste schlägt irgendwann auf etwas an, was keine Mechanik ist
+# (REGELN.md 6e). Die Gegenprobe reist im Stück mit.
+probe = probe.replace('/*STUFE0*/',
+                      pruefwerk.stufe0_js(extra=('MC', 'IC')))
+if 'AC_STUFE0' not in probe or 'Aszendenten' not in probe:
+    raise SystemExit('die Stufe-0-Liste ist nicht in die Rauchprobe gekommen')
 pp.write_text(probe.replace('ZIEL', str(ziel)).replace('WIKI', str(wiki.resolve())), encoding='utf-8')
 try:
     r = subprocess.run(['node', str(pp)], capture_output=True, text=True, timeout=240)

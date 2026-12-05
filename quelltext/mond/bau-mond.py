@@ -305,6 +305,10 @@ const {chromium}=require('playwright');
 (async()=>{
 /*REGLERABLESEN*/
 const f=[];
+/* Was auf der Seite steht, je Lage und Stufe. Geprueft wird in
+   Python: Der Rauchlauf berichtet, die Regel entscheidet
+   (REGELN.md 6e). */
+const texte=[];
 const b=await chromium.launch();
 const MECHANIK=['Konjunktion','Quadrat','Trigon','Sextil','Orbis','Transit','Aszendent','Whole',
  'Radix','Ekliptik','applikativ','separativ','Haus','Häuser','Mondknoten','Solar Return'];
@@ -349,6 +353,7 @@ if(!/Geboren bei/.test(gb)) f.push('die Geburtsmondphase rechnet nicht aus dem D
 /* Stufe 0: keine Mechanik, kein Zeichen, kein Grad */
 await p.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(0); }); await p.waitForTimeout(300);
 const t0=await p.evaluate(()=>document.body.innerText);
+texte.push(['ohne Profil/Stufe 0',t0]);
 const m0=MECHANIK.filter(x=>wort(t0,x)), z0=ZEICHEN.filter(x=>wort(t0,x));
 if(m0.length) f.push('Fachsprache auf Stufe 0: '+m0.join(', '));
 if(z0.length) f.push('Tierkreiszeichen auf Stufe 0: '+z0.join(', '));
@@ -406,6 +411,7 @@ if(bq.karten&&bq.treffer<bq.karten) f.push('ein Termin in der Liste nennt nicht,
 if(!/Profil/.test(bq.geb)||!bq.form) f.push('die Geburtsmondphase kommt nicht aus dem Profil');
 await q.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(0); }); await q.waitForTimeout(300);
 const tq=await q.evaluate(()=>document.body.innerText);
+texte.push(['mit Profil/Stufe 0',tq]);
 const mq=MECHANIK.filter(x=>wort(tq,x)).concat(ZEICHEN.filter(x=>wort(tq,x)));
 if(mq.length) f.push('mit Profil auf Stufe 0: '+mq.join(', '));
 await q.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(2); }); await q.waitForTimeout(300);
@@ -445,6 +451,7 @@ for(let i=0;i<zeilen;i++){
 }
 if(aufgeklappt<zeilen) f.push(aufgeklappt+' von '+zeilen+' Zeilen klappen eine Erklärung auf');
 const ganz=await q.evaluate(()=>document.body.innerText);
+texte.push(['mit Profil/Stufe 2',ganz]);
 const gl=ganz.match(/\{[a-zA-Z][a-zA-Z0-9]*\}/g);
 if(gl) f.push('ungefüllte Vorlagenlücke auf der Seite: '+gl.join(', '));
 /* Und „dein" steht nie ungebeugt vor einem weiblichen Punkt. Der
@@ -463,7 +470,7 @@ await ueber(q,'mit Profil');
    (pruefwerk.regler_tadel). */
 const reglerOhne=await acReglerTafel(p);
 const reglerMit=await acReglerTafel(q);
-console.log(JSON.stringify({fehler:f,reglerOhne,reglerMit}));
+console.log(JSON.stringify({fehler:f,reglerOhne,reglerMit,texte}));
 await b.close();})();
 '''
 pp = hier / '.probe-mond.js'
@@ -477,6 +484,32 @@ try:
     else:
         _pr = json.loads(r.stdout.strip().splitlines()[-1])
         fehler.extend(_pr['fehler'])
+        # ── Keine Zahl im sichtbaren Text trägt einen Punkt ──────
+        #     `REGELN.md` Abschnitt 4 verlangt das Komma, und die
+        #     Regel dafür steht seit dem 2026-11-26 an einer Stelle —
+        #     gerufen hat sie bis zum 2026-12-03 fast niemand
+        #     (Aufgabe 100). Die Zahl mit dem Punkt entsteht erst beim
+        #     Zeichnen; kein Blick in den Quelltext findet sie.
+        #
+        #     Gelesen wird in drei Lagen, weil die Seite auf Stufe 0
+        #     eine andere Auswahl zeigt als auf Stufe 2 und mit Profil
+        #     eine andere als ohne — eine Prüfung an einer Stelle wäre
+        #     eine, deren Fall heute nicht vorkam (REGELN.md 6e).
+        _texte = _pr.get('texte') or []
+        if len(_texte) < 3:
+            fehler.append(f'die Rauchprobe hat nur {len(_texte)} von drei '
+                          'Lagen gelesen — ohne Text prüft die '
+                          'Zahlenregel nichts')
+        for _lage, _text in _texte:
+            fehler += pruefwerk.pruefe_dezimalpunkte(_text,
+                                                     f'der Seite ({_lage})')
+        #     Und die Gegenprobe: ein grüner Riegel kann auch heißen,
+        #     dass er heute nichts zu finden hatte (REGELN.md 6e).
+        if _texte and not pruefwerk.pruefe_dezimalpunkte(
+                _texte[0][1] + '\nOrbis 3.00 Grad'):
+            fehler.append('die Zahlenprüfung schlägt auf dem Text dieser '
+                          'Seite nicht mehr an — dann hält sie nur, was '
+                          'heute zufällig nicht dasteht')
         # Zwei Rungen eines Reglers heißen nicht gleich (Aufgabe 98).
         # Vier Regler hat die Seite, und die Wahl des Aszendenten ist
         # nur ohne Profil gefüllt — deshalb beide Lagen.
