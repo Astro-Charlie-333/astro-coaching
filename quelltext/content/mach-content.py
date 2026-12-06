@@ -158,6 +158,62 @@ def sinngleich(a, b):
     return bool(wortfolgen(a) & wortfolgen(b))
 
 
+# ── Sätze, die aus der Plattform kommen, aber nicht in einen Beitrag ──
+# Die Texte in bereich-daten.js sind für die Plattform geschrieben, und
+# dort ist mehr erlaubt als in einem Beitrag: CONTENT-REGELN.md verbietet
+# Beiträgen ausdrücklich Rechts-, Gesundheits- und Finanzempfehlungen
+# („nie ‚unterschreib den Vertrag jetzt nicht'") und Wertungen über ein
+# Datum, das noch nicht da ist.
+#
+# Die Fehlerklasse ist echt und stand im Entwurf: Saturns `nutzen` heißt
+# „Das beste Fenster für etwas Verbindliches: eine Zusage, ein Vertrag,
+# eine Struktur, eine Absage." Eingesetzt unter einem Aufhänger mit Datum
+# las sich das als „am 11. Dezember ist die beste Gelegenheit, einen
+# Vertrag zu unterschreiben" — Superlativ auf einen künftigen Tag und
+# eine Empfehlung zu einem Rechtsgeschäft in einem Satz. Neptuns `tun`
+# sagt es noch direkter: „Verträge unterschreibst du in diesen Wochen
+# besser mit dem Kopf als aus dem Bauch." Die Liste VERBOTEN in Prüfung 1
+# kannte „beste Zeit", aber nicht „beste Fenster" — also ging es durch.
+#
+# Nicht die Wörter sind das Problem, sondern die Empfehlung. Darum
+# treffen die Muster die ratende Form und nicht das Hauptwort: Über
+# Verträge darf ein Beitrag reden, zum Unterschreiben raten nicht.
+TABU = [
+    (r'\bunterschreib\w*', 'Empfehlung zu einem Rechtsgeschäft'),
+    (r'\b(?:beste|bester|bestes|besten|g[uü]nstigste\w*|perfekte\w*|'
+     r'idealste\w*)\s+(?:Fenster|Zeit|Zeitpunkt|Moment|Gelegenheit|'
+     r'Woche|Tag|Phase)\b', 'Wertung über ein zukünftiges Datum'),
+]
+
+
+def tabu_treffer(s):
+    """Welche Regel ein Satz reißt — oder None."""
+    for muster, grund in TABU:
+        if re.search(muster, s):
+            return grund
+    return None
+
+
+def beitragstauglich(block, woher):
+    """Streicht aus einem Plattformtext die Sätze, die TABU trifft.
+
+    Gestrichen wird satzweise: Saturns `nutzen` verliert damit den
+    Superlativ-Satz und behält „Gerade weil es schwerfällt, hält es
+    nachher." Bleibt nichts übrig, wird nicht still ein leeres Bild
+    gebaut, sondern abgebrochen — dann muss in bereich-daten.js ein
+    Satz stehen, der auch in einem Beitrag gehen darf.
+    """
+    behalten = [s for s in einzelsaetze(block) if not tabu_treffer(s)]
+    if not behalten:
+        print(f'Jeder Satz in „{woher}" verstößt gegen CONTENT-REGELN.md:')
+        for s in einzelsaetze(block):
+            print(f'  ✗ {tabu_treffer(s)}: „{s}"')
+        print('Ohne einen beitragstauglichen Satz wird hier kein Entwurf '
+              'geschrieben — siehe TABU in mach-content.py.')
+        sys.exit(1)
+    return ' '.join(behalten)
+
+
 def datum_ohne_bezug(block, planet):
     """Sätze, die ein Jahresdatum nennen, ohne zu sagen, wozu es gehört.
 
@@ -264,6 +320,32 @@ def selbsttest():
             print(f'Die Beugung von „{name}" fällt in die eigene Prüfung.')
             sys.exit(1)
 
+    # Der Tabu-Filter. Die beiden Proben sind die Sätze, die wirklich im
+    # Entwurf standen; die dritte und vierte sind Sätze, die bleiben
+    # müssen, damit der Filter nicht alles mitnimmt, was „Fenster" oder
+    # „Vertrag" sagt.
+    gefiltert = beitragstauglich(
+        'Das beste Fenster für etwas Verbindliches: eine Zusage, ein Vertrag, '
+        'eine Struktur, eine Absage. Gerade weil es schwerfällt, hält es nachher.',
+        'Probe')
+    if gefiltert != 'Gerade weil es schwerfällt, hält es nachher.':
+        print(f'Der Tabu-Filter nimmt den falschen Satz: „{gefiltert}"')
+        sys.exit(1)
+    gefiltert = beitragstauglich(
+        'Lass alles Wichtige von jemandem gegenlesen, der nicht beteiligt ist. '
+        'Verträge unterschreibst du in diesen Wochen besser mit dem Kopf als '
+        'aus dem Bauch.', 'Probe')
+    if gefiltert != ('Lass alles Wichtige von jemandem gegenlesen, der nicht '
+                     'beteiligt ist.'):
+        print(f'Der Tabu-Filter lässt die Vertragsempfehlung stehen: „{gefiltert}"')
+        sys.exit(1)
+    for harmlos in ('Das Fenster zum Ausweiten: anbieten, bewerben, veröffentlichen.',
+                    'Alles, was nicht allein dir gehört: gemeinsame Kassen, Verträge.',
+                    'Der Widerstand dagegen ist jetzt am schwächsten.'):
+        if tabu_treffer(harmlos):
+            print(f'Der Tabu-Filter greift zu weit — er trifft „{harmlos}"')
+            sys.exit(1)
+
 
 selbsttest()
 
@@ -281,11 +363,44 @@ def satzende(s):
 # ── Beitrag 1 · Karussell, nach Aszendent ─────────────────────
 A = D['aufhaenger']
 
+# Die Plattformtexte einmal durch den Tabu-Filter, bevor irgendein Zweig
+# unten sie in ein Bild setzt — siehe beitragstauglich(). An einer
+# Stelle, damit kein Zweig den ungefilterten Text erwischt.
+for _feld in ('was', 'tun', 'nutzen'):
+    if A.get(_feld):
+        A[_feld] = beitragstauglich(A[_feld], f"{A.get('planet', '?')} · {_feld}")
+
 if A['art'] == 'station':
     richtung = 'wird wieder direktläufig' if A['direkt'] else 'wird rückläufig'
-    titel = f"{A['planet']} {richtung} — {A['datum']['kurz']}"
+    # Nicht „Saturn wird wieder direktläufig — 11. Dezember": Die
+    # Überschrift darüber trennt schon mit einem Gedankenstrich, und zwei
+    # davon in einer Zeile lesen sich als zwei Einschübe.
+    titel = f"{A['planet']} {richtung}, {A['datum']['kurz']}"
     aufreisser = (f"{A['planet']} {richtung}. Am {A['datum']['kurz']}.")
-    uebersetzung = satzende(A['was'])
+    # Ein Wendepunkt hat einen Tag — das Thema darunter hat eine Spanne.
+    # „Etwas wird ernst … Es fühlt sich schwer an, und was dabei
+    # herauskommt, hält." stand allein unter „Am 11. Dezember" und las
+    # sich damit als Vorhersage für diesen einen Tag. Gerechnet ist aber
+    # nur der Richtungswechsel; wie lange so ein Durchgang läuft, sagt
+    # die Plattform selbst in `tempo` — und genau der Satz blieb bisher
+    # oben liegen. Derselbe Handgriff wie im Dauerstand-Zweig weiter
+    # unten („Das ist kein Tag, sondern ein Zeitraum"), nur mit der
+    # Spanne statt dem Zeichenwechsel. Prüfung 12a hält es fest.
+    if not A.get('tempo'):
+        print(f'Zu {A["planet"]} fehlt „tempo" in bereiche/bereich-daten.js. '
+              'Dann steht im Beitrag ein Datum ohne die Spanne, über die der '
+              'Durchgang läuft — und die Beschreibung eines halben Jahres '
+              'hängt an einem einzigen Tag. Lieber abbrechen.')
+        sys.exit(1)
+    spanne = A['tempo'].strip().rstrip('.')
+    spanne = spanne[0].lower() + spanne[1:]
+    # Nicht „Das ist kein Tag, sondern ein Zeitraum" wie im
+    # Dauerstand-Zweig: Dort gibt es keinen Tag, hier steht einer im
+    # Aufhänger, und der Satz würde ihn wegreden. Was stimmt: Der Tag
+    # ist der Wechsel, das Thema darunter ist länger.
+    uebersetzung = (satzende(A['was'])
+                    + ' Der Tag ist der Richtungswechsel, das Thema darunter '
+                    + f'läuft länger: {spanne}.')
     handgriff = satzende(A['tun'])
     nutzen = satzende(A['nutzen'])
 elif A['art'] == 'lunation':
@@ -602,11 +717,23 @@ z.append('')
 z.append('---')
 z.append('')
 
+wende_in_woche = {s['planet']: s for s in D['stationen']
+                  if D['wocheVon'] <= s['datum']['iso'] <= D['wocheBis']}
+
 z.append('## Zum Nachschlagen')
 z.append('')
-z.append('Die Tabelle ist der Dauerstand, keine Vorschau: Die langsamen '
-         'Wanderer stehen Jahre im selben Zeichen, und das Datum ist der '
-         'Zeichenwechsel — kein Termin für diese Woche.')
+# Zwei Spalten, zwei Arten von Datum — und der Satz darüber darf nicht
+# nur von einer reden. Die letzte Spalte nennt den Zeichenwechsel in
+# Jahren, die Richtungsspalte einen Wechsel in dieser Woche. Prüfung 14
+# hält beide zusammen.
+_dauerstand = ('Die Tabelle ist der Dauerstand, keine Vorschau: Die langsamen '
+               'Wanderer stehen Jahre im selben Zeichen, und das Datum in der '
+               'letzten Spalte ist der Zeichenwechsel — kein Termin für diese '
+               'Woche.')
+if wende_in_woche:
+    _dauerstand += (' Ein Datum in der Spalte „Richtung" ist dagegen eins: '
+                    'Dort dreht ein Wanderer in dieser Woche.')
+z.append(_dauerstand)
 z.append('')
 # Rückläufig und Zeichenwechsel sind zwei verschiedene Tatsachen und
 # brauchen zwei Spalten. „Saturn ℞ | Widder | 15. April 2028" las sich
@@ -614,9 +741,23 @@ z.append('')
 # bleibt er bis 2028. Das Datum gehört zum Zeichen, nicht zur Richtung.
 z.append('| Wanderer | Zeichen | Richtung | im Zeichen noch bis |')
 z.append('|---|---|---|---|')
+# Die Richtung ist der Stand am Erzeugungstag — und der ist der Sonntag
+# vor der Woche, für die der Entwurf gilt. Fällt in diese Woche ein
+# Wendepunkt, ist die Spalte ab diesem Tag falsch, und zwar gegen das,
+# was drei Zeilen weiter unten unter „Wendepunkte" steht. In KW50 traf
+# das drei von fünf Zeilen: „Saturn | rückläufig", während darunter
+# „Saturn direkt ab 11. Dezember" stand. Wer die Tabelle in der Woche
+# aufschlägt, für die sie gemacht ist, liest die falsche Richtung.
+# Also steht der Wechsel in der Zelle, in der die Richtung steht.
+standzeilen = []
 for s in D['stand']:
     bis = s['bis']['kurz'] + ' ' + str(s['bis']['jahr']) if s['bis'] else 'offen'
     richtung = 'rückläufig' if s['rueck'] else 'direkt'
+    w = wende_in_woche.get(s['planet'])
+    if w:
+        richtung += (f", ab {w['datum']['kurz']} "
+                     + ('direkt' if w['direkt'] else 'rückläufig'))
+    standzeilen.append((s['planet'], richtung))
     z.append(f"| {s['planet']} | {s['zeichenName']} | {richtung} | {bis} |")
 z.append('')
 z.append('Die Daten der nächsten gut zwei Wochen stehen darunter. Was nach '
@@ -665,6 +806,19 @@ VERBOTEN = {
 for wort, grund in VERBOTEN.items():
     if re.search(re.escape(wort), text, re.I):
         fehler.append(f'„{wort}" steht im Entwurf ({grund})')
+
+# 1b · Dieselben Muster, mit denen beitragstauglich() oben die
+#      Plattformtexte filtert, noch einmal über den fertigen Entwurf.
+#      Der Filter nimmt sich nur was/tun/nutzen des Aufhängers vor; in
+#      den Entwurf gehen aber auch `worum`, `dauerthema` und die
+#      ehrlichen Sätze. Findet diese Prüfung etwas, ist entweder der
+#      Filter zu kurz oder eine neue Stelle in bereich-daten.js hat
+#      einen Satz bekommen, der in einen Beitrag nicht gehört. Eine
+#      Liste, zwei Stellen — so kann die eine nicht milder sein als die
+#      andere.
+for muster, grund in TABU:
+    for _t in re.finditer(muster, text):
+        fehler.append(f'„{_t.group(0)}" steht im Entwurf ({grund})')
 
 # 2 · Kein Beitrag darf reine Fachsprache sein: nach dem Aufhänger
 #     muss im selben Beitrag eine Übersetzung ins Leben stehen.
@@ -884,6 +1038,45 @@ if A['art'] == 'stand':
         fehler.append(f'„{_z}" nennt ein Datum, aber nicht, wozu es gehört — '
                       f'gerechnet ist, bis wann {A["planet"]} im Zeichen steht, '
                       'nicht wie lange die Lage anhält')
+
+# 12a · Ein Wendepunkt-Aufhänger muss die Spanne nennen, über die der
+#       Durchgang läuft. Sonst steht die Beschreibung eines halben Jahres
+#       unter einem einzelnen Datum und liest sich als Vorhersage für
+#       diesen Tag — dieselbe Verwechslung wie in Prüfung 12, nur
+#       umgekehrt: dort hing ein Datum an einer Lage, hier eine Lage an
+#       einem Datum.
+if A['art'] == 'station':
+    _sp = (A.get('tempo') or '').strip().rstrip('.')
+    if not _sp:
+        fehler.append('zum Aufhänger fehlt die Spanne („tempo") — ein '
+                      'Wendepunkt hat einen Tag, das Thema darunter nicht')
+    elif _sp.lower() not in uebersetzung.lower():
+        fehler.append(f'„{_sp}" ist die Spanne aus bereich-daten.js. Sie steht '
+                      'nicht in der Übersetzung, also hängt die Beschreibung '
+                      'eines halben Jahres an einem einzigen Datum')
+
+# 14 · Die Richtung in der Standtabelle darf nicht gegen die Wendepunkte
+#      derselben Woche stehen. Die Spalte ist der Stand am Erzeugungstag;
+#      wechselt ein Wanderer innerhalb der Woche die Richtung, muss das
+#      in der Zelle stehen. In KW50 betraf das drei von fünf Zeilen, und
+#      die Gegenaussage stand drei Zeilen darunter im selben Entwurf.
+for _planet, _richtung in standzeilen:
+    _w = wende_in_woche.get(_planet)
+    if _w and _w['datum']['kurz'] not in _richtung:
+        fehler.append(f'{_planet} wechselt am {_w["datum"]["kurz"]} die '
+                      'Richtung, die Standtabelle sagt aber nur '
+                      f'„{_richtung}" — in der Woche, für die der Entwurf '
+                      'gilt, ist das die falsche Richtung')
+    if not _w and re.search(r', ab ', _richtung):
+        fehler.append(f'die Standtabelle kündigt zu {_planet} einen '
+                      'Richtungswechsel an, der nicht in dieser Woche liegt')
+#      Und der Satz über der Tabelle muss von beiden Arten von Datum
+#      reden, sobald beide darin stehen. Sonst sagt er „kein Termin für
+#      diese Woche" über eine Spalte, in der genau einer steht.
+if wende_in_woche and 'Spalte „Richtung"' not in _dauerstand:
+    fehler.append('in der Standtabelle steht ein Richtungswechsel dieser '
+                  'Woche, der Satz darüber sagt aber, die Daten seien keine '
+                  'Termine für diese Woche')
 
 # 13 · Jedes Datum im Entwurf muss auf den Tag gerechnet sein.
 #      content-rechner.js sucht den Zeichenwechsel erst in Schritten von

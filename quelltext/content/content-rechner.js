@@ -251,6 +251,11 @@ if(wStationen.length){
     art:'station', planet:s.planet, datum:s.datum,
     zeichenName:s.zeichenName, direkt:s.direkt,
     was: DAT.WAND[s.planet] ? DAT.WAND[s.planet].was : '',
+    /* `tempo` sagt, über welche Spanne so ein Durchgang läuft. Die
+       Plattform hat den Satz zu jedem Wanderer, und er wanderte bis
+       jetzt nicht mit nach oben — der Entwurf hängte die Beschreibung
+       eines halben Jahres damit an ein einzelnes Datum. */
+    tempo: DAT.WAND[s.planet] ? DAT.WAND[s.planet].tempo : '',
     tun: DAT.WAND[s.planet] ? DAT.WAND[s.planet].tun : '',
     nutzen: DAT.WAND[s.planet] ? DAT.WAND[s.planet].nutzen : '',
     proAszendent: nachAszendent(lon(s.planet, s.jd))
@@ -275,6 +280,7 @@ if(wStationen.length){
     art:'stand', planet:s.planet, zeichenName:s.zeichenName, bis:s.bis,
     rueck:s.rueck,
     was: DAT.WAND[s.planet] ? DAT.WAND[s.planet].was : '',
+    tempo: DAT.WAND[s.planet] ? DAT.WAND[s.planet].tempo : '',
     tun: DAT.WAND[s.planet] ? DAT.WAND[s.planet].tun : '',
     nutzen: DAT.WAND[s.planet] ? DAT.WAND[s.planet].nutzen : '',
     proAszendent: nachAszendent(lon(s.planet, jd))
