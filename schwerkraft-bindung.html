@@ -1,0 +1,1495 @@
+<!DOCTYPE html><html lang="de"><head>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="icon" type="image/png" sizes="192x192" href="symbol-192.png">
+<link rel="apple-touch-icon" href="symbol-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Astro-Charlie">
+<script src="app-start.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N&auml;he und Bindung &middot; Schwerkraft</title>
+<meta name="description" content="Coaching in Berlin, bei dem das Geburtsbild als Landkarte dient und nicht als Befund. Keine Vorhersage, keine Therapie, erstes Gespr&auml;ch kostenlos.">
+<link rel="stylesheet" href="schriften/schriften.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --creme:#F6F1E7; --papier:#FFFFFF; --tinte:#1B1B1B; --leise:#5E584D;
+  --linie:#E6DECF; --linie-stark:#D3C9B6;
+  --nacht:#1B1B1B; --messing:#C8441A;
+  --nacht-bg:#DCE6FB; --messing-bg:#FCE4D6;
+  --teal:#11897C; --pflaume:#1F4FD8; --rost:#D9481C; --rose:#B07A0C;
+  --sans:'DM Sans',system-ui,-apple-system,sans-serif;
+  --serif:'Jost',system-ui,sans-serif;
+  /* Kompatibilität: alte Namen zeigen auf die neuen Werte */
+  --bg:#F6F1E7; --card:#FCE4D6; --ink:#1B1B1B; --soft:#5E584D;
+  --ind:#1B1B1B; --gold:#C8441A; --line:#E6DECF;
+  --fire:#D9481C; --earth:#11897C; --air:#1B1B1B; --water:#1F4FD8;
+  --flow:#11897C; --tense:#D9481C;
+}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;}
+
+.back{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ind);text-decoration:none;margin-bottom:22px;}
+.back:hover{text-decoration:underline;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+h1{font-family:'Jost',sans-serif;font-weight:400;font-size:clamp(32px,6.5vw,52px);line-height:1.03;letter-spacing:-.02em;margin-bottom:14px;color:var(--ind);}
+h1 em{font-style:italic;}
+.lede{font-size:16px;color:var(--soft);max-width:640px;line-height:1.7;margin-bottom:8px;}
+h2{font-family:'Jost',sans-serif;font-size:26px;font-weight:600;margin:38px 0 8px;color:var(--ind);}
+h3{font-family:'Jost',sans-serif;font-size:20px;font-weight:600;margin:24px 0 6px;}
+.sub{font-size:14px;color:var(--soft);margin-bottom:16px;}
+p{margin-bottom:12px;}
+.tip{background:#FBEFE6;border-left:3px solid var(--gold);border-radius:10px;padding:16px 18px;margin:24px 0;font-size:14px;line-height:1.6;color:var(--soft);}
+.tip b{color:var(--ink);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px;}
+.foot{margin-top:44px;padding-top:22px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--soft);line-height:1.6;}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;margin-right:4px;}
+.pill.fire{background:#FBE3DA;color:var(--fire);}
+.pill.earth{background:#FCEFD2;color:var(--earth);}
+.pill.air{background:#DCE6FB;color:var(--air);}
+.pill.water{background:#D7EFEB;color:var(--water);}
+a{color:var(--ind);}
+
+.weiter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:38px 0 0;}
+@media(max-width:560px){.weiter{grid-template-columns:1fr;}}
+.weiter a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;
+ padding:14px 16px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s;}
+.weiter a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(193,68,14,.10);}
+.weiter .lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.weiter .ttl{font-family:'Jost',sans-serif;font-size:16.5px;font-weight:600;color:var(--ind);line-height:1.25;}
+.weiter .nx{text-align:right;}
+.weiter .end{grid-column:1/-1;text-align:center;}
+
+/* — vereinheitlichte Typografie — */
+body{font-family:var(--sans)!important;}
+h1,h2,h3,h4,.titel,.nm,.pos{font-family:var(--serif)!important;font-weight:500!important;}
+h1{font-weight:600!important;letter-spacing:-.025em;}
+h1 em{font-style:italic;font-weight:400;color:var(--nacht);}
+.eyebrow,.augenbraue{font-family:var(--sans)!important;font-size:11.5px;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--messing);font-weight:500;}
+.back,.zurueck{font-family:var(--sans)!important;font-size:14px;color:var(--leise);text-decoration:none;}
+.back:hover,.zurueck:hover{color:var(--nacht);}
+a{color:var(--nacht);}
+.tip{background:var(--messing-bg)!important;border-left:3px solid var(--messing)!important;}
+.foot{color:var(--leise);}
+.weiter a{background:var(--papier);border-color:var(--linie);}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+
+
+
+.ac-tool{margin-left:auto;font-family:var(--sans);font-size:14px;color:var(--nacht);text-decoration:none;
+ border:1px solid var(--linie);border-radius:18px;padding:6px 14px;}
+.ac-tool:hover{background:var(--nacht-bg);}
+
+
+
+
+
+@media(max-width:560px){.ac-nav a{padding:5px 9px;font-size:13px;}}
+
+.ac-begriff{color:var(--nacht);text-decoration:none;border-bottom:1px dotted var(--messing);}
+.ac-begriff:hover{border-bottom-style:solid;background:var(--messing-bg);}
+.ac-begriff::after{content:'↗';font-size:.72em;vertical-align:2px;margin-left:2px;color:var(--messing);}
+
+.ac-leiste{border-bottom:1px solid var(--linie);background:rgba(253,251,247,.88);
+ backdrop-filter:saturate(140%) blur(9px);-webkit-backdrop-filter:saturate(140%) blur(9px);
+ position:sticky;top:0;z-index:40;}
+.ac-leiste-inner{max-width:1020px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:13px;}
+.ac-leiste-inner svg{flex:none;}
+.ac-marke{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--tinte);
+ text-decoration:none;letter-spacing:-.01em;line-height:1;}
+.ac-marke:hover{color:var(--nacht);}
+.ac-nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+.ac-nav a{position:relative;font-family:var(--sans);font-size:14px;color:var(--leise);
+ text-decoration:none;padding:9px 14px;border-radius:0;letter-spacing:.005em;}
+.ac-nav a::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:1.5px;
+ background:var(--nacht);transform:scaleX(0);transform-origin:left;transition:transform .18s ease;}
+.ac-nav a:hover{color:var(--nacht);background:none;}
+.ac-nav a:hover::after{transform:scaleX(1);}
+.ac-nav a.ist{color:var(--nacht);background:none;font-weight:500;}
+.ac-nav a.ist::after{transform:scaleX(1);background:var(--messing);height:2px;}
+.ac-ich{flex:none;margin-left:6px;display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:13px;color:var(--nacht);text-decoration:none;border:1px solid var(--linie);border-radius:999px;padding:6px 13px 6px 11px;white-space:nowrap;}
+.ac-ich::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--messing);}
+.ac-ich:hover{border-color:var(--messing);}
+.ac-ich.ist{background:var(--nacht);border-color:var(--nacht);color:#fff;}
+@media(max-width:700px){
+ .ac-leiste-inner{padding:13px 18px;gap:9px;}
+ .ac-marke{font-size:17px;}
+ .ac-nav a{padding:7px 9px;font-size:13px;}
+ .ac-nav a::after{left:9px;right:9px;}
+}
+/* Auf schmalen Geraeten bekommt die Navigation eine eigene Zeile.
+   Vorher rutschte sie neben der Marke um und haengte den letzten
+   Punkt rechts unter die anderen — das sah nach Fehler aus, nicht
+   nach Absicht. Dazu bricht „Astro-Charlie" nicht mehr mitten im
+   Namen. Geprueft auf 390 Pixeln. */
+@media(max-width:620px){
+ .ac-leiste-inner{flex-wrap:wrap;row-gap:3px;padding:12px 16px 7px;}
+ .ac-marke{white-space:nowrap;}
+ .ac-nav{margin-left:0;width:100%;gap:1px;flex-wrap:nowrap;}
+.ac-ich{order:2;margin-left:auto;padding:4px 11px 4px 9px;font-size:12.5px;}
+.ac-nav{order:3;}
+ .ac-nav a{padding:6px 10px;font-size:13.5px;}
+ .ac-nav a:first-child{padding-left:0;}
+ .ac-nav a::after{left:10px;right:10px;}
+ .ac-nav a:first-child::after{left:0;}
+}
+.wrap{max-width:900px;margin:0 auto;padding:46px 26px 90px;}
+
+
+/* Jost mit einstöckigem a, wie Futura auf alten Plakaten */
+h1,h2,h3,h4{font-feature-settings:"ss01";}
+
+/* ── Schwerkraft · die Praxis ───────────────────────────────────
+   Mandy am 17.11.: „ich brauche einen bereich in dem ich alleine
+   arbeiten kann der mit schwerkraft verbunden ist und der andere teil
+   astro charlie ist dann das tool und wissensbereich für User."
+
+   Eigener Look, damit sofort klar ist, wo man ist: Stein statt Creme,
+   Moos statt Nachtblau, Kupfer statt Messing. Dieselben Schriften,
+   damit es eine Familie bleibt. Die Variablen überschreiben die von
+   basis.css, darum wirkt der Look auch auf alles, was darauf aufbaut.
+   Eingebunden von praxis.html und baukasten.html (inline beim Bauen). */
+:root{
+  /* 18.11. abends: Schwerkraft im Midcentury-Look wie Astro-Charlie.
+     Mandy: „auch meine Seite. soll ja authentisch ich sein."
+     Die Praxis erkennt man jetzt an der schwarzen Leiste mit Senf. */
+  --bg:#F6F1E7; --creme:#F6F1E7; --papier:#FFFFFF; --tinte:#1B1B1B; --leise:#5E584D;
+  --linie:#E6DECF; --linie-stark:#D3C9B6;
+  --nacht:#1B1B1B; --nacht-bg:#DCE6FB;
+  --messing:#C8441A; --messing-bg:#FCE4D6;
+  --teal:#11897C; --rost:#D9481C;
+  --sk-moos:#1B1B1B; --sk-moos-tief:#000000; --sk-kupfer:#F05A28; --sk-kupfer-hell:#F2B33D;
+  --sk-kobalt:#1F4FD8;
+}
+body{background:var(--bg);}
+
+.sk-leiste{position:sticky;top:0;z-index:20;background:var(--sk-moos);color:#F6F1E7;
+  border-bottom:1px solid var(--sk-moos-tief);}
+.sk-leiste-in{max-width:1020px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.sk-marke{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;
+  font-family:var(--serif);font-size:19px;letter-spacing:-.01em;line-height:1;white-space:nowrap;}
+.sk-marke svg{flex:none;}
+.sk-marke span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--sk-kupfer-hell);border:1px solid rgba(227,180,142,.45);border-radius:999px;padding:3px 8px 2px;}
+.sk-nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;}
+.sk-nav a{font-family:var(--sans);font-size:14px;color:#D9D3C7;text-decoration:none;padding:8px 12px;border-radius:8px;}
+.sk-nav a:hover{color:#fff;background:rgba(255,255,255,.07);}
+.sk-nav a.ist{color:#fff;box-shadow:inset 0 -2px 0 var(--sk-kupfer-hell);border-radius:0;}
+.sk-raus{font-family:var(--sans);font-size:12.5px;color:var(--sk-moos);background:var(--sk-kupfer-hell);
+  text-decoration:none;border-radius:999px;padding:6px 12px;white-space:nowrap;}
+.sk-raus:hover{background:#fff;}
+@media(max-width:760px){
+  .sk-leiste-in{padding:10px 16px 6px;gap:6px 10px;}
+  .sk-raus{margin-left:auto;}
+  .sk-nav{order:3;width:100%;margin-left:-8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}
+  .sk-nav::-webkit-scrollbar{display:none;}
+  .sk-nav a{padding:7px 8px;font-size:13px;white-space:nowrap;}
+}
+@media print{.sk-leiste{display:none;}}
+
+/* ── Start ────────────────────────────────────────────────────
+   Die Palette steht in basis.css und wird hier nicht angefasst
+   (ENTWURF Abschnitt 6: „Es braucht keine neue Palette"). Was diese
+   Seite anders macht, ist der Wechsel: grosse ruhige Cremeflaechen und
+   zwei dunkle Bloecke, die etwas Wichtiges tragen — der Kopf und
+   „Was das hier nicht ist".
+
+   Gebaut und angesehen auf 390 Pixeln zuerst. */
+
+/* ── Die Leiste ─────────────────────────────────────────────
+   Auf allen anderen Seiten klebt sie oben, weil man dort zwischen
+   Werkzeugen wechselt. Auf der Tuer klebt sie nicht: Sie wuerde sonst
+   mit ihrer hellen Flaeche quer ueber den dunklen Bloecken liegen und
+   sie oben abschneiden. Hier gehoert sie an den Anfang und dann weg. */
+.ac-leiste{position:static;background:var(--papier);
+  backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:none;}
+.ac-leiste-inner{max-width:1040px;padding:18px 20px;}
+.st-leiste-w{margin-left:auto;font-size:14px;color:var(--leise);
+  text-decoration:none;border-bottom:1px solid var(--linie-stark);
+  padding-bottom:2px;white-space:nowrap;}
+.st-leiste-w:hover{color:var(--nacht);border-color:var(--messing);}
+
+/* ── Der Kopf ───────────────────────────────────────────────── */
+.st-kopf{background:var(--nacht);color:#F4F1EA;
+  padding:54px 0 48px;position:relative;overflow:hidden;}
+/* Eine sehr leise Andeutung von Bahnen. Kein Bild, kein Ladefehler. */
+.st-kopf::after{content:"";position:absolute;right:-120px;top:-90px;
+  width:360px;height:360px;border-radius:50%;
+  border:1px solid rgba(227,180,142,.17);
+  box-shadow:0 0 0 58px rgba(227,180,142,.055),
+             0 0 0 128px rgba(227,180,142,.03);
+  pointer-events:none;}
+.st-kopf-in{max-width:1040px;margin:0 auto;padding:0 20px;position:relative;}
+.st-wort{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--sk-kupfer-hell);margin-bottom:18px;}
+.st-frage{font-family:var(--serif);font-weight:300;
+  font-size:clamp(31px,7.6vw,52px);line-height:1.06;letter-spacing:-.022em;
+  color:#FFFFFF;margin:0 0 20px;max-width:21ch;text-wrap:balance;}
+.st-satz{font-size:clamp(16px,2.9vw,18.5px);line-height:1.6;
+  color:#DCD6CA;max-width:50ch;margin:0 0 26px;}
+.st-knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+.st-kn{display:inline-block;text-decoration:none;border-radius:999px;
+  padding:12px 20px;font-size:15px;font-weight:500;
+  transition:transform .14s ease, background .14s ease;}
+.st-kn-1{background:var(--sk-kupfer-hell);color:var(--sk-moos-tief);}
+.st-kn-2{background:transparent;color:#EFE9DC;
+  box-shadow:inset 0 0 0 1px rgba(239,233,220,.4);}
+.st-kn:hover{transform:translateY(-1px);}
+.st-kn-1:hover{background:#F0CBAA;}
+.st-kn-2:hover{background:rgba(239,233,220,.1);}
+.st-rolle{font-size:14.4px;line-height:1.62;color:#BDB6A8;max-width:52ch;
+  margin:0;padding-top:20px;border-top:1px solid rgba(244,241,234,.16);}
+
+/* ── Fliessender Teil ───────────────────────────────────────── */
+.st-wrap{max-width:1040px;margin:0 auto;padding:0 20px;}
+.st-ab{padding:50px 0 4px;}
+.st-ue{margin-bottom:22px;}
+.st-ue-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--messing);margin-bottom:8px;}
+.st-h2{font-family:var(--serif);font-weight:500;
+  font-size:clamp(24px,5vw,33px);line-height:1.1;letter-spacing:-.015em;
+  color:var(--nacht);margin:0 0 9px;text-wrap:balance;}
+.st-h3{font-family:var(--serif);font-weight:500;font-size:21px;
+  color:var(--nacht);margin:0 0 12px;}
+.st-sub{font-size:15.8px;line-height:1.62;color:var(--leise);
+  max-width:58ch;margin:0;}
+
+/* Die drei Linsen */
+.st-linsen{display:grid;gap:12px;}
+@media(min-width:680px){.st-linsen{grid-template-columns:repeat(3,1fr);}}
+.st-li{background:var(--papier);border:1px solid var(--linie);
+  border-radius:16px;padding:20px;border-top:3px solid var(--messing);}
+.st-li-f{font-family:var(--serif);font-size:20px;font-weight:500;
+  color:var(--nacht);line-height:1.2;margin-bottom:5px;}
+.st-li-n{font-family:var(--mono);font-size:11.4px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--messing);margin-bottom:11px;}
+.st-li-d{font-size:14.8px;line-height:1.6;margin:0;}
+
+/* Die Angebote */
+.st-ang{display:grid;gap:14px;}
+.st-a{background:var(--papier);border:1px solid var(--linie);
+  border-radius:18px;padding:22px 20px;}
+.st-a-n{font-family:var(--serif);font-size:clamp(21px,4vw,25px);
+  font-weight:500;color:var(--nacht);line-height:1.16;margin-bottom:4px;}
+.st-a-art{font-family:var(--mono);font-size:11.8px;color:var(--messing);
+  margin-bottom:13px;}
+.st-a-f{font-size:15.4px;line-height:1.58;margin:0 0 14px;
+  padding-left:13px;border-left:2px solid var(--linie-stark);}
+.st-a-l{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;}
+.st-a-l li{position:relative;padding-left:21px;font-size:14.8px;
+  line-height:1.56;}
+.st-a-l li::before{content:"";position:absolute;left:3px;top:8px;
+  width:7px;height:7px;border-radius:50%;background:var(--messing);}
+.st-a-nicht{font-size:13.8px;line-height:1.56;color:var(--leise);
+  padding-top:12px;border-top:1px solid var(--linie);margin:0;}
+
+/* Der Ablauf */
+.st-schritte{list-style:none;counter-reset:st;margin:0;padding:0;
+  display:grid;gap:11px;}
+.st-schritte li{counter-increment:st;display:grid;
+  grid-template-columns:34px 1fr;gap:14px;align-items:start;
+  background:var(--papier);border:1px solid var(--linie);
+  border-radius:14px;padding:15px 17px;}
+.st-schritte li::before{content:counter(st);font-family:var(--mono);
+  font-size:13px;color:var(--messing);background:var(--messing-bg);
+  width:28px;height:28px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;}
+.st-s-t{font-family:var(--serif);font-size:18.4px;font-weight:500;
+  color:var(--nacht);line-height:1.22;margin-bottom:3px;}
+.st-s-d{font-size:14.8px;line-height:1.58;margin:0;}
+.st-nach{font-size:15px;line-height:1.62;color:var(--leise);
+  max-width:58ch;margin:16px 0 0;}
+
+/* Die Tuer */
+.st-wege{display:grid;gap:10px;}
+@media(min-width:620px){.st-wege{grid-template-columns:repeat(3,1fr);}}
+.st-w{display:block;text-decoration:none;background:var(--messing-bg);
+  border:1px solid var(--linie-stark);border-radius:14px;padding:16px 17px;
+  transition:transform .14s ease;}
+.st-w:hover{transform:translateY(-2px);}
+.st-w-t{font-family:var(--serif);font-size:18px;font-weight:500;
+  color:var(--nacht);line-height:1.2;margin-bottom:3px;}
+.st-w-d{font-size:13.8px;line-height:1.5;color:var(--leise);}
+
+/* Wer ich bin */
+.st-ich p{font-size:15.8px;line-height:1.66;max-width:62ch;margin:0 0 12px;}
+.st-ich p:last-child{margin-bottom:0;}
+
+/* ── Was das hier nicht ist: der zweite dunkle Block ────────── */
+.st-nicht{background:var(--nacht);color:#E8E3D9;margin-top:54px;
+  padding:48px 0 44px;}
+.st-nicht-in{max-width:1040px;margin:0 auto;padding:0 20px;}
+.st-h2-hell{color:#FFFFFF;}
+.st-sub-hell{color:#C3BCAE;margin-bottom:24px;}
+.st-np{display:grid;gap:10px;margin-bottom:26px;}
+.st-n1{background:rgba(244,241,234,.07);border-radius:13px;padding:15px 17px;}
+.st-n1 b{display:block;font-family:var(--serif);font-size:18.6px;
+  font-weight:500;color:#FFFFFF;margin-bottom:4px;}
+.st-n1 span{font-size:14.8px;line-height:1.58;color:#D3CCBE;}
+.st-krise{border:1px solid rgba(227,180,142,.42);border-radius:14px;
+  padding:17px 18px;}
+.st-krise b{display:block;font-family:var(--serif);font-size:19px;
+  font-weight:500;color:var(--sk-kupfer-hell);margin-bottom:6px;}
+.st-krise p{font-size:14.8px;line-height:1.6;color:#D8D1C3;margin:0 0 12px;
+  max-width:58ch;}
+.st-krise dl{margin:0;display:grid;gap:7px;}
+.st-krise dt{font-size:14px;font-weight:500;color:#F2EDE2;}
+.st-krise dd{margin:0 0 3px;font-family:var(--mono);font-size:13.4px;
+  color:var(--sk-kupfer-hell);}
+
+/* Kontakt */
+.st-k{background:var(--papier);border:1px solid var(--linie);
+  border-radius:18px;padding:22px 20px;}
+.st-k-a{display:inline-block;font-family:var(--mono);font-size:clamp(15px,3.4vw,19px);
+  color:var(--nacht);text-decoration:none;background:var(--messing-bg);
+  border-radius:11px;padding:12px 17px;word-break:break-all;}
+.st-k-a:hover{background:var(--linie);}
+.st-k-z{margin:10px 0 0;font-size:15px;color:var(--leise);}
+.st-luecke{border:1px dashed var(--messing);border-radius:16px;
+  padding:19px 20px;background:var(--messing-bg);}
+.st-luecke b{display:block;font-family:var(--serif);font-size:19px;
+  font-weight:500;color:var(--nacht);margin-bottom:5px;}
+.st-luecke p{font-size:14.6px;line-height:1.58;margin:0;color:var(--leise);}
+
+/* Ehrlichkeit */
+.st-ehr{margin-top:14px;padding-bottom:10px;}
+.st-ehr-l{list-style:none;margin:0;padding:0;display:grid;gap:11px;}
+.st-ehr-l li{font-size:14.6px;line-height:1.6;color:var(--leise);
+  padding-left:15px;border-left:2px solid var(--linie-stark);
+  max-width:64ch;}
+
+/* Fuss */
+.st-fuss{padding:34px 0 60px;margin-top:24px;
+  border-top:1px solid var(--linie);}
+.st-fuss-m{font-family:var(--serif);font-size:19px;font-weight:500;
+  color:var(--nacht);margin-bottom:5px;}
+.st-fuss-z{font-size:13.8px;line-height:1.56;color:var(--leise);margin:0;}
+
+@media (prefers-reduced-motion:reduce){.st-kn,.st-w{transition:none;}}
+
+/* ═══ 18.11.: Schwerkraft-Look und breitere Bühne ═══════════
+   Die Tür war auf 760 Pixel gebaut; auf dem Rechner standen die
+   Angebote und der Ablauf als lange Säule untereinander. Jetzt
+   nebeneinander, und der Kopf bekommt ein Bild: eine Masse in der
+   Mitte und Bahnen darum — das, was der Name sagt. */
+.st-kopf::after{display:none;}
+.st-kopf{padding:64px 0 56px;}
+.st-kopf-in{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center;}
+.st-bahnen{display:none;}
+@media(min-width:880px){
+ .st-kopf-in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;}
+ .st-bahnen{display:block;width:100%;max-width:400px;justify-self:end;}
+}
+.st-bahnen .b{fill:none;stroke:rgba(227,180,142,.28);stroke-width:1;}
+.st-bahnen .b2{stroke:rgba(227,180,142,.16);stroke-dasharray:2 6;}
+.st-bahnen .kern{fill:var(--sk-kupfer-hell);}
+.st-bahnen .hof{fill:rgba(227,180,142,.10);}
+.st-bahnen .k1{fill:#F4F1EA;} .st-bahnen .k2{fill:var(--sk-kupfer-hell);} .st-bahnen .k3{fill:#9FB8A8;}
+.st-bahnen text{font-family:var(--mono);font-size:10px;letter-spacing:.14em;fill:rgba(244,241,234,.6);text-transform:uppercase;}
+@media(prefers-reduced-motion:no-preference){
+ .st-bahnen .lauf{transform-origin:200px 200px;animation:st-um 90s linear infinite;}
+ .st-bahnen .lauf2{transform-origin:200px 200px;animation:st-um 140s linear infinite reverse;}
+}
+@keyframes st-um{to{transform:rotate(360deg);}}
+
+/* Die drei Linsen: Nummer groß, Karte ruhig */
+.st-li{border-top:0;position:relative;padding-top:52px;}
+.st-li::before{counter-increment:li;content:counter(li);position:absolute;left:20px;top:14px;
+ font-family:var(--serif);font-size:30px;font-weight:300;color:var(--messing);line-height:1;}
+.st-linsen{counter-reset:li;}
+
+@media(min-width:820px){
+ .st-ang{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;}
+ .st-a{display:flex;flex-direction:column;}
+ .st-a-nicht{margin-top:auto;}
+ .st-np{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .st-np>:last-child:nth-child(odd){grid-column:1/-1;}
+}
+.st-a:first-child{border-top:3px solid var(--messing);}
+.st-a:nth-child(2){background:var(--nacht);border-color:var(--nacht);color:#E6ECE7;}
+.st-a:nth-child(2) .st-a-n{color:#fff;}
+.st-a:nth-child(2) .st-a-art{color:var(--sk-kupfer-hell);}
+.st-a:nth-child(2) .st-a-f{border-left-color:rgba(227,180,142,.5);}
+.st-a:nth-child(2) .st-a-l li::before{background:var(--sk-kupfer-hell);}
+.st-a:nth-child(2) .st-a-nicht{color:#B9C6BD;border-top-color:rgba(255,255,255,.14);}
+
+/* Der Ablauf als Weg von links nach rechts */
+@media(min-width:880px){
+ .st-schritte{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;}
+ .st-schritte li{grid-template-columns:1fr;gap:12px;padding:18px 17px 20px;align-content:start;}
+ .st-schritte li::before{width:34px;height:34px;font-size:14px;}
+}
+
+/* 18.11. abends: Midcentury. Der Kopf blau wie auf Dein Bild,
+   „Was das hier nicht ist" schwarz, die Begleitung als blaue Karte. */
+.st-kopf{background:var(--sk-kobalt);}
+.st-wort{color:#CFE0FF;}
+.st-satz{color:#E4ECFF;} .st-rolle{color:#CFE0FF;border-top-color:rgba(255,255,255,.25);}
+.st-kn-1{background:var(--sk-kupfer);color:#fff;} .st-kn-1:hover{background:#D9481C;}
+.st-bahnen .b{stroke:rgba(255,255,255,.35);} .st-bahnen .b2{stroke:rgba(255,255,255,.22);}
+.st-bahnen .hof{fill:rgba(255,255,255,.12);} .st-bahnen .kern{fill:var(--sk-kupfer);}
+.st-bahnen .k1{fill:#fff;} .st-bahnen .k2{fill:var(--sk-kupfer-hell);} .st-bahnen .k3{fill:var(--sk-kupfer);}
+.st-a:nth-child(2){background:var(--sk-kobalt);border-color:var(--sk-kobalt);}
+.st-a:nth-child(2) .st-a-nicht{color:#CFE0FF;}
+.st-a:first-child{border-top:0;}
+.st-li::before{color:var(--sk-kupfer);font-weight:600;}
+.st-li,.st-a,.st-schritte li,.st-k{border:0;border-radius:24px;}
+.st-schritte li::before{background:var(--sk-kupfer);color:#fff;}
+.st-w{background:#fff;border:0;border-radius:22px;}
+.st-nicht{background:var(--nacht);}
+.st-n1{border-radius:20px;}
+.st-h2{font-weight:600;}
+
+/* Für wen: drei Karten mit Formen wie im übrigen Look */
+.st-fw{display:grid;gap:12px;}
+@media(min-width:680px){.st-fw{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.st-fw1{background:#fff;border-radius:24px;padding:20px 20px 22px;position:relative;}
+.st-fw1::before{content:"";display:block;width:30px;height:15px;border-radius:30px 30px 0 0;background:var(--sk-kupfer,#F05A28);margin-bottom:14px;}
+.st-fw1:nth-child(2)::before{width:24px;height:24px;border-radius:50%;background:var(--sk-kobalt,#1F4FD8);}
+.st-fw1:nth-child(3)::before{width:22px;height:22px;border-radius:6px;background:var(--sk-kupfer-hell,#F2B33D);}
+.st-fw1 b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.25;margin-bottom:6px;}
+.st-fw1 span{font-size:15.2px;line-height:1.58;color:var(--leise);}
+/* Adler im „Wer ich bin" */
+.st-zitat{margin:20px 0 0;padding:18px 20px;border-left:5px solid var(--sk-kupfer,#F05A28);background:#fff;border-radius:0 18px 18px 0;max-width:62ch;}
+.st-zitat p{font-family:var(--serif);font-size:20px;line-height:1.35;margin:0 0 8px;}
+.st-zitat cite{font-style:normal;font-size:13.5px;color:var(--leise);}
+
+/* Wer ich bin: eine Spalte, die Stationen als ruhige Zeitleiste darin.
+   Mandy am 24.11.: Karten in voller Breite neben schmalem Text wirkten
+   durcheinander. Alles hat jetzt dieselbe Breite. */
+.st-ich{max-width:660px;}
+.st-ich p{max-width:none;}
+.st-wege-ich{list-style:none;margin:26px 0 26px;padding:0 0 0 34px;position:relative;}
+.st-wege-ich::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--linie,#E6DECF);}
+.st-wege-ich li{position:relative;padding:0 0 22px;}
+.st-wege-ich li:last-child{padding-bottom:0;}
+.st-wege-ich li::before{content:"";position:absolute;left:-34px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--sk-kupfer,#F05A28);box-shadow:0 0 0 4px var(--papier,#F6F1E7);}
+.st-wege-ich li:nth-child(2)::before{background:var(--sk-kobalt,#1F4FD8);}
+.st-wege-ich li:nth-child(3)::before{background:var(--sk-kupfer-hell,#F2B33D);}
+.st-wege-ich .k{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--leise);margin-bottom:2px;}
+.st-wege-ich b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;margin-bottom:6px;}
+.st-wege-ich li>span:last-child{display:block;font-size:15.8px;line-height:1.66;}
+.st-ich .st-zitat{max-width:none;}
+
+/* So funktioniert es: drei kleine Schritte im Kopf (30.11.) */
+.st-so{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;max-width:620px;}
+@media(min-width:640px){.st-so{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.st-so li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.12);border-radius:18px;padding:12px 14px;font-size:14.5px;line-height:1.4;color:#fff;}
+.st-so-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.st-frage{text-wrap:balance;} .st-satz,.st-rolle{text-wrap:pretty;}
+.st-spoiler{display:inline-block;margin:-6px 0 18px;padding:6px 14px;border-radius:999px;background:var(--sk-kupfer-hell,#F2B33D);color:#1B1B1B;font-size:14.5px;font-weight:600;transform:rotate(-1.5deg);}
+
+/* Zum Bestellen (30.11.) */
+.st-prod{display:grid;gap:14px;}
+@media(min-width:700px){.st-prod{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.st-p{background:#fff;border-radius:26px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;}
+.st-p:nth-child(1){box-shadow:inset 0 8px 0 var(--sk-kupfer,#F05A28);}
+.st-p:nth-child(2){box-shadow:inset 0 8px 0 var(--sk-kobalt,#1F4FD8);}
+.st-p:nth-child(3){box-shadow:inset 0 8px 0 var(--sk-kupfer-hell,#F2B33D);}
+.st-p:nth-child(4){box-shadow:inset 0 8px 0 #11897C;}
+.st-p-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;}
+.st-p-n{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-.01em;}
+.st-p-preis{font-family:var(--serif);font-weight:600;font-size:23px;color:var(--sk-kupfer,#C8441A);white-space:nowrap;}
+.st-p-kurz{color:var(--leise);font-size:15px;margin-top:-4px;}
+.st-p .st-a-l{margin:4px 0 0;}
+.st-p-extra{font-size:14px;line-height:1.5;background:#F6F1E7;border-radius:14px;padding:10px 12px;margin:0;}
+.st-p-kn{margin-top:auto;display:block;text-align:center;text-decoration:none;border-radius:999px;padding:13px 18px;font-weight:600;background:var(--sk-kupfer,#F05A28);color:#fff;transition:transform .15s;}
+.st-p-kn:hover{transform:translateY(-1px);background:#D9481C;}
+.st-so-hell{margin:18px 0 6px;max-width:none;}
+.st-so-hell li{background:#fff;color:inherit;}
+
+/* ═══ 2.12.: Mobil übersichtlich, mit Menü ═══════════════════
+   Mandy: „Es ist mobil zu erschlagen … ein Burger Menu oder so."
+   Die Leiste klebt jetzt oben, mit eigener, fester Fläche — dann
+   liegt sie nicht durchsichtig über den dunklen Blöcken. Auf dem
+   Telefon wird aus langen Kartenstapeln eine Reihe zum Wischen. */
+.st-leiste{position:sticky;top:0;z-index:40;background:var(--papier,#F6F1E7);
+  transition:box-shadow .2s ease;}
+.st-leiste.st-gerollt{box-shadow:0 1px 0 var(--linie,#E6DECF),0 8px 24px rgba(27,27,27,.06);}
+.st-leiste .ac-leiste-inner{display:flex;align-items:center;gap:10px;padding:12px 20px;}
+.st-nav{display:none;margin-left:auto;gap:4px;}
+.st-nav a{font-size:14.5px;color:var(--text,#1B1B1B);text-decoration:none;
+  padding:8px 12px;border-radius:999px;}
+.st-nav a:hover{background:var(--messing-bg,#EFE6D5);}
+.st-leiste-w{display:none;}
+.st-burger{margin-left:auto;display:inline-flex;align-items:center;gap:9px;
+  border:0;background:var(--sk-kobalt,#1F4FD8);color:#fff;border-radius:999px;
+  padding:9px 16px 9px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;}
+.st-burger-l{display:grid;gap:4px;width:16px;}
+.st-burger-l i{display:block;height:2px;border-radius:2px;background:#fff;
+  transition:transform .2s ease,opacity .2s ease;}
+.st-offen .st-burger-l i:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.st-offen .st-burger-l i:nth-child(2){opacity:0;}
+.st-offen .st-burger-l i:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+@media(min-width:900px){
+  .st-nav{display:flex;}
+  .st-leiste-w{display:inline-block;margin-left:10px;background:var(--sk-kupfer,#F05A28);
+    color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14.5px;}
+  .st-leiste-w:hover{color:#fff;background:#D9481C;}
+  .st-burger{display:none;}
+}
+.st-menue{position:fixed;inset:0;z-index:30;background:var(--sk-kobalt,#1F4FD8);
+  color:#fff;overflow-y:auto;padding:76px 20px 32px;animation:st-ein .22s ease;}
+.st-menue[hidden]{display:none;}
+@keyframes st-ein{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:none;}}
+.st-menue-in{max-width:520px;margin:0 auto;}
+.st-menue-k{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:#CFE0FF;margin-bottom:12px;}
+.st-menue-l{list-style:none;margin:0 0 24px;padding:0;}
+.st-menue-l a{display:flex;align-items:baseline;gap:14px;padding:13px 0;
+  border-bottom:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;
+  font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.01em;}
+.st-menue-l a span{font-family:var(--mono);font-size:12px;color:var(--sk-kupfer-hell,#F2B33D);}
+.st-menue-l a:active{color:var(--sk-kupfer-hell,#F2B33D);}
+.st-menue-kn{display:block;text-align:center;text-decoration:none;border-radius:999px;
+  padding:15px 20px;font-weight:600;background:var(--sk-kupfer,#F05A28);color:#fff;}
+body.st-offen{overflow:hidden;}
+.st-offen .st-leiste{background:var(--sk-kobalt,#1F4FD8);box-shadow:none;}
+.st-offen .st-leiste .ac-marke{color:#fff;}
+.st-offen .st-leiste svg circle{stroke:#fff;}
+.st-offen .st-burger{background:#fff;color:var(--sk-kobalt,#1F4FD8);}
+.st-offen .st-burger-l i{background:var(--sk-kobalt,#1F4FD8);}
+section[id],header{scroll-margin-top:64px;}
+html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.st-menue{animation:none;}}
+
+/* ── Telefon: kürzer, ruhiger, zum Wischen ──────────────────── */
+.st-punkte{display:none;}
+@media(max-width:699px){
+  .st-kopf{padding:40px 0 36px;}
+  .st-wort{margin-bottom:14px;}
+  .st-satz{font-size:16px;margin-bottom:22px;}
+  .st-knoepfe{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:20px;}
+  .st-kn{text-align:center;}
+  .st-so{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-bottom:18px;}
+  .st-so li{flex-direction:column;gap:6px;padding:10px;font-size:12.8px;line-height:1.3;border-radius:16px;}
+  .st-so-hell{grid-auto-flow:row;}
+  .st-so-hell li{flex-direction:row;font-size:14.5px;padding:12px 14px;}
+  .st-rolle{font-size:13.6px;padding-top:16px;}
+  .st-ab{padding:40px 0 0;}
+  .st-ue{margin-bottom:16px;}
+  .st-sub{font-size:15.2px;}
+  .st-nach{font-size:14.4px;}
+
+  .st-kar{display:grid;grid-template-columns:none;grid-auto-flow:column;
+    grid-auto-columns:84%;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;
+    scroll-padding:0 20px;scrollbar-width:none;align-items:stretch;}
+  .st-kar::-webkit-scrollbar{display:none;}
+  .st-kar > *{scroll-snap-align:start;min-width:0;}
+  .st-np.st-kar > *{background:rgba(244,241,234,.09);}
+  .st-punkte{display:flex;justify-content:center;gap:7px;margin:12px 0 0;}
+  .st-punkte span{width:8px;height:8px;border-radius:999px;background:var(--linie-stark,#D9CFBD);
+    transition:width .2s ease,background .2s ease;cursor:pointer;}
+  .st-punkte span.an{width:22px;background:var(--sk-kupfer,#F05A28);}
+  .st-nicht .st-punkte{margin:-12px 0 22px;}
+  .st-nicht .st-punkte span{background:rgba(255,255,255,.25);}
+  .st-nicht .st-punkte span.an{background:var(--sk-kupfer-hell,#F2B33D);}
+  .st-p{height:100%;box-sizing:border-box;}
+  .st-a{height:100%;box-sizing:border-box;}
+
+  .st-schritte li{padding:13px 15px;gap:12px;}
+  .st-s-d{font-size:14.2px;}
+  .st-nicht{margin-top:44px;padding:40px 0 36px;}
+}
+
+/* ═══ 3.12.: Fünf Seiten, klare Abschnitte ═══════════════════
+   Mandy: „die Überschriften wie ‚Der Ablauf' sind so unauffällig …
+   die Abschnitte sind nicht wirklich klar abgegrenzt und das Auge
+   kommt dann nicht mit. Vor allem wenn man mal an neurodivergence
+   denkt." Darum: jede Seite eine Farbe, jeder Abschnitt eine eigene
+   Fläche, jede Überschrift groß, mit Marke darüber und Balken darunter. */
+body{--akz:var(--sk-kupfer,#F05A28);--akz-text:#fff;--akz-hell:#FCE4D6;}
+body.sk-schwerkraft-arbeit{--akz:#11897C;--akz-hell:#D3EEEA;}
+body.sk-schwerkraft-ich{--akz:#F2B33D;--akz-text:#1B1B1B;--akz-hell:#FBEACB;}
+body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
+
+.sk-sprung{position:absolute;left:12px;top:-60px;z-index:60;background:#1B1B1B;color:#fff;
+  padding:10px 14px;border-radius:10px;}
+.sk-sprung:focus{top:10px;}
+.st-nav a[aria-current="page"]{background:var(--akz);color:var(--akz-text);}
+.st-menue-l a[aria-current="page"]{color:var(--sk-kupfer-hell,#F2B33D);}
+.st-menue-l a[aria-current="page"]::after{content:"hier";margin-left:auto;font-family:var(--mono);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#CFE0FF;}
+
+/* Seitenkopf der Unterseiten */
+.sk-seitenkopf{background:var(--akz);color:var(--akz-text);}
+.sk-seitenkopf-in{max-width:1040px;margin:0 auto;padding:44px 20px 40px;position:relative;}
+.sk-seitenkopf-in::after{content:"";position:absolute;right:20px;bottom:-1px;width:120px;height:60px;
+  border-radius:120px 120px 0 0;background:var(--bg,#F6F1E7);opacity:.95;}
+.sk-seitenkopf-k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.85;margin-bottom:12px;}
+.sk-seitenkopf-t{color:inherit;font-family:var(--serif);font-weight:600;font-size:clamp(34px,8.5vw,60px);
+  line-height:1.04;letter-spacing:-.02em;margin:0 0 12px;max-width:16ch;}
+.sk-seitenkopf-s{font-size:17px;line-height:1.55;max-width:46ch;margin:0;opacity:.95;}
+
+/* Abschnitte: eigene Fläche, klarer Anfang */
+.st-wrap > .st-ab{padding:56px 0 52px;position:relative;}
+.st-wrap > .st-ab + .st-ab,
+.st-wrap > .st-ab + .sk-weiter{margin-top:0;}
+.st-wrap > .st-ab:nth-of-type(even){background:#fff;box-shadow:0 0 0 100vmax #fff;
+  clip-path:inset(0 -100vmax);}
+.st-ue{margin-bottom:26px;}
+.st-ue-k{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;background:var(--akz);color:var(--akz-text);
+  padding:6px 12px;border-radius:999px;margin-bottom:14px;}
+.st-h2{font-size:clamp(30px,7.4vw,44px)!important;line-height:1.1;letter-spacing:-.015em;
+  font-weight:600;margin:0 0 12px;}
+.st-h2::after{content:"";display:block;width:56px;height:6px;border-radius:6px;
+  background:var(--akz);margin-top:14px;}
+.st-h2-hell::after{background:var(--sk-kupfer-hell,#F2B33D);}
+.st-ehr .st-h3{font-size:clamp(24px,6vw,32px);}
+
+/* Startseite: vier Türen */
+.sk-tueren{display:grid;gap:12px;grid-template-columns:1fr;}
+@media(min-width:700px){.sk-tueren{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}}
+.sk-tuer{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;
+  column-gap:14px;align-items:center;text-decoration:none;color:#1B1B1B;
+  border-radius:24px;padding:20px 20px 20px 18px;background:var(--t-bg);
+  transition:transform .15s ease;}
+.sk-tuer::after{content:"→";grid-row:1 / span 2;grid-column:3;font-size:22px;}
+.sk-tuer:hover{transform:translateY(-2px);}
+.sk-tuer-n{grid-row:1 / span 2;width:44px;height:44px;border-radius:50%;background:var(--t-akz);
+  color:var(--t-text);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:600;}
+.sk-tuer b{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15;}
+.sk-tuer > span:last-of-type{font-size:14.5px;line-height:1.45;color:#3E3A33;}
+.sk-tuer.sk-orange{--t-bg:#FCE4D6;--t-akz:#F05A28;--t-text:#fff;}
+.sk-tuer.sk-petrol{--t-bg:#D3EEEA;--t-akz:#11897C;--t-text:#fff;}
+.sk-tuer.sk-senf{--t-bg:#FBEACB;--t-akz:#F2B33D;--t-text:#1B1B1B;}
+.sk-tuer.sk-kobalt{--t-bg:#DCE6FB;--t-akz:#1F4FD8;--t-text:#fff;}
+
+/* Weiter am Seitenende */
+.sk-weiter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;
+  margin:8px 0 56px;padding:22px 22px;border-radius:24px;background:#1B1B1B;color:#fff;
+  text-decoration:none;}
+.sk-weiter-k{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sk-kupfer-hell,#F2B33D);}
+.sk-weiter-t{grid-column:1;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2;}
+.sk-weiter-p{grid-column:2;grid-row:1 / span 2;width:48px;height:48px;border-radius:50%;
+  background:var(--akz);color:var(--akz-text);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.sk-fuss-l{font-size:14.5px;line-height:2;margin:10px 0;}
+.sk-fuss-l a{white-space:nowrap;}
+.st-fuss .st-wrap{padding-top:8px;padding-bottom:8px;}
+
+@media(max-width:699px){
+  .st-wrap > .st-ab{padding:44px 0 40px;}
+  .sk-seitenkopf-in{padding:34px 20px 34px;}
+  .sk-seitenkopf-in::after{width:80px;height:40px;}
+  .sk-seitenkopf-s{font-size:16px;}
+}
+
+/* Karten auf weißer Fläche: dann in Creme, sonst verschwinden sie. */
+.st-wrap > .st-ab:nth-of-type(even) :is(.st-a:not(:nth-child(2)),.st-fw1,.st-li,.st-p,.st-w,.st-schritte li,.st-so-hell li,.st-zitat,.st-k){
+  background:var(--bg,#F6F1E7);}
+
+/* 3.12.: Das kleine Sonnensystem auch auf dem Telefon. Mandy: „Die cute
+   kleine Animation ist nicht dabei wie auf der Desktop Version."
+   Oben rechts im Kopf, hinter dem Text, damit die Frage weiter auf den
+   ersten Bildschirm passt. Etwas schneller als auf dem Rechner, weil es
+   kleiner ist und man die Bewegung sonst kaum sieht. */
+@media(max-width:879px){
+  .st-kopf{overflow:hidden;}
+  .st-kopf-text{position:relative;z-index:1;}
+  .st-bahnen{display:block;position:absolute;top:-30px;right:12px;width:160px;height:160px;
+    opacity:.95;pointer-events:none;}
+  .st-wort{max-width:calc(100% - 120px);text-wrap:balance;}
+}
+@media(max-width:879px) and (prefers-reduced-motion:no-preference){
+  .st-bahnen .lauf{animation-duration:40s;}
+  .st-bahnen .lauf2{animation-duration:60s;}
+}
+
+/* Kontakt farbig (Mandy am 4.12.): kräftiges Blau, die Adresse als
+   heller Knopf darin. Gilt auch auf weißer Fläche. */
+.st-wrap > .st-ab .st-k,.st-k{background:var(--sk-kobalt,#1F4FD8)!important;color:#fff;
+  border:0;padding:26px 22px;position:relative;overflow:hidden;}
+.st-k::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;
+  border-radius:50%;background:var(--sk-kupfer-hell,#F2B33D);opacity:.9;}
+.st-k-a{position:relative;z-index:1;background:#fff;color:var(--sk-kobalt,#1F4FD8);
+  font-weight:600;}
+.st-k-a::after{content:" →";color:var(--sk-kupfer,#F05A28);}
+.st-k-a:hover{background:#FBEACB;color:var(--sk-kobalt,#1F4FD8);}
+.st-k-z{position:relative;z-index:1;color:#E3EAFB;}
+
+/* ═══ 7.12.: Nähe und Bindung ═══════════════════════════════ */
+body.sk-schwerkraft-bindung{--akz:#1B1B1B;--akz-text:#fff;--akz-hell:#E7E1D6;}
+.sk-tuer.sk-tinte{--t-bg:#E7E1D6;--t-akz:#1B1B1B;--t-text:#fff;}
+@media(min-width:700px){.sk-tueren .sk-tuer:last-child{grid-column:1 / -1;}}
+.sk-bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.sk-b{background:#fff;border-radius:24px;padding:20px 20px 22px;border-top:8px solid var(--b);
+  font-size:15.5px;line-height:1.55;}
+.sk-b b{display:block;font-family:var(--serif);font-size:23px;font-weight:600;margin-bottom:6px;}
+.sk-b-i{display:block;font-style:italic;color:var(--text,#1B1B1B);margin-bottom:8px;}
+.sk-b-petrol{--b:#11897C}.sk-b-senf{--b:#F2B33D}.sk-b-kobalt{--b:#1F4FD8}.sk-b-orange{--b:#F05A28}
+.sk-kreis{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:k;}
+.sk-kreis li{counter-increment:k;display:grid;grid-template-columns:44px 140px 1fr;gap:14px;align-items:center;
+  background:var(--bg,#F6F1E7);border-radius:20px;padding:14px 18px;font-size:15.5px;}
+.sk-kreis li::before{content:counter(k);width:40px;height:40px;border-radius:50%;background:#1B1B1B;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:600;}
+.sk-kreis li span{font-family:var(--serif);font-weight:600;font-size:19px;}
+.sk-kreis li:nth-child(2)::before,.sk-kreis li:nth-child(4)::before{background:#1F4FD8;}
+.sk-kreis li:nth-child(3)::before{background:#F2B33D;color:#1B1B1B;}
+.sk-kreis li:nth-child(5)::before{background:#F05A28;}
+.sk-vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.sk-vier div{background:#fff;border-radius:20px;padding:18px;font-size:15px;line-height:1.5;}
+.sk-vier b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:4px;}
+.sk-fragen{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.sk-fragen li{background:#1B1B1B;color:#F6F1E7;border-radius:20px;padding:18px 20px 18px 54px;position:relative;
+  font-family:var(--serif);font-size:19px;line-height:1.35;}
+.sk-fragen li::before{content:"?";position:absolute;left:18px;top:16px;width:24px;height:24px;border-radius:50%;
+  background:#F2B33D;color:#1B1B1B;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;}
+.sk-ablauf{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:a;}
+.sk-ablauf li{counter-increment:a;background:#fff;border-radius:20px;padding:16px 18px 16px 66px;position:relative;font-size:15.5px;line-height:1.5;}
+.sk-ablauf li::before{content:counter(a);position:absolute;left:18px;top:15px;width:34px;height:34px;border-radius:50%;
+  background:var(--sk-kupfer,#F05A28);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;}
+.sk-ablauf li b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:2px;}
+@media(max-width:899px){.sk-vier{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:699px){
+  .sk-kreis li{grid-template-columns:40px 1fr;gap:4px 12px;padding:13px 15px;}
+  .sk-kreis li::before{grid-row:1 / span 2;}
+  .sk-vier{grid-template-columns:1fr;}
+  .sk-fragen li{font-size:17px;}
+}
+</style>
+</head><body class="sk-schwerkraft-bindung">
+<a class="sk-sprung" href="#inhalt">Zum Inhalt springen</a>
+<div class="ac-leiste st-leiste" id="stleiste"><div class="ac-leiste-inner">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="10.5" fill="none" stroke="#A3623A" stroke-width="1"/>
+<circle cx="12" cy="12" r="4" fill="#24382F" stroke="#24382F" stroke-width="1"/></svg>
+<a class="ac-marke" href="start.html">Schwerkraft</a>
+<nav class="st-nav" aria-label="Seiten">
+  <a href="schwerkraft-angebote.html">Angebote</a>
+  <a href="schwerkraft-arbeit.html">So arbeite ich</a>
+  <a href="schwerkraft-bindung.html" aria-current="page">Bindung</a>
+  <a href="schwerkraft-ich.html">&Uuml;ber mich</a>
+  <a href="schwerkraft-kontakt.html">Kontakt</a>
+</nav>
+<a class="st-leiste-w" href="schwerkraft-kontakt.html">Schreib mir</a>
+<button class="st-burger" id="stburger" type="button" aria-expanded="false" aria-controls="stmenue"><span class="st-burger-l" aria-hidden="true"><i></i><i></i><i></i></span><span class="st-burger-t">Men&uuml;</span></button>
+</div></div>
+<div class="st-menue" id="stmenue" hidden>
+  <div class="st-menue-in">
+    <div class="st-menue-k">Schwerkraft &middot; Seiten</div>
+    <ol class="st-menue-l">
+      <li><a href="start.html"><span>00</span>Start</a></li>
+      <li><a href="schwerkraft-angebote.html"><span>01</span>Angebote</a></li>
+      <li><a href="schwerkraft-arbeit.html"><span>02</span>So arbeite ich</a></li>
+      <li><a href="schwerkraft-bindung.html" aria-current="page"><span>03</span>N&auml;he und Bindung</a></li>
+      <li><a href="schwerkraft-ich.html"><span>04</span>&Uuml;ber mich</a></li>
+      <li><a href="schwerkraft-kontakt.html"><span>05</span>Kontakt</a></li>
+    </ol>
+    <a class="st-menue-kn" href="schwerkraft-angebote.html">Zu den Angeboten</a>
+  </div>
+</div>
+<div id="inhalt"></div>
+<header class="sk-seitenkopf sk-tinte">
+  <div class="sk-seitenkopf-in">
+    <div class="sk-seitenkopf-k">Schwerkraft</div>
+    <h1 class="sk-seitenkopf-t">N&auml;he und Bindung</h1>
+    <p class="sk-seitenkopf-s">Warum wir lieben, wie wir lieben. Und warum zwei Menschen sich manchmal immer an derselben Stelle verfehlen.</p>
+  </div>
+</header>
+
+<main class="st-wrap">
+
+<!-- Mandy am 7.12.: „für meine Coach-Seite noch mehr Input zu Attachment
+     Styles … wie man die auch im Chart ablesen könnte … wie die Kombi
+     aus anxious und avoidant Couples aussieht und auch wie die Shadow
+     Work aussehen kann." Die Seite erklärt, statt festzulegen: kein
+     Satz sagt einer Besucherin, welcher Typ sie ist. -->
+<section class="st-ab" id="skbstile">
+  <div class="st-ue">
+    <div class="st-ue-k">Bindungsstile</div>
+    <h2 class="st-h2">Vier Arten, N&auml;he zu leben</h2>
+    <p class="st-sub">Wie wir als Kinder Geborgenheit erlebt haben, pr&auml;gt, wie wir sp&auml;ter lieben. Die Psychologie unterscheidet vier Muster. Die meisten Menschen haben ein Haupt&shy;muster und Z&uuml;ge eines zweiten, und alle Muster k&ouml;nnen sich ver&auml;ndern.</p>
+  </div>
+  <div class="sk-bs st-kar" id="skbs">
+    <div class="sk-b sk-b-petrol"><b>Sicher</b><span class="sk-b-i">&bdquo;Ich bin liebenswert, und du bist meistens verl&auml;sslich.&ldquo;</span>N&auml;he und Alleinsein gehen beide. Probleme werden angesprochen, ohne zu drohen oder zu fliehen.</div>
+    <div class="sk-b sk-b-senf"><b>&Auml;ngstlich</b><span class="sk-b-i">&bdquo;Ich muss mich anstrengen, damit du bleibst.&ldquo;</span>Jede Pause f&uuml;hlt sich wie ein Zeichen an. Man schreibt nach, sucht Best&auml;tigung und braucht Verl&auml;sslichkeit, die sich wiederholt.</div>
+    <div class="sk-b sk-b-kobalt"><b>Vermeidend</b><span class="sk-b-i">&bdquo;Ich verlasse mich lieber auf mich.&ldquo;</span>Wenn es ernst wird, wird es k&uuml;hler: Humor statt Gef&uuml;hl, viel Arbeit, wenig R&uuml;ckfrage. Braucht Raum, ohne daf&uuml;r bestraft zu werden.</div>
+    <div class="sk-b sk-b-orange"><b>&Auml;ngstlich-vermeidend</b><span class="sk-b-i">&bdquo;Ich will dich, aber N&auml;he tut weh.&ldquo;</span>Hei&szlig; und kalt im Wechsel: erst ganz nah, dann pl&ouml;tzlich weg. Braucht sehr viel Sicherheit und ein langsames Tempo.</div>
+  </div>
+</section>
+
+<section class="st-ab" id="skbtanz">
+  <div class="st-ue">
+    <div class="st-ue-k">Der Tanz</div>
+    <h2 class="st-h2">Wenn &auml;ngstlich und vermeidend sich verlieben</h2>
+    <p class="st-sub">Die beiden ziehen sich oft an, weil sich die Distanz f&uuml;r beide vertraut anf&uuml;hlt. Dann beginnt ein Kreis, den viele Paare kennen:</p>
+  </div>
+  <ol class="sk-kreis">
+    <li><span>N&auml;he</span>Es ist sch&ouml;n, intensiv, beide sind da.</li>
+    <li><span>R&uuml;ckzug</span>Die vermeidende Seite wird enger und zieht sich zur&uuml;ck.</li>
+    <li><span>Nachsetzen</span>Die &auml;ngstliche Seite sp&uuml;rt den Verlust und sucht mehr Kontakt.</li>
+    <li><span>Mehr Abstand</span>Das f&uuml;hlt sich f&uuml;r die andere Seite wie Druck an.</li>
+    <li><span>Funkstille</span>Beide sind verletzt. Und oft geht es nach einer Weile von vorn los.</li>
+  </ol>
+  <p class="st-nach">Keine der beiden ist die B&ouml;se. Jeder sch&uuml;tzt sich, und genau dieser Schutz weckt die Angst der anderen. Raus kommt man, wenn beide das Muster sehen: Die eine lernt, sich selbst zu beruhigen und ihr Bed&uuml;rfnis klar zu sagen. Die andere lernt, R&uuml;ckzug anzuk&uuml;ndigen statt zu verschwinden. Das geht nur, wenn beide wollen.</p>
+</section>
+
+<section class="st-ab" id="skbchart">
+  <div class="st-ue">
+    <div class="st-ue-k">Im Geburtsbild</div>
+    <h2 class="st-h2">Was dein Chart dazu erz&auml;hlen kann</h2>
+    <p class="st-sub">Das Geburtsbild bestimmt keinen Bindungsstil. Aber es gibt uns eine Sprache f&uuml;r die Themen dahinter, und gute Fragen.</p>
+  </div>
+  <div class="sk-vier">
+    <div><b>Dein Mond</b>Wie du dich beruhigst und was du brauchst, um dich sicher zu f&uuml;hlen.</div>
+    <div><b>Deine Venus</b>Wie du liebst, wen du anziehst und wie du Zuneigung zeigst.</div>
+    <div><b>Dein Saturn</b>Wo deine Vorsicht wohnt, und die Mauer, die du dir gebaut hast.</div>
+    <div><b>Dein 7.&nbsp;Haus</b>Was du im Gegen&uuml;ber suchst, und manchmal, was du an dir selbst noch nicht lebst.</div>
+  </div>
+</section>
+
+<section class="st-ab" id="skbschatten">
+  <div class="st-ue">
+    <div class="st-ue-k">Schattenarbeit</div>
+    <h2 class="st-h2">Was wir am anderen sehen</h2>
+    <p class="st-sub">Was wir an uns nicht anschauen wollen, begegnet uns oft im Gegen&uuml;ber. C.&nbsp;G. Jung nannte das den Schatten. Schattenarbeit hei&szlig;t, diese Teile freundlich zur&uuml;ckzuholen. Drei Fragen zum Anfangen:</p>
+  </div>
+  <ul class="sk-fragen">
+    <li>Was triggert mich an anderen am meisten, und wo lebe ich das selbst, nur versteckt?</li>
+    <li>Welches Bed&uuml;rfnis halte ich klein, weil ich mich daf&uuml;r schon einmal &bdquo;zu viel&ldquo; gef&uuml;hlt habe?</li>
+    <li>Was hatten die Menschen, in die ich mich verliebt habe, gemeinsam?</li>
+  </ul>
+</section>
+
+<section class="st-ab" id="skbarbeit">
+  <div class="st-ue">
+    <div class="st-ue-k">Mit mir</div>
+    <h2 class="st-h2">So schauen wir uns das an</h2>
+  </div>
+  <ol class="sk-ablauf">
+    <li><b>Du erz&auml;hlst</b>Wie deine letzten Beziehungen liefen und wo es immer wieder hakt.</li>
+    <li><b>Wir zeichnen den Kreis</b>Was tust du, wenn es eng wird? Was tut die andere Person? Das Muster auf Papier entlastet.</li>
+    <li><b>Dein Chart als Spiegel</b>Mond, Venus, Saturn und dein 7.&nbsp;Haus, in Alltagssprache. Als Frage, nicht als Urteil.</li>
+    <li><b>Ein kleiner Schritt</b>Etwas, das du beim n&auml;chsten Mal anders machen kannst.</li>
+  </ol>
+  <p class="st-nach">F&uuml;r Paare gibt es die &Uuml;bersicht &bdquo;Ihr zwei&ldquo;. Und wichtig: Wenn Bindungsthemen mit Gewalt, Trauma oder starken &Auml;ngsten zu tun haben, geh&ouml;ren sie in eine Therapie. Coaching begleitet, behandelt aber nicht.</p>
+</section>
+
+<a class="sk-weiter" href="schwerkraft-angebote.html"><span class="sk-weiter-k">Weiter</span><span class="sk-weiter-t">Zu den Angeboten</span><span class="sk-weiter-p" aria-hidden="true">&rarr;</span></a>
+
+</main>
+
+<footer class="st-fuss"><div class="st-wrap">
+  <div class="st-fuss-m" id="stfussmarke"></div>
+  <p class="sk-fuss-l"><a href="start.html">Start</a> &middot; <a href="schwerkraft-angebote.html">Angebote</a> &middot; <a href="schwerkraft-arbeit.html">So arbeite ich</a> &middot; <a href="schwerkraft-bindung.html">N&auml;he und Bindung</a> &middot; <a href="schwerkraft-ich.html">&Uuml;ber mich</a> &middot; <a href="schwerkraft-kontakt.html">Kontakt</a></p>
+
+</div></footer>
+<script>
+/* ── Start: der Inhalt der öffentlichen Seite ─────────────────
+   Mandy am 2.11.: „SCHWERKRAFT ist auf jeden Fall der Name."
+
+   Dies ist die Tür. Die einzige Seite, die jemand sieht, der Mandy
+   nicht kennt — und die einzige, die bisher komplett fehlte
+   (ENTWURF-NEUE-SEITE.md Abschnitt 3).
+
+   Warum der Text hier als Daten steht und nicht als HTML: So prüft
+   bau-start.py den Text und nicht das Markup. Und geprüft werden muss
+   hier mehr als sonst, weil zwei Dinge gelten, die Mandy selbst
+   gesetzt hat:
+
+   1. „keine Dringlichkeitsthemen oder sowas Sales Person mäßiges nee
+      nee. Das bin ich als Mensch nicht." (1.11.)
+   2. Keine Preise auf der Seite. „können wir das pricing noch
+      ausklammern?" (2.11.) — Damit darf aber auch kein
+      „Investition auf Anfrage" entstehen; siehe S_ABMACHEN.
+
+   Beides steht als Prüfung im Bau, nicht als Vorsatz hier. */
+
+var S_MARKE = {
+  wort: 'Schwerkraft',
+  zusatz: 'Coaching mit Astrologie · Mandy Netta',
+  /* Mandy am 30.11.: „der Anfang oben gibt nicht wirklich preis was
+     ich mache … Es soll auch fun sein und nicht zuuuuu ernst. Ich
+     möchte Menschen ja auch Freude damit bringen sich selbst zu
+     verstehen." Darum: eine Frage, die man sich selbst schon gestellt
+     hat, und gleich danach in einem Satz, was hier passiert. */
+  frage: 'Warum tickst du eigentlich so, wie du tickst?',
+  satz: 'Ich bin Mandy, Coachin. Wir schauen uns zusammen dein '
+      + 'Geburtsbild an: wie du tickst, wo du gerade stehst und was als '
+      + 'Nächstes dran ist. Und dann machen wir daraus etwas, das du im '
+      + 'Alltag wirklich nutzen kannst. Ohne Fachchinesisch und ohne '
+      + 'Hokuspokus, dafür mit Leichtigkeit.',
+  /* So funktioniert es, in drei Schritten, direkt im Kopf. */
+  spoiler: 'Spoiler: Es liegt nicht nur an deinem Sternzeichen.',
+  so: [['1', 'Du schickst mir deine Geburtsdaten'],
+       ['2', 'Ich schau mir dein Bild in Ruhe an'],
+       ['3', 'Wir reden, du gehst mit einem Plan raus']],
+  rolle: 'Ich bin Coachin, keine Astrologin und keine Wahrsagerin. Die '
+       + 'Sterne sagen dir nicht, was passiert. Sie geben uns eine Sprache, '
+       + 'um über dich zu reden, und was davon stimmt, entscheidest du.'
+};
+
+/* ── Für wen das ist ───────────────────────────────────────────
+   Mandy am 24.11.: „Es soll Menschen erreichen, die in Umbrüchen sind
+   oder sich selbst besser verstehen wollen." Und zum ersten Entwurf:
+   „mehr wie ich formulieren". Also locker, direkt, ohne Hochglanz. */
+var S_FUERWEN = {
+  titel: 'Für wen das ist',
+  satz: 'Für Menschen, bei denen gerade was in Bewegung ist. Oder die '
+    + 'einfach mal verstehen wollen, warum sie immer wieder an derselben '
+    + 'Stelle landen.',
+  punkte: [
+   ['Bei dir bricht was um', 'Job, Beziehung, Wohnort, oder einfach '
+    + 'dieses Gefühl, dass das Alte nicht mehr passt und das Neue noch '
+    + 'keinen Namen hat.'],
+   ['Du willst dich besser verstehen', 'Nicht dein Sternzeichen, '
+    + 'sondern dich: wie du tickst, was dich antreibt und was dich immer '
+    + 'wieder ausbremst.'],
+   ['Du willst nicht nur Einsichten', 'Sondern rausgehen mit einem '
+    + 'Schritt, den du auch wirklich gehst.']],
+  nachsatz: 'Vorwissen brauchst du keins, ein fertig formuliertes Problem '
+    + 'auch nicht. Und wenn dein Kopf anders funktioniert als bei den '
+    + 'meisten: Dann verstehen wir uns wahrscheinlich ziemlich schnell.'
+};
+
+/* ── Wie ich arbeite: drei Linsen ──────────────────────────────
+   Dieselben drei wie in der Begleitung (begleit-daten.js C_METHODE) —
+   hier in der zweiten Person und ohne Werkstattsprache. Eine Seite je
+   Thema heißt auch: eine Methode, zwei Adressaten. */
+var S_LINSEN = [
+  {n:'Der Bauplan', frage:'Was ist angelegt?',
+   d:'Dein Geburtsbild sagt, welche Fragen bei dir wahrscheinlich etwas '
+   + 'aufmachen und in welchem Lebensbereich sie sitzen. Es ist eine '
+   + 'Vermutung, mit der wir arbeiten — und die du jederzeit streichen '
+   + 'kannst, wenn sie nicht stimmt.'},
+  {n:'Die private Logik', frage:'Wofür ist das gut?',
+   d:'Jedes Muster, das sich jahrelang hält, bringt etwas ein — meistens '
+   + 'Schutz vor etwas, das noch unangenehmer wäre. Diese Frage kommt aus '
+   + 'der Individualpsychologie und ist der Teil der Arbeit, der am '
+   + 'häufigsten etwas verändert.'},
+  {n:'Die Landung', frage:'Was tust du am Dienstag?',
+   d:'Hier hören die meisten Angebote auf, und hier entscheidet sich, ob '
+   + 'es etwas gebracht hat. Eine Einsicht ohne Handlung ist in zwei '
+   + 'Wochen weg. Jede Sitzung endet deshalb mit etwas Kleinem, das du '
+   + 'tatsächlich machst.'}
+];
+
+/* ── Was es gibt ───────────────────────────────────────────────
+   Zwei Dinge, nicht fünf. „dabei" ist Pflicht: jedes Angebot sagt,
+   was drin ist, sonst ist es ein Versprechen ohne Inhalt. */
+/* ── Zum Bestellen, ohne Gespräch ─────────────────────────────
+   Mandy am 30.11.: „als Angebot gibt es auch die Möglichkeit nur das
+   Chart zu kaufen ohne reden … Weil die Hürde sonst ja sehr hoch ist.
+   Nur für die Coaching Themen dann extra." Weg 1: Der Knopf öffnet
+   eine fertige Mail, Mandy schickt Bestätigung und Bezahllink.
+   Hier und nur hier stehen Preise: Wer direkt bestellen kann, muss den
+   Preis sehen (Preisangabenverordnung). Das Coaching bleibt ohne Zahl
+   auf der Seite, wie am 2.11. entschieden — bau-start.py prüft beides. */
+var S_PRODUKTE = {
+  titel: 'Zum Bestellen',
+  satz: 'Ohne Gespräch: Du bestellst, ich erstelle deine persönliche '
+      + 'Übersicht und schicke sie dir als eigene Seite für Handy und '
+      + 'Laptop. Zum Behalten, Nachlesen und Teilen.',
+  liste: [
+   {n:'Dein Bild', en:'Your chart', preis:'49 €', kurz:'Wer du bist, auf einen Blick',
+    dabei:['Dein Kern, dein Gefühl, wie du wirkst, Liebe und Beruf, in '
+         + 'Alltagssprache',
+           'Dein Geburtsbild als Grafik, alle Planeten einfach erklärt',
+           'Fragen, die dir helfen, dich im Alltag wiederzuerkennen'],
+    extra:'Gibt es auch für dein Kind, gern beides zusammen.'},
+   /* Mandy am 1.12.: das eigene Kind als eigenes Angebot. Rahmen wie
+      am 30.11. besprochen: verstehen statt festlegen, keine Prognosen. */
+   {n:'Dein Kind', en:'Your child', preis:'49 €', kurz:'Wie dein Kind tickt',
+    dabei:['Was dein Kind braucht, um sich sicher und verstanden zu fühlen',
+           'Sein Temperament, seine Stärken, wie es lernt und spielt',
+           'Ideen, wie du es im Alltag gut begleitest'],
+    extra:'Ohne Etiketten und ohne Vorhersagen: Es geht ums Verstehen, '
+         + 'nicht ums Festlegen. Auch schön als Geschenk für Eltern.',
+    /* Eigene Vorlage: hier geht es um die Daten des Kindes. */
+    mail:['Hallo Mandy, / Hi Mandy,', '',
+          'ich möchte bestellen / I would like to order:',
+          '→ {n} / {en} ({preis})', '',
+          '{strich}', 'DEIN KIND · YOUR CHILD', '{strich}',
+          'Name und Alter / Name and age:', '',
+          'Geburtsdatum / Date of birth:', '',
+          'Geburtszeit / Time of birth:',
+          '(so genau wie möglich, steht oft in der Geburtsurkunde',
+          ' as exact as possible, often on the birth certificate)', '',
+          'Geburtsort / Place of birth:', '',
+          '{strich}', 'ÜBER EUCH · ABOUT YOU', '{strich}',
+          'Dein Name / Your name:', '',
+          'Ein, zwei Sätze zum Kind / One or two sentences about your child:',
+          '(was es mag, was dich gerade beschäftigt',
+          ' what they love, what is on your mind)', '', '',
+          '{ende}']},
+   {n:'Dein Jahr 2027', en:'Your year 2027', preis:'89 €', kurz:'Dein Jahr, Monat für Monat',
+    dabei:['Dein Dezember und das ganze Jahr 2027, mit den Höhepunkten',
+           'Die großen Themen: Beruf, Liebe, Familie, Energie',
+           'Die wichtigsten Termine und Fragen für jede Jahreszeit'],
+    extra:'Auch als Geschenk: Du bekommst einen Gutschein, die '
+         + 'beschenkte Person schickt mir später ihre Daten.'},
+   {n:'Ihr zwei', en:'The two of you', preis:'69 €', kurz:'Wie ihr zusammen tickt',
+    dabei:['Was euch anzieht und wo es reibt',
+           'Eure gemeinsamen Themen und was euch stärkt',
+           'Für Paare, Freundinnen oder Familie'],
+    extra:'Ich brauche die Daten von beiden, und beide sollten '
+         + 'einverstanden sein.', zwei:true}],
+  knopf: 'Per Mail bestellen',
+  ablauf: [['1', 'Es öffnet sich eine Mail mit allen Feldern'],
+           ['2', 'Ich schicke dir eine Bestätigung und den Bezahllink'],
+           ['3', 'Nach der Zahlung erstelle ich deine Übersicht und '
+               + 'schicke dir den Link']],
+  hinweis: 'Alle Preise sind Endpreise. Ein Gespräch ist bei diesen '
+         + 'Übersichten nicht dabei. Wenn du danach reden möchtest, geht '
+         + 'das über die Angebote weiter unten.',
+  /* Die Bestellmail (Mandy am 4.12.): klar gegliedert, sobald sie sich
+     öffnet, und immer auf Deutsch und Englisch, „denn es gibt ja auch
+     english speaking Leute". Jede Zeile erst Deutsch, dann Englisch.
+     {strich} wird eine Trennlinie, {zwei} der Block für die zweite
+     Person (nur bei „Ihr zwei"), {ende} der gemeinsame Schluss. */
+  betreff: 'Bestellung / Order: ',
+  strich: '────────────────────────',
+  mail: ['Hallo Mandy, / Hi Mandy,', '',
+         'ich möchte bestellen / I would like to order:',
+         '→ {n} / {en} ({preis})', '',
+         '{strich}', 'ÜBER DICH · ABOUT YOU', '{strich}',
+         'Name:', '',
+         'Geburtsdatum / Date of birth:', '',
+         'Geburtszeit / Time of birth:',
+         '(so genau wie möglich, steht oft in der Geburtsurkunde',
+         ' as exact as possible, often on the birth certificate)', '',
+         'Geburtsort / Place of birth:', '',
+         '{zwei}',
+         '{strich}', 'GERADE BEI DIR · RIGHT NOW', '{strich}',
+         'Ein, zwei Sätze zu deinem Leben gerade',
+         'One or two sentences about your life right now:',
+         '(Beruf, Familie, was dich beschäftigt / work, family, what is on your mind)',
+         '', '',
+         '{ende}'],
+  mailZwei: ['{strich}', 'ZWEITE PERSON · SECOND PERSON',
+             '(mit ihrem Einverständnis / with their consent)', '{strich}',
+             'Name:', '',
+             'Geburtsdatum / Date of birth:', '',
+             'Geburtszeit / Time of birth:', '',
+             'Geburtsort / Place of birth:', ''],
+  mailEnde: ['{strich}', 'NOCH KURZ · ONE MORE THING', '{strich}',
+             'Als Geschenk? / As a gift?',
+             'ja / nein · yes / no', '',
+             'Sprache der Übersicht / Language of your overview:',
+             'Deutsch / English', '',
+             'Liebe Grüße / Best wishes', '']
+};
+
+var S_ANGEBOT = [
+  {n:'Ein Blick auf dein Bild', art:'einmalig, rund 90 Minuten',
+   fuer:'Wenn du wissen willst, was in deinem Bild angelegt ist, und '
+      + 'erst mal nichts weiter.',
+   dabei:['Ein Gespräch über die drei, vier Stellen in deinem Bild, an '
+        + 'denen bei dir am meisten hängt',
+          'Eine schriftliche Zusammenfassung danach, in normalem Deutsch',
+          'Dein Geburtsbild als Grafik zum Behalten'],
+   nicht:'Keine Vorhersage, kein Jahresausblick, keine Entscheidung, die '
+       + 'ich für dich treffe.'},
+  {n:'Die Begleitung', art:'sechs Sitzungen über etwa drei Monate',
+   fuer:'Wenn sich etwas Konkretes verändern soll und du weißt, dass du '
+      + 'das allein schon ein paar Mal versucht hast.',
+   dabei:['Sechs Sitzungen mit einem Bogen: ankommen, dein Bild, dein '
+        + 'Muster, der Gewinn darin, die Landung, der Abschluss',
+          'Zwischen den Sitzungen etwas zum Ausprobieren — klein genug, '
+        + 'dass du es wirklich machst',
+          'Nach der vierten Sitzung sage ich dir ehrlich, ob das etwas '
+        + 'bringt oder ob du etwas anderes brauchst'],
+   nicht:'Keine Therapie und kein Ersatz dafür. Wenn du in Behandlung '
+       + 'bist, läuft das daneben, nicht stattdessen.'}
+];
+
+/* ── Wie wir das abmachen ──────────────────────────────────────
+   Hier standen im Entwurf Zahlen („Was es kostet. Zahlen, keine
+   Investition auf Anfrage."). Mandy will die Preise noch nicht
+   festlegen. Das Problem daran ist nicht die fehlende Zahl, sondern
+   dass an ihrer Stelle leicht eine Nebelformel entsteht — und die
+   verlagert die unangenehme Arbeit auf die Person, die liest.
+
+   Deshalb hier: kein Preis, aber ein nachprüfbarer Ablauf. Wer liest,
+   weiß, was als Nächstes passiert, was es kostet (nichts) und wie man
+   wieder herauskommt (indem man nichts tut). */
+var S_ABMACHEN = {
+  titel: 'Wie wir das abmachen',
+  schritte: [
+   ['Du schreibst mir', 'Zwei Sätze reichen. Worum es geht und ob du '
+     + 'eher an das Einmalige oder an die Begleitung denkst.'],
+   ['Wir telefonieren, etwa zwanzig Minuten',
+    'Das kostet nichts. Ich frage, worum es geht, und sage dir, ob ich '
+    + 'die Richtige dafür bin. Manchmal ist die Antwort nein — dann sage '
+    + 'ich dir, was ich stattdessen kenne.'],
+   ['Danach sage ich dir, was es kostet',
+    'Im Gespräch, mit einer Zahl, bevor irgendetwas anfängt. Ich arbeite '
+    + 'daran, das nach Einkommen zu staffeln; bis das steht, bespreche '
+    + 'ich es mit jedem einzeln.'],
+   ['Du sagst ja oder nein',
+    'Nein ist eine vollständige Antwort. Du musst sie nicht begründen, '
+    + 'und ich melde mich danach nicht wieder.']],
+  nachsatz: 'Es gibt hier nichts, was nur diese Woche gilt, und keine '
+   + 'Liste, auf die du dich setzen musst. Wenn jetzt nicht der Zeitpunkt '
+   + 'ist, ist es in einem halben Jahr auch noch dieselbe Arbeit.'
+};
+
+/* ── Wer ich bin ───────────────────────────────────────────────
+   Nur, was Mandy selbst gesagt hat und selbst öffentlich machen will.
+   Am 24.11. hat sie es so gewollt: Teil der LGBTQIA+ Community,
+   Coming-out mit 27, AuDHS-Diagnose mit 37, zweimal Verhaltenstherapie,
+   ein Weg mit vielen Stationen, Astrologie als Sprache für die letzten
+   Fragezeichen, und etwas von Alfred Adler. Nicht „kurvig" (Mandy). */
+var S_ICH = {
+  titel: 'Wer ich bin',
+  text: ['Ich bin Mandy, 39, und lebe in Berlin. Mein Weg hierher hatte '
+   + 'viele Umwege, und genau die sind heute meine Stärke.',
+   'Ich arbeite, seit ich 14 bin, und hab mich durch vieles ausprobiert: '
+   + 'Jura, Islamwissenschaften, die Tischlerei, Eventmanagement und '
+   + 'später zehn Jahre in Unternehmen, unter anderem im Vertrieb einer '
+   + 'Coaching-Firma. Dort hab ich auch gesehen, wie in dieser Branche oft '
+   + 'verkauft wird. Deshalb findest du auf dieser Seite keinen Countdown.',
+   'Ich bin Teil der LGBTQIA+ Community. Mein Coming-out hatte ich mit 27, '
+   + 'die Diagnose AuDHS kam mit 37. Beides kam spät, und beides hat mir '
+   + 'rückblickend so viel über mich erklärt. Ich weiß also ziemlich gut, '
+   + 'wie es sich anfühlt, wenn man lange nicht versteht, warum man anders '
+   + 'tickt.',
+   ],
+  /* Mandy am 24.11.: Therapie und Astrologie klarer trennen und
+     hervorheben. Darum drei Stationen nacheinander, als Karten. */
+  wege: [
+   {titel:'Zweimal Verhaltenstherapie',
+    text:'Um mich und mein Leben besser zu verstehen. Meine Therapeutin hat '
+    + 'mal zu mir gesagt, dass ich zu jeder Sitzung schon mit der Lösung '
+    + 'kam, weil ich die Wege meistens selbst gesehen habe.'},
+   {titel:'Und jetzt?',
+    text:'Nach der Therapie stand ich da und wusste nicht weiter. Für mich hat '
+    + 'genau da die eigentliche Arbeit angefangen. Ich hab ein Buch nach dem '
+    + 'anderen gelesen, um zu verstehen, wie ich besser mit mir und mit dem '
+    + 'Leben umgehe. Und ich glaube, an dieser Stelle hören viele auf, weil '
+    + 'ihnen niemand zeigt, wie es weitergeht.'},
+   {titel:'Astrologie',
+    text:'Hier hab ich Antworten auf die letzten Fragezeichen gefunden: Wieso fühle ich '
+    + 'so? Wieso handle ich so? Wieso hatte ich genau diese Challenges? '
+    + 'Nicht als Beweis, sondern als Sprache, die für mich endlich gepasst '
+    + 'hat.'}],
+  schluss: [
+   'Was sich durch mein ganzes Leben zieht, sind Menschen. Mich '
+   + 'interessiert, wie sie denken, womit sie kämpfen und was sie trägt. '
+   + 'Ich bin oft hingefallen und jedes Mal wieder aufgestanden, und aus '
+   + 'all dem ist ein Blick entstanden, mit dem ich mich in ganz '
+   + 'unterschiedliche Leben hineinversetzen kann.'],
+  /* Kein wörtliches Zitat, sondern Adlers Gedanke in Kurzform. Belegt
+     ist er im Englischen („it is the use they make of it", u. a. in
+     The Individual Psychology of Alfred Adler, 1956). Deshalb „nach". */
+  zitat: {text: 'Entscheidend ist nicht, was du mitbringst, sondern was du '
+    + 'daraus machst.',
+   quelle: 'nach Alfred Adler, aus dessen Individualpsychologie viele '
+    + 'meiner Fragen kommen'},
+  /* Gilt für die ganze Seite: zweite Person Singular. Der Absatz
+     darüber hat beim ersten Entwurf „Sie" gesagt — die Prüfung fängt
+     das, siehe bau-start.py. */
+  anrede: 'du'
+};
+
+/* ── Was das hier nicht ist ────────────────────────────────────
+   Derselbe Inhalt wie C_GRENZEN in der Begleitung, nur nach außen
+   gedreht. Im Entwurf steht dazu: „Dieser Abschnitt verkauft besser
+   als jeder Claim, weil ihn sonst niemand hat." Er steht hier nicht,
+   weil er verkauft, sondern weil er wahr ist. */
+var S_NICHT = {
+  titel: 'Was das hier nicht ist',
+  sub: 'Der Teil, den du vor dem Schreiben lesen solltest.',
+  punkte: [
+   ['Keine Therapie', 'Ich behandle nichts und diagnostiziere nichts. '
+     + 'Wenn etwas behandelt werden muss, gehört es zu jemandem, der das '
+     + 'darf — und ich sage es dir, wenn ich den Eindruck habe.'],
+   ['Keine Vorhersage', 'Ich sage dir nicht, ob die Beziehung hält, ob du '
+     + 'den Job bekommst oder wann es besser wird. Auch nicht als '
+     + 'Vermutung, auch nicht, wenn du darum bittest.'],
+   ['Keine Gesundheits-, Rechts- oder Geldberatung',
+    'Unabhängig davon, was in einem Bild steht.'],
+   ['Nichts über andere', 'Ich deute keine Bilder von Menschen, die nicht '
+     + 'dabei sind und nicht gefragt wurden.'],
+   ['Kein Beweis', 'Astrologie hat keinen Wirksamkeitsnachweis. Ich '
+     + 'behandle sie als Sprache, in der sich über Muster gut reden '
+     + 'lässt, nicht als Messverfahren. Wo dein Erleben und das Bild sich '
+     + 'widersprechen, hat dein Erleben recht.']],
+  krise: {titel:'Wenn es dringend ist',
+   text:'Wenn du daran denkst, dir etwas zu tun, oder gerade in Gefahr '
+     + 'bist, bin ich die falsche Adresse — nicht aus Unwilligkeit, '
+     + 'sondern weil es Stellen gibt, die das können und rund um die Uhr '
+     + 'da sind.',
+   stellen:[['Telefonseelsorge', '0800 111 0 111 · 0800 111 0 222 · '
+     + 'kostenfrei und anonym, Tag und Nacht'],
+    ['Ärztlicher Bereitschaftsdienst', '116 117'],
+    ['Notruf', '112']]}
+};
+
+/* ── Der Weg hinein, der nichts kostet ────────────────────────
+   Entwurf Abschnitt 3, Punkt 7. Das Werkzeug gibt es längst; es war
+   nur nie als Eingang kenntlich. */
+var S_TUER = {
+  titel: 'Ein Anfang, der nichts kostet',
+  text: 'Du kannst dein Bild hier ansehen, ohne mit mir zu sprechen und '
+    + 'ohne etwas anzugeben außer Geburtstag, Uhrzeit und Ort. Es bleibt '
+    + 'in deinem Browser. Das Werkzeug heißt Astro-Charlie, ich habe es '
+    + 'selbst gebaut, und es erklärt jeden Begriff, den es benutzt.',
+  wege: [['uebersicht.html', 'Dein Bild ansehen',
+          'Was bei dir angelegt ist, Feld für Feld'],
+         ['index.html', 'Was gerade los ist',
+          'Deine Woche, und was dein Bild gerade trifft'],
+         ['wissen.html', 'Nachlesen',
+          'Die Begriffe, ohne Vorwissen erklärt']]
+};
+
+/* ── Kontakt ───────────────────────────────────────────────────
+   Mandy am 24.11.: „reicht erst mal eine wie netta.mandy@gmail.com?"
+   Ja, ihre eigene Wahl für den Anfang. Kommt später eine Adresse für
+   Schwerkraft, wird nur diese eine Zeile getauscht.
+
+   Die Adresse steht an genau einer Stelle — hier. Wäre sie null,
+   zeigte die Seite an der Stelle eine sichtbare Lücke statt einer
+   erfundenen Adresse, und bau-start.py sagte es im Bau als Hinweis. */
+var S_KONTAKT = {
+  mail: 'netta.mandy@gmail.com',
+  zusatz: 'Einfach per Mail, ohne Formular und ohne Newsletter. '
+    + 'Gern auch auf Englisch.',
+  /* Eine leere Mail ist schwer anzufangen: darum eine kleine Vorlage,
+     zweisprachig wie die Bestellungen (4.12.). */
+  betreff: 'Anfrage / Inquiry',
+  vorlage: ['Hallo Mandy, / Hi Mandy,', '',
+            'Worum es geht / What it is about:', '', '',
+            'Was ich mir wünsche / What I am hoping for:',
+            '(ein Gespräch, eine Übersicht, erst mal eine Frage',
+            ' a conversation, an overview, just a question for now)', '', '',
+            'Liebe Grüße / Best wishes', ''],
+  lueckeTitel: 'Hier fehlt noch die Adresse',
+  luecke: 'Sobald die Mailadresse für Schwerkraft steht, kommt sie in '
+    + 'start-daten.js an eine Stelle (S_KONTAKT.mail) — und erscheint '
+    + 'dann hier und im Impressum.'
+};
+
+/* ── Der Ehrlichkeitsabschnitt ────────────────────────────────
+   REGELN.md: Was nicht belegbar ist, steht entweder nicht da oder mit
+   dem Hinweis, dass es nicht belegbar ist. Auf dieser Seite ist das
+   keine Fußnote, sondern Teil des Angebots. */
+var S_EHRLICH = {
+  titel: 'Woran du mich messen kannst',
+  punkte: [
+   'Die Fragen, die ich stelle, kommen teils aus der '
+   + 'Individualpsychologie — einer psychologischen Schule mit '
+   + 'Geschichte — und teils aus der astrologischen Überlieferung, die '
+   + 'keinen Wirksamkeitsnachweis hat. Ich sage dir in der Sitzung, was '
+   + 'woher kommt.',
+   'Genau rechnen lässt sich: Positionen, Häuser, exakte Tage. Das '
+   + 'ist Astronomie und nachprüfbar. Was diese Positionen bedeuten, ist '
+   + 'Deutung und nicht nachprüfbar.',
+   'Ich fange gerade an und arbeite mit meinen ersten Klient:innen. Das '
+   + 'sage ich dir, bevor du dich entscheidest, und nicht danach.']
+};
+
+/* ── Start: setzt den Inhalt aus start-daten.js in die Seite ──
+   Kein Rechnen, keine Profile, kein localStorage. Diese Seite ist die
+   einzige, die ohne Geburtsdaten vollständig funktioniert — wer hier
+   landet, hat noch nichts eingegeben und soll auch nichts müssen. */
+(function(){
+  'use strict';
+
+  function el(i){ return document.getElementById(i); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function setz(i, t){ var e=el(i); if(e) e.textContent=t; }
+  function html(i, t){ var e=el(i); if(e) e.innerHTML=t; }
+
+  /* ── Kopf ────────────────────────────────────────────────── */
+  setz('stwort', S_MARKE.wort + ' · ' + S_MARKE.zusatz);
+  setz('stfrage', S_MARKE.frage);
+  setz('stsatz', S_MARKE.satz);
+  setz('stspoiler', S_MARKE.spoiler);
+  setz('strolle', S_MARKE.rolle);
+  html('stso', S_MARKE.so.map(function(x){
+    return '<li><span class="st-so-n">' + esc(x[0]) + '</span><span>'
+      + esc(x[1]) + '</span></li>'; }).join(''));
+  setz('stfussmarke', S_MARKE.wort + ' — ' + S_MARKE.zusatz);
+
+  /* ── Für wen ─────────────────────────────────────────────── */
+  setz('stfwtitel', S_FUERWEN.titel);
+  setz('stfwsatz', S_FUERWEN.satz);
+  html('stfw', S_FUERWEN.punkte.map(function(p){
+    return '<div class="st-fw1"><b>' + esc(p[0]) + '</b>'
+      + '<span>' + esc(p[1]) + '</span></div>'; }).join(''));
+  setz('stfwnach', S_FUERWEN.nachsatz);
+
+  /* ── Die drei Linsen ─────────────────────────────────────── */
+  html('stlinsen', S_LINSEN.map(function(l){
+    return '<div class="st-li">'
+      + '<div class="st-li-f">' + esc(l.frage) + '</div>'
+      + '<div class="st-li-n">' + esc(l.n) + '</div>'
+      + '<p class="st-li-d">' + esc(l.d) + '</p></div>';
+  }).join(''));
+
+  /* ── Die Angebote ────────────────────────────────────────── */
+  /* ── Zum Bestellen ───────────────────────────────────────── */
+  setz('stbtitel', S_PRODUKTE.titel);
+  setz('stbsatz', S_PRODUKTE.satz);
+  function mailLink(p){
+    var zeilen = [];
+    (p.mail || S_PRODUKTE.mail).forEach(function(z){
+      if (z === '{zwei}') { if (p.zwei) zeilen = zeilen.concat(S_PRODUKTE.mailZwei); }
+      else if (z === '{ende}') zeilen = zeilen.concat(S_PRODUKTE.mailEnde);
+      else zeilen.push(z);
+    });
+    zeilen = zeilen.map(function(z){
+      return z.replace('{strich}', S_PRODUKTE.strich).replace('{n}', p.n)
+              .replace('{en}', p.en || p.n).replace('{preis}', p.preis); });
+    return 'mailto:' + S_KONTAKT.mail + '?subject='
+      + encodeURIComponent(S_PRODUKTE.betreff + p.n + ' / ' + (p.en || p.n))
+      + '&body=' + encodeURIComponent(zeilen.join('\n'));
+  }
+  html('stprod', S_PRODUKTE.liste.map(function(p, i){
+    return '<div class="st-p">'
+      + '<div class="st-p-kopf"><div class="st-p-n">' + esc(p.n) + '</div>'
+      + '<div class="st-p-preis">' + esc(p.preis) + '</div></div>'
+      + '<div class="st-p-kurz">' + esc(p.kurz) + '</div>'
+      + '<ul class="st-a-l">' + p.dabei.map(function(d){
+          return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>'
+      + (p.extra ? '<p class="st-p-extra">' + esc(p.extra) + '</p>' : '')
+      + '<a class="st-p-kn" href="' + esc(mailLink(p)) + '">'
+      + esc(S_PRODUKTE.knopf) + '</a></div>';
+  }).join(''));
+  html('stbablauf', S_PRODUKTE.ablauf.map(function(x){
+    return '<li><span class="st-so-n">' + esc(x[0]) + '</span><span>'
+      + esc(x[1]) + '</span></li>'; }).join(''));
+  setz('stbhinweis', S_PRODUKTE.hinweis);
+
+  html('stang', S_ANGEBOT.map(function(a){
+    return '<div class="st-a">'
+      + '<div class="st-a-n">' + esc(a.n) + '</div>'
+      + '<div class="st-a-art">' + esc(a.art) + '</div>'
+      + '<p class="st-a-f">' + esc(a.fuer) + '</p>'
+      + '<ul class="st-a-l">' + a.dabei.map(function(d){
+          return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>'
+      + '<p class="st-a-nicht">' + esc(a.nicht) + '</p></div>';
+  }).join(''));
+
+  /* ── Der Ablauf ──────────────────────────────────────────── */
+  setz('stabtitel', S_ABMACHEN.titel);
+  html('stschritte', S_ABMACHEN.schritte.map(function(s){
+    return '<li><div><div class="st-s-t">' + esc(s[0]) + '</div>'
+      + '<p class="st-s-d">' + esc(s[1]) + '</p></div></li>';
+  }).join(''));
+  setz('stabnach', S_ABMACHEN.nachsatz);
+
+  /* ── Die Tür, die nichts kostet ──────────────────────────── */
+  setz('sttuertitel', S_TUER.titel);
+  setz('sttuertext', S_TUER.text);
+  html('stwege', S_TUER.wege.map(function(w){
+    return '<a class="st-w" href="' + esc(w[0]) + '">'
+      + '<div class="st-w-t">' + esc(w[1]) + '</div>'
+      + '<div class="st-w-d">' + esc(w[2]) + '</div></a>';
+  }).join(''));
+
+  /* ── Wer ich bin ─────────────────────────────────────────── */
+  setz('stichtitel', S_ICH.titel);
+  function absaetze(l){ return l.map(function(p){
+    return '<p>' + esc(p) + '</p>'; }).join(''); }
+  html('stichtext', absaetze(S_ICH.text)
+    + '<ol class="st-wege-ich">' + S_ICH.wege.map(function(w){
+        return '<li><b>'
+          + esc(w.titel) + '</b><span>' + esc(w.text) + '</span></li>';
+      }).join('') + '</ol>'
+    + absaetze(S_ICH.schluss)
+    + '<blockquote class="st-zitat"><p>' + esc(S_ICH.zitat.text)
+    + '</p><cite>' + esc(S_ICH.zitat.quelle) + '</cite></blockquote>');
+
+  /* ── Was das hier nicht ist ──────────────────────────────── */
+  setz('stnichttitel', S_NICHT.titel);
+  setz('stnichtsub', S_NICHT.sub);
+  html('stnp', S_NICHT.punkte.map(function(p){
+    return '<div class="st-n1"><b>' + esc(p[0]) + '</b>'
+      + '<span>' + esc(p[1]) + '</span></div>';
+  }).join(''));
+  var k = S_NICHT.krise;
+  html('stkrise', '<b>' + esc(k.titel) + '</b>'
+    + '<p>' + esc(k.text) + '</p><dl>'
+    + k.stellen.map(function(s){
+        return '<dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd>';
+      }).join('') + '</dl>');
+
+  /* ── Kontakt ─────────────────────────────────────────────────
+     Solange keine Adresse eingetragen ist, steht hier eine sichtbare
+     Lücke. Keine erfundene Adresse, kein Formular ins Nichts. */
+  if(S_KONTAKT.mail){
+    var kontaktLink = 'mailto:' + S_KONTAKT.mail
+      + (S_KONTAKT.vorlage ? '?subject=' + encodeURIComponent(S_KONTAKT.betreff)
+        + '&body=' + encodeURIComponent(S_KONTAKT.vorlage.join('\n')) : '');
+    html('stkbox', '<div class="st-k"><a class="st-k-a" href="'
+      + esc(kontaktLink) + '">' + esc(S_KONTAKT.mail) + '</a>'
+      + '<p class="st-k-z">' + esc(S_KONTAKT.zusatz) + '</p></div>');
+  } else {
+    html('stkbox', '<div class="st-luecke"><b>'
+      + esc(S_KONTAKT.lueckeTitel) + '</b><p>'
+      + esc(S_KONTAKT.luecke) + '</p></div>');
+  }
+
+  /* ── Ehrlichkeit ─────────────────────────────────────────── */
+  setz('stehrtitel', S_EHRLICH.titel);
+  html('stehr', '<ul class="st-ehr-l">' + S_EHRLICH.punkte.map(function(p){
+    return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>');
+
+
+  /* ── Menü fürs Telefon (2.12.) ───────────────────────────────
+     Ein Knopf öffnet die Fläche, jeder Link darin schließt sie wieder.
+     Escape schließt auch. Solange sie offen ist, scrollt die Seite
+     dahinter nicht. */
+  var knopf = el('stburger'), menue = el('stmenue');
+  function menueZu(){
+    if(!menue || menue.hidden) return;
+    menue.hidden = true; knopf.setAttribute('aria-expanded','false');
+    document.body.classList.remove('st-offen');
+  }
+  function menueAuf(){
+    menue.hidden = false; knopf.setAttribute('aria-expanded','true');
+    document.body.classList.add('st-offen');
+    var erster = menue.querySelector('a'); if(erster) erster.focus();
+  }
+  if(knopf && menue){
+    knopf.addEventListener('click', function(){
+      if(menue.hidden) menueAuf(); else menueZu(); });
+    menue.addEventListener('click', function(e){
+      if(e.target.closest('a') || e.target === menue) menueZu(); });
+    /* Zurück aus dem Verlauf: das Menü ist dann zu. */
+    window.addEventListener('pageshow', menueZu);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ menueZu(); knopf.focus(); } });
+  }
+
+  /* Die Leiste bekommt einen Schatten, sobald die Seite läuft. */
+  var leiste = el('stleiste');
+  function schatten(){ if(leiste) leiste.classList.toggle('st-gerollt', window.scrollY > 8); }
+  window.addEventListener('scroll', schatten, {passive:true}); schatten();
+
+  /* ── Karussells: auf dem Telefon nebeneinander zum Wischen ────
+     Die Punkte darunter zeigen, wo man ist, und springen per Tipp. */
+  [].forEach.call(document.querySelectorAll('.st-kar'), function(k){
+    var n = k.children.length; if(n < 2) return;
+    var p = document.createElement('div'); p.className = 'st-punkte';
+    p.setAttribute('aria-hidden','true');
+    for(var i=0;i<n;i++){ var b=document.createElement('span'); p.appendChild(b); }
+    k.parentNode.insertBefore(p, k.nextSibling);
+    function jetzt(){
+      var x = k.scrollLeft, best = 0, d = 1e9;
+      for(var i=0;i<n;i++){ var dd=Math.abs(k.children[i].offsetLeft - k.offsetLeft - x);
+        if(dd<d){d=dd;best=i;} }
+      if(k.scrollLeft + k.clientWidth >= k.scrollWidth - 4) best = n-1;
+      for(var j=0;j<n;j++) p.children[j].classList.toggle('an', j===best);
+    }
+    [].forEach.call(p.children, function(b,i){ b.addEventListener('click', function(){
+      k.scrollTo({left:k.children[i].offsetLeft - k.offsetLeft, behavior:'smooth'}); }); });
+    k.addEventListener('scroll', jetzt, {passive:true}); jetzt();
+  });
+
+})();
+
+</script>
+</body></html>

@@ -61,12 +61,14 @@ SEITEN = [  # Datei, Körper, Name im Menü, Kurzname in der Leiste
     ('start.html', 'start-koerper.html', 'Start', 'Start'),
     ('schwerkraft-angebote.html', 'sk-angebote-koerper.html', 'Angebote', 'Angebote'),
     ('schwerkraft-arbeit.html', 'sk-arbeit-koerper.html', 'So arbeite ich', 'So arbeite ich'),
+    ('schwerkraft-bindung.html', 'sk-bindung-koerper.html', 'Nähe und Bindung', 'Bindung'),
     ('schwerkraft-ich.html', 'sk-ich-koerper.html', 'Über mich', 'Über mich'),
     ('schwerkraft-kontakt.html', 'sk-kontakt-koerper.html', 'Kontakt', 'Kontakt'),
 ]
 TITEL = {'start.html': 'Schwerkraft &middot; Coaching mit Mandy Netta',
          'schwerkraft-angebote.html': 'Angebote &middot; Schwerkraft',
          'schwerkraft-arbeit.html': 'So arbeite ich &middot; Schwerkraft',
+         'schwerkraft-bindung.html': 'N&auml;he und Bindung &middot; Schwerkraft',
          'schwerkraft-ich.html': '&Uuml;ber mich &middot; Schwerkraft',
          'schwerkraft-kontakt.html': 'Kontakt &middot; Schwerkraft'}
 koerper_je = {d: werkzeug(lies(hier / k)) for d, k, _, _ in SEITEN}
@@ -179,7 +181,8 @@ if fehlt:
     fehler.append('Skript füllt IDs, die es nicht gibt: ' + ', '.join(sorted(fehlt)))
 leer = ids - gesucht - {'stbestellen', 'stfuerwen', 'stmethode', 'stangebot', 'stabmachen', 'sttuer',
                         'stich', 'stnicht', 'stkontakt', 'stehrlich',
-                        'stleiste', 'stburger', 'stmenue', 'stwohin', 'inhalt'}
+                        'stleiste', 'stburger', 'stmenue', 'stwohin', 'inhalt',
+                        'skbstile', 'skbtanz', 'skbchart', 'skbschatten', 'skbarbeit', 'skbs'}
 if leer:
     hinweise.append('IDs ohne Inhalt: ' + ', '.join(sorted(leer)))
 

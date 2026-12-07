@@ -715,6 +715,46 @@ body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
 .st-k-a::after{content:" →";color:var(--sk-kupfer,#F05A28);}
 .st-k-a:hover{background:#FBEACB;color:var(--sk-kobalt,#1F4FD8);}
 .st-k-z{position:relative;z-index:1;color:#E3EAFB;}
+
+/* ═══ 7.12.: Nähe und Bindung ═══════════════════════════════ */
+body.sk-schwerkraft-bindung{--akz:#1B1B1B;--akz-text:#fff;--akz-hell:#E7E1D6;}
+.sk-tuer.sk-tinte{--t-bg:#E7E1D6;--t-akz:#1B1B1B;--t-text:#fff;}
+@media(min-width:700px){.sk-tueren .sk-tuer:last-child{grid-column:1 / -1;}}
+.sk-bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.sk-b{background:#fff;border-radius:24px;padding:20px 20px 22px;border-top:8px solid var(--b);
+  font-size:15.5px;line-height:1.55;}
+.sk-b b{display:block;font-family:var(--serif);font-size:23px;font-weight:600;margin-bottom:6px;}
+.sk-b-i{display:block;font-style:italic;color:var(--text,#1B1B1B);margin-bottom:8px;}
+.sk-b-petrol{--b:#11897C}.sk-b-senf{--b:#F2B33D}.sk-b-kobalt{--b:#1F4FD8}.sk-b-orange{--b:#F05A28}
+.sk-kreis{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:k;}
+.sk-kreis li{counter-increment:k;display:grid;grid-template-columns:44px 140px 1fr;gap:14px;align-items:center;
+  background:var(--bg,#F6F1E7);border-radius:20px;padding:14px 18px;font-size:15.5px;}
+.sk-kreis li::before{content:counter(k);width:40px;height:40px;border-radius:50%;background:#1B1B1B;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:600;}
+.sk-kreis li span{font-family:var(--serif);font-weight:600;font-size:19px;}
+.sk-kreis li:nth-child(2)::before,.sk-kreis li:nth-child(4)::before{background:#1F4FD8;}
+.sk-kreis li:nth-child(3)::before{background:#F2B33D;color:#1B1B1B;}
+.sk-kreis li:nth-child(5)::before{background:#F05A28;}
+.sk-vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.sk-vier div{background:#fff;border-radius:20px;padding:18px;font-size:15px;line-height:1.5;}
+.sk-vier b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:4px;}
+.sk-fragen{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.sk-fragen li{background:#1B1B1B;color:#F6F1E7;border-radius:20px;padding:18px 20px 18px 54px;position:relative;
+  font-family:var(--serif);font-size:19px;line-height:1.35;}
+.sk-fragen li::before{content:"?";position:absolute;left:18px;top:16px;width:24px;height:24px;border-radius:50%;
+  background:#F2B33D;color:#1B1B1B;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;}
+.sk-ablauf{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:a;}
+.sk-ablauf li{counter-increment:a;background:#fff;border-radius:20px;padding:16px 18px 16px 66px;position:relative;font-size:15.5px;line-height:1.5;}
+.sk-ablauf li::before{content:counter(a);position:absolute;left:18px;top:15px;width:34px;height:34px;border-radius:50%;
+  background:var(--sk-kupfer,#F05A28);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;}
+.sk-ablauf li b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:2px;}
+@media(max-width:899px){.sk-vier{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:699px){
+  .sk-kreis li{grid-template-columns:40px 1fr;gap:4px 12px;padding:13px 15px;}
+  .sk-kreis li::before{grid-row:1 / span 2;}
+  .sk-vier{grid-template-columns:1fr;}
+  .sk-fragen li{font-size:17px;}
+}
 </style>
 </head><body class="sk-start">
 <a class="sk-sprung" href="#inhalt">Zum Inhalt springen</a>
@@ -726,6 +766,7 @@ body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
 <nav class="st-nav" aria-label="Seiten">
   <a href="schwerkraft-angebote.html">Angebote</a>
   <a href="schwerkraft-arbeit.html">So arbeite ich</a>
+  <a href="schwerkraft-bindung.html">Bindung</a>
   <a href="schwerkraft-ich.html">&Uuml;ber mich</a>
   <a href="schwerkraft-kontakt.html">Kontakt</a>
 </nav>
@@ -739,8 +780,9 @@ body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
       <li><a href="start.html" aria-current="page"><span>00</span>Start</a></li>
       <li><a href="schwerkraft-angebote.html"><span>01</span>Angebote</a></li>
       <li><a href="schwerkraft-arbeit.html"><span>02</span>So arbeite ich</a></li>
-      <li><a href="schwerkraft-ich.html"><span>03</span>&Uuml;ber mich</a></li>
-      <li><a href="schwerkraft-kontakt.html"><span>04</span>Kontakt</a></li>
+      <li><a href="schwerkraft-bindung.html"><span>03</span>N&auml;he und Bindung</a></li>
+      <li><a href="schwerkraft-ich.html"><span>04</span>&Uuml;ber mich</a></li>
+      <li><a href="schwerkraft-kontakt.html"><span>05</span>Kontakt</a></li>
     </ol>
     <a class="st-menue-kn" href="schwerkraft-angebote.html">Zu den Angeboten</a>
   </div>
@@ -789,13 +831,14 @@ body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
   <div class="st-ue">
     <div class="st-ue-k">Was du hier findest</div>
     <h2 class="st-h2">Wo willst du hin?</h2>
-    <p class="st-sub">Vier Seiten, jede mit genau einem Thema. Du musst nichts der Reihe nach lesen.</p>
+    <p class="st-sub">F&uuml;nf Seiten, jede mit genau einem Thema. Du musst nichts der Reihe nach lesen.</p>
   </div>
   <div class="sk-tueren">
     <a class="sk-tuer sk-orange" href="schwerkraft-angebote.html"><span class="sk-tuer-n">01</span><b>Angebote</b><span>Was du bestellen kannst, was es mit Gespr&auml;ch gibt, und was es kostet</span></a>
     <a class="sk-tuer sk-petrol" href="schwerkraft-arbeit.html"><span class="sk-tuer-n">02</span><b>So arbeite ich</b><span>F&uuml;r wen das ist, wie eine Sitzung aufgebaut ist, und was das hier nicht ist</span></a>
-    <a class="sk-tuer sk-senf" href="schwerkraft-ich.html"><span class="sk-tuer-n">03</span><b>&Uuml;ber mich</b><span>Wer hinter Schwerkraft steht und warum ich das mache</span></a>
-    <a class="sk-tuer sk-kobalt" href="schwerkraft-kontakt.html"><span class="sk-tuer-n">04</span><b>Kontakt</b><span>Zwei S&auml;tze per Mail reichen f&uuml;r den Anfang</span></a>
+    <a class="sk-tuer sk-tinte" href="schwerkraft-bindung.html"><span class="sk-tuer-n">03</span><b>N&auml;he und Bindung</b><span>Bindungsstile, der Tanz zwischen &auml;ngstlich und vermeidend, und was dein Chart dazu sagt</span></a>
+    <a class="sk-tuer sk-senf" href="schwerkraft-ich.html"><span class="sk-tuer-n">04</span><b>&Uuml;ber mich</b><span>Wer hinter Schwerkraft steht und warum ich das mache</span></a>
+    <a class="sk-tuer sk-kobalt" href="schwerkraft-kontakt.html"><span class="sk-tuer-n">05</span><b>Kontakt</b><span>Zwei S&auml;tze per Mail reichen f&uuml;r den Anfang</span></a>
   </div>
 </section>
 
@@ -805,7 +848,7 @@ body.sk-schwerkraft-kontakt{--akz:var(--sk-kobalt,#1F4FD8);--akz-hell:#DCE6FB;}
 
 <footer class="st-fuss"><div class="st-wrap">
   <div class="st-fuss-m" id="stfussmarke"></div>
-  <p class="sk-fuss-l"><a href="start.html">Start</a> &middot; <a href="schwerkraft-angebote.html">Angebote</a> &middot; <a href="schwerkraft-arbeit.html">So arbeite ich</a> &middot; <a href="schwerkraft-ich.html">&Uuml;ber mich</a> &middot; <a href="schwerkraft-kontakt.html">Kontakt</a></p>
+  <p class="sk-fuss-l"><a href="start.html">Start</a> &middot; <a href="schwerkraft-angebote.html">Angebote</a> &middot; <a href="schwerkraft-arbeit.html">So arbeite ich</a> &middot; <a href="schwerkraft-bindung.html">N&auml;he und Bindung</a> &middot; <a href="schwerkraft-ich.html">&Uuml;ber mich</a> &middot; <a href="schwerkraft-kontakt.html">Kontakt</a></p>
 
 </div></footer>
 <script>
