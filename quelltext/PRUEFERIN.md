@@ -1062,3 +1062,193 @@ im gezeichneten Text einer Seite und bricht ab, sobald „lautester",
 zeigt — gegen feste Beispiele gehalten und über mehrere Geburtsbilder
 gerechnet, weil er beim zweiten Profil heute zufällig nicht vorkam
 (`REGELN.md` Abschnitt 6e).
+
+---
+
+### 2026-12-04 · Die Begleitete
+
+Siebter Durchgang. Zuletzt war die Suchende dran, also die Nächste aus
+`PRODUKT.md` Abschnitt 2: ein Mensch vor, nach oder während einer
+Therapie, der hier zwischen den Sitzungen Worte sucht — nicht Ersatz.
+Zusätzlich gemessen an den Grenzen aus Abschnitt 5.
+
+**Zur Lage dieses Durchgangs:** `astro-charlie-333.github.io` war aus der
+Umgebung dieses Durchgangs zum siebten Mal nicht erreichbar — der
+Netzübergang hat die Adresse abgelehnt (403 auf CONNECT, als
+Richtlinienablehnung vermerkt). Nicht umgangen. Geprüft wurde deshalb
+wieder der ausgelieferte Stand aus `main` (`6298658`, 03.12.), lokal
+ausgeliefert und im Browser durchgegangen — dieselben Dateien, die GitHub
+Pages ausliefert, aber nicht die Adresse selbst. Kein Quelltext gelesen,
+nur der Bildschirm. Wer die Befunde nachstellt, nutzt die echte Adresse;
+weicht sie vom Stand aus `main` ab, gilt sie.
+
+Zwei Profile, beide erfunden: Lina (17.05.1993, 09:25, Hannover) für den
+Durchgang, Marit (02.11.1990, 19:40, Rostock) zum Gegenprüfen jedes
+Befunds an einem zweiten Geburtsbild. Beide Breiten (390 und 1440), Stufe
+„Neu" von Hand gesetzt, **bevor** die erste Seite geladen wurde
+(`ac_niveau` steht auf `0`).
+
+Weg durch die Seite: `index.html` → `bereiche.html` (Gesundheit) →
+`wissen.html` → `raeume.html` → die zwölf Themenräume. Das ist der Weg,
+den dieser Mensch nimmt: Er sucht nicht „was ist heute", sondern den Ort
+für die eine Sache, mit der er ohnehin beschäftigt ist.
+
+**Was ausdrücklich kein Befund ist,** weil es schon steht: die
+Stufe-0-Fachsprache in den zwölf Räumen (06.11., gemeldet und bis heute
+ohne Aufgabe — gilt unverändert, „Dein Mars in Löwe, 2. Haus (9° Löwe
+38')" steht auf Stufe „Neu" offen da), der Leerzustand von „Jetzt"
+(Aufgabe 18), der Auslieferzustand „Mittel" (23.10.), der fehlende
+Abschnitt „Was das taugt — und was nicht" auf `index.html` (Aufgabe 17),
+die Planetennamen in den Überschriften von „Jetzt" (Aufgabe 106) und der
+Begrüßungssatz (Aufgabe 107). Der Knopf „Tiefgang zu allen gewählten
+Bereichen" auf `bereiche.html` ist ebenfalls kein Befund: Er liegt in
+einem Vorfahren mit `display:none` und ist für eine Besucherin nicht
+sichtbar — kein vorgetäuschtes Freischalten nach `PRODUKT.md`
+Abschnitt 4.
+
+**Und eins, das gut ist und genannt gehört:** Der Befund vom 30.10. ist
+eingelöst. Im Bereich Gesundheit auf `bereiche.html` steht heute offen,
+ohne Aufklappen: „Was dieser Bereich über dich nicht weiß: Hier wird
+nichts über deinen Körper festgestellt, und nichts hier ersetzt eine
+Behandlung. Bei allem Körperlichen gehört eine Fachperson gefragt, die
+dich untersuchen kann — diese Seite kann das nicht und soll es nicht."
+Genau so muss es aussehen. Deshalb fällt der erste Befund unten so auf:
+Dieselbe Seite kann es, und zwölf andere tun es nicht.
+
+---
+
+### Die zwölf Themenräume · alle 81 Grenzsätze liegen in der Klappe, die „Für die Arbeit mit anderen" heißt
+
+**Rolle:** Die Begleitete, Telefon (390) und Rechner (1440), Stufe „Neu",
+von Hand gesetzt, bevor die erste Seite geladen wurde.
+**Gesehen:** Die zwölf Räume haben zusammen 81 Facetten. Jede Facette
+trägt genau eine Klappe mit dem Titel „Für die Arbeit mit anderen —
+Gesprächsleitfaden", alle 81 werden zugeklappt ausgeliefert, und in allen
+81 steht am Ende ein Grenz- oder Verweissatz. Im **sichtbaren** Text der
+zwölf Räume kommt dagegen keines der Wörter „Fachperson", „Behandlung",
+„Therapeutin", „Ärztin", „ärztlich", „medizinisch" oder „Diagnose" auch
+nur einmal vor — nachgezählt über alle zwölf Seiten, beide Breiten, beide
+Profile. Einzige Ausnahme ist die Fußzeile von
+`raum-anders-verdrahtet.html` („keine Therapie und keine Diagnostik").
+Was in den Klappen liegt, ist gut geschrieben und steht an der richtigen
+Sache — nur nicht vor der richtigen Person:
+
+* `raum-koerper.html`, Facette 6 „Auf den Körper hören": „Ein Chart
+  ersetzt keine Untersuchung, und bei Beschwerden gehört immer die Ärztin
+  gefragt." Facette 5: „Bei anhaltenden Symptomen gehört das zur Ärztin —
+  immer, ohne Ausnahme." Facette 3: „Anhaltende Schlafstörungen sind
+  medizinisch, nicht astrologisch."
+* `raum-versorgung.html`, Facette 2 „Essen und Versorgung": „Hier keine
+  Mengen, Zeiten, Kalorien oder Pläne — niemals. … Wenn jemand von
+  Kontrolle, Gewicht, Schuld oder Verzicht spricht, ist das Coaching
+  sofort zu Ende und gehört an eine Fachperson."
+* `raum-sicherheit.html`, Facette 7 „Im Körper sein": „Freundlich
+  benennen und an eine Therapeutin verweisen — das ist behandelbar und
+  lohnt sich." Facette 10: „Wenn die Person von sich aus von belastenden
+  Erfahrungen erzählt: zuhören, würdigen, und an eine Therapeutin
+  verweisen."
+* `raum-selbstwert.html` und `raum-herkunft.html`, je eine Facette: „Wenn
+  Gewalt, Vernachlässigung oder anhaltende Scham auftauchen: benennen,
+  würdigen, und an eine Therapeutin verweisen."
+
+Dazu die Lage: Bei den lauten Facetten, die offen ausgeliefert werden,
+ist der Leitfaden einen Tipp entfernt; bei den leisen liegt er in einer
+zweiten Klappe darin, also zwei Tipps. Auf `raum-koerper.html` am Telefon
+(5.305 Pixel hoch) steht in der Fußzeile bei 5.132 Pixeln das Einzige,
+was offen dasteht: „Selbstarbeit und Coaching — keine Therapie."
+**Gestolpert:** Jeder Satz, der für mich geschrieben ist, redet über mich
+in der dritten Person und steht hinter einer Überschrift, die sagt, dass
+es um jemand anderen geht.
+**Was es kostet:** Das Teuerste, was die Seite falsch machen kann, und
+dieselbe Fehlerklasse wie am 30.10. — nur nicht auf einer Seite, sondern
+auf zwölf, und nicht in einem Klappabschnitt je Seite, sondern in 81. Ich
+bin allein hier. Ich lese in „Auf den Körper hören", dass ich Signale
+überhöre, bekomme eine Übung dazu, und der Satz, der mir sagt, dass
+Beschwerden zur Ärztin gehören, liegt zwei Tipps tiefer unter einer
+Überschrift, die mir sagt, er sei nicht für mich. Dasselbe im Raum
+Versorgung: Der Raum heißt „Warum kriege ich das Einfache nicht hin?",
+führt Essen, Trinken und Schlaf, und die Zeile, die „Kontrolle, Gewicht,
+Schuld oder Verzicht" als Punkt benennt, an dem Coaching aufhört, sieht
+nur eine Coachin. `PRODUKT.md` Abschnitt 5 verlangt, dass **dabeisteht**,
+dass ein Mensch gefragt gehört — „dabei", nicht eine Klappe tiefer und
+nicht in der dritten Person. `REGELN.md` Abschnitt 1 klappt die Sicht der
+Coachin zu, und das ist richtig; die Grenze ist nichts, was der Coachin
+gehört. Aufgabe 40 will genau das vereinheitlichen, nennt aber den
+Monatsbericht und die Ich-Seite — die zwölf Räume stehen dort nicht, und
+sie sind die Seiten, auf denen dieser Mensch landet.
+**Vorschlag:** Je Facette wird der Leitfaden geteilt. Der Grenzsatz
+wandert aus der Klappe heraus und unter die Übung, in der Anrede der
+Seite („Wenn du länger nicht schläfst, gehört das zur Ärztin und nicht in
+diesen Raum"); die Gesprächsfragen bleiben zugeklappt. Geprüft wird die
+Klasse und nicht der Fall, nach der goldenen Regel aus `REGELN.md`
+Abschnitt 5: Die Prüfung aus Aufgabe 40 misst am gezeichneten Ergebnis,
+ob ein Satz mit Verweis auf Behandlung, Fachperson oder Ärztin innerhalb
+eines `details` steht, und bricht dann ab — für alle rechnenden Seiten,
+die zwölf Räume eingeschlossen. Dazu gegen feste Beispiele gehalten
+(`REGELN.md` Abschnitt 6e), weil die Sätze je Facette verschieden sind:
+eine Prüfung, die nur „Fachperson" sucht, geht an „gehört ärztlich
+abgeklärt" vorbei.
+
+---
+
+### Die zwölf Themenräume und `raeume.html` · die Rechnung sagt mir, wo mein Thema **nicht** liegt — gegen das, womit ich gekommen bin
+
+**Rolle:** Die Begleitete, Telefon (390) und Rechner (1440), Stufe „Neu".
+**Gesehen:** In elf von zwölf Räumen steht über den Facetten derselbe
+gebaute Satz, bei beiden Profilen und beiden Breiten, offen und ohne
+Aufklappen: „Dagegen ist *X* bei dir auffällig ruhig. **Das ist selbst
+eine Aussage: Dort liegt dein Thema nicht, auch wenn du dort zuerst
+gesucht hättest.**" Auf `raum-koerper.html` steht für *X* „Auf den Körper
+hören" (Gewicht 7 von 100), auf `raum-alltag.html` „Wenn es zu viel wird",
+auf `raum-anders-verdrahtet.html` „Was dich überlastet", auf
+`raum-sicherheit.html` (zweites Profil) „Kontrolle und Loslassen". Eine
+Ebene höher, auf `raeume.html`, steht derselbe Gedanke als Einladung:
+„dein Chart entscheidet, welche davon bei dir laut sind und **welche du
+getrost liegen lassen kannst**" — und die unteren Karten tragen „eher
+leise bei dir". Beim ersten Profil sind das „Alltag" und „Versorgung"
+(Essen, Trinken, Papierkram, Haushalt, Schlaf). Dass der Satz nur am Rang
+hängt und nicht an Wissen über mich, sieht man am zweiten Profil:
+`raum-alltag.html` nennt dort „Struktur, die hält" als die Facette, in
+der mein Thema *nicht* liegt — beim ersten Profil ist genau diese Facette
+die lauteste. In keinem der zwölf Räume gibt es einen Abschnitt „Was das
+taugt — und was nicht", und das Wort „Vorrang" kommt auf keiner der
+zwölf Seiten vor.
+**Gestolpert:** Ich bin mit einer Sache gekommen, an der ich seit Monaten
+arbeite, und die Seite sagt mir im ersten Drittel, dass sie dort nicht
+liegt — und zwar ausdrücklich gegen meine eigene Vermutung.
+**Was es kostet:** Zwei Wege, beide teuer, und beide schlagen auf das,
+weshalb ich überhaupt hier bin. Entweder ich glaube es — dann lasse ich
+den Raum zu, den ich aufgemacht hatte, und nehme in die nächste Sitzung
+mit, dass es dort nicht sitzt, weil eine Rechnung das gesagt hat. Oder
+ich merke, dass es nur die Reihenfolge einer Gewichtung ist, und dann
+weiß ich für den ganzen Rest der Seite nicht mehr, was von der Sortierung
+zu halten ist. `PRODUKT.md` Abschnitt 5 ist dazu wörtlich: „Die Plattform
+beschreibt Muster, sie **stellt nichts fest**." Hier wird festgestellt,
+und zwar das Gegenteil von dem, was die Besucherin selbst mitgebracht
+hat. Dass eine Facette wenig Gewicht bekommt, heißt, dass wenige Faktoren
+darauf gezeigt haben — nicht, dass dort nichts ist. `REGELN.md`
+Abschnitt 6f sagt dasselbe für die andere Richtung („der deutlichste gibt
+es je Bezug genau einmal"); hier ist es der umgekehrte Superlativ, und er
+trägt mehr Behauptung als der normale, weil er etwas ausschließt. Und es
+fällt niemandem auf, weil der Satz, der es einfangen würde, auf diesen
+zwölf Seiten fehlt: `bereiche.html` hat für genau diesen Fall eine
+Antwort — „Was, wenn ein Bereich still ist und sich trotzdem alles dreht?
+— Dann stimmt dein Erleben und nicht die Seite. Deine Lage hat immer
+Vorrang." Die Räume haben sie nicht, und sie sagen das Gegenteil.
+**Vorschlag:** Der Satz beschreibt die Rechnung, statt über mich zu
+entscheiden: „Hier haben wenige Stellen deines Bildes angeschlagen. Das
+heißt nicht, dass dort nichts ist — nur, dass die Rechnung dazu wenig
+sagt. Wenn du deswegen gekommen bist, fang trotzdem dort an." Auf
+`raeume.html` fällt „welche du getrost liegen lassen kannst" weg; die
+Sortierung darf bleiben, die Empfehlung zum Weglassen nicht. Dazu bekommt
+jeder Raum den Abschnitt „Was das taugt — und was nicht", den `REGELN.md`
+Abschnitt 4 für jede rechnende Seite verlangt, mit der Antwort aus
+`bereiche.html` darin. Geprüft wird die Klasse: Der Bau eines Raums
+bricht ab, sobald im gezeichneten Text ein Satz steht, der einem Thema,
+einer Facette oder einem Bereich etwas abspricht („liegt nicht",
+„getrost liegen lassen", „dort ist nichts"), und ebenso, wenn der
+Abschnitt „Was das taugt — und was nicht" fehlt — gegen feste Beispiele
+gehalten (`REGELN.md` Abschnitt 6e), weil dieser Satz nur erscheint, wenn
+eine Facette weit genug abfällt: Beim Raum Zugehörigkeit kam er heute bei
+beiden Profilen nicht vor, und eine Prüfung, die dort grün ist, hat
+nichts geprüft.

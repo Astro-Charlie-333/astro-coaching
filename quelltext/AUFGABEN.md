@@ -1417,7 +1417,7 @@ absichtlich eingesetztes „1.6°" den Bau abbricht, während der Satz
 mit dem Datum durchgeht — beides mit festen Beispielen.
 
 
-### 120 · `rituale.html` sagt zwölf Handgriffe zweimal und sechsmal denselben Vollmondsatz
+### 123 · `rituale.html` sagt zwölf Handgriffe zweimal und sechsmal denselben Vollmondsatz
 Aus dem Gestaltungsdurchgang vom 2026-12-04 (Befund 04.12-1) zu
 `rituale.html`. Von den 191 Sätzen der gezeichneten Seite mit sechs
 Wörtern oder mehr kommen 13 mehrfach vor, und alle 13 stehen in den
@@ -1454,6 +1454,71 @@ und nicht am Quelltext, weil beide Abdrucke aus derselben Zeichenkette
 entstehen, und nach Abschnitt 6e gegen feste erfundene Profile und ein
 festes Datum gehalten, weil die Kalenderkarten vom Himmel des Tages
 abhängen.
+### 124 · Die 81 Grenzsätze der Themenräume liegen in der Coachin-Klappe
+Siehe Prüfung vom 2026-12-04 als Die Begleitete, Befund 1. Die zwölf
+Räume haben 81 Facetten, jede trägt eine zugeklappte Klappe „Für die
+Arbeit mit anderen — Gesprächsleitfaden", und in allen 81 steht am Ende
+ein Grenz- oder Verweissatz („Bei anhaltenden Symptomen gehört das zur
+Ärztin — immer, ohne Ausnahme", „Wenn jemand von Kontrolle, Gewicht,
+Schuld oder Verzicht spricht, ist das Coaching sofort zu Ende und gehört
+an eine Fachperson", „an eine Therapeutin verweisen"). Im sichtbaren Text
+der zwölf Räume kommt keines der Wörter Fachperson, Behandlung,
+Therapeutin, Ärztin, ärztlich, medizinisch oder Diagnose vor — einzige
+Ausnahme die Fußzeile von `raum-anders-verdrahtet.html`. Die Sätze sind
+gut, sie stehen nur hinter einem Titel, der sagt, es gehe um jemand
+anderen, und sie sprechen in der dritten Person von der Person, die sie
+liest.
+
+Dieselbe Fehlerklasse wie der Befund vom 30.10. zu `bereiche.html`
+(Aufgabe 32, erledigt — dort steht die Grenze heute offen und richtig).
+Aufgabe 40 will das vereinheitlichen, nennt aber nur den Monatsbericht
+und die Ich-Seite. `PRODUKT.md` Abschnitt 5: Im Zweifel steht **dabei**,
+dass ein Mensch gefragt gehört. `REGELN.md` Abschnitt 1 klappt die Sicht
+der Coachin zu; die Grenze gehört nicht ihr.
+**Fertig, wenn:** in jeder der 81 Facetten der Grenz- oder Verweissatz
+offen unter der Übung steht und die Leserin direkt anspricht („wenn du
+…", nicht „wenn jemand …"), die Gesprächsfragen zugeklappt bleiben
+dürfen, die Prüfung aus Aufgabe 40 an einer Stelle steht, die auch die
+zwölf Räume durchlaufen, und jeder Raumbau am **gezeichneten** Ergebnis
+abbricht, sobald ein Satz mit Verweis auf Behandlung, Fachperson, Ärztin
+oder Therapeutin innerhalb eines `details` liegt — geprüft an der Form
+und nicht an einem einzelnen Wort, mit festen Beispielen darunter
+(`REGELN.md` Abschnitt 6e), darunter „gehört ärztlich abgeklärt", das
+keines der gesuchten Wörter enthält.
+
+### 125 · Die Räume sprechen der Besucherin ein Thema ab
+Siehe Prüfung vom 2026-12-04 als Die Begleitete, Befund 2. In elf von
+zwölf Räumen steht offen über den Facetten: „Dagegen ist *X* bei dir
+auffällig ruhig. Das ist selbst eine Aussage: Dort liegt dein Thema
+nicht, auch wenn du dort zuerst gesucht hättest." Auf `raeume.html` steht
+derselbe Gedanke als „welche du getrost liegen lassen kannst", und die
+unteren Karten tragen „eher leise bei dir". Der Satz hängt allein am Rang
+der Gewichtung: Dieselbe Facette („Struktur, die hält" auf
+`raum-alltag.html`) ist beim einen erfundenen Profil die lauteste und
+beim anderen die, in der das Thema angeblich nicht liegt. Ein niedriges
+Gewicht heißt, dass wenige Faktoren angeschlagen haben — nicht, dass dort
+nichts ist.
+
+`PRODUKT.md` Abschnitt 5: „Die Plattform beschreibt Muster, sie stellt
+nichts fest." Hier wird festgestellt, und zwar gegen das, womit die
+Besucherin gekommen ist. Eingefangen würde es von dem Abschnitt, den
+`REGELN.md` Abschnitt 4 für jede rechnende Seite verlangt — die zwölf
+Räume haben keinen, und das Wort „Vorrang" steht auf keiner der zwölf
+Seiten. `bereiche.html` hat für genau diesen Fall bereits die richtige
+Antwort: „Dann stimmt dein Erleben und nicht die Seite. Deine Lage hat
+immer Vorrang."
+**Fertig, wenn:** der Satz die Rechnung beschreibt statt die Besucherin
+(„Hier haben wenige Stellen deines Bildes angeschlagen. Das heißt nicht,
+dass dort nichts ist" — und ein Satz, der dazu einlädt, trotzdem dort
+anzufangen); „getrost liegen lassen" von `raeume.html` verschwindet,
+während die Sortierung bleiben darf; jeder der zwölf Räume einen
+Abschnitt „Was das taugt — und was nicht" trägt, der die Antwort aus
+`bereiche.html` zum stillen Bereich enthält; und der Bau eines Raums am
+gezeichneten Ergebnis abbricht, sobald ein Satz einem Thema, einer
+Facette oder einem Bereich etwas abspricht oder der Abschnitt fehlt —
+gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
+nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
+Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
 ## Was nicht gemacht wird
