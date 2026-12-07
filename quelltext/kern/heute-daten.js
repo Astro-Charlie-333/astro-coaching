@@ -146,6 +146,14 @@ var H_EREIGNIS = {
            'Nicht sofort, aber merklich.',
   txRueck:'{bereich}: hier wird es für eine Weile mühsamer. Nichts Neues anfangen, '+
           'was dort ohnehin hängt — überarbeiten ja.',
+  /* Zweite Drehung im selben Bereich und in dieselbe Richtung (am
+     2026-12-07: Saturn am 11. und Neptun am 13.12., beide direkt, beide
+     im selben Haus) — dann sagt die zweite Karte, dass es dazukommt,
+     statt den Satz der ersten zu wiederholen. */
+  txDirektNoch:'{bereich}: ein zweiter Knoten löst sich hier, kurz nach dem ersten. '+
+               'Was gerade wieder anläuft, bekommt mehr Boden.',
+  txRueckNoch:'{bereich}: hier wird zusätzlich etwas langsamer. Lieber zu Ende bringen, '+
+              'was schon läuft, als zwei neue Baustellen aufzumachen.',
   inTagen:'in {n} T.',
   wo:'bereiche.html#ber-{k}|Den Bereich ansehen'},
 

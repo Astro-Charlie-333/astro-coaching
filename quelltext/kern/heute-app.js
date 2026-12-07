@@ -200,6 +200,7 @@ function ereignisse(jd){
 
   /* Stationen: Planeten, die drehen */
   var stn=[]; try{ stn=AC_BOARD.stationen(jd, 21)||[]; }catch(e2){}
+  var stGesehen={};
   stn.forEach(function(s2){
     var h=haus(P,s2.lon), sB=bereichZuHaus(h), sN=sB?sB.name:H_HAUS[h-1];
     /* Der Name zuerst. „Es wird zäher: Kommunikation" ist dieselbe
@@ -212,8 +213,11 @@ function ereignisse(jd){
       tt:tf(s2.direkt?S.ttDirekt:S.ttRueck,{planet:s2.planet, bereich:sN}),
       tech:tf(s2.direkt?S.techDirekt:S.techRueck,{planet:s2.planet, haus:h,
                                                  name:H_HAUS[h-1]}),
-      tx:tf(s2.direkt?S.txDirekt:S.txRueck,{bereich:sN}),
+      tx:tf(stGesehen[sN+'|'+s2.direkt]
+              ? (s2.direkt?S.txDirektNoch:S.txRueckNoch)
+              : (s2.direkt?S.txDirekt:S.txRueck),{bereich:sN}),
       wo:tf(S.wo,{k:(sB?sB.k:'')})});
+    stGesehen[sN+'|'+s2.direkt]=true;
   });
 
   /* Aspekte, die in diesem Zeitraum genau aufgehen.
