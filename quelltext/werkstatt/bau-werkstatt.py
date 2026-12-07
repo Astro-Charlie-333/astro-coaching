@@ -437,6 +437,33 @@ try:
         for lage, text in texte:
             fehler += pruefwerk.pruefe_ohne_geschlecht(text,
                                                        f'der Seite ({lage})')
+            # ── Keine Zahl im sichtbaren Text trägt einen Punkt ──
+            #     `REGELN.md` Abschnitt 4 verlangt das Komma
+            #     (Aufgabe 100). Diese Seite konnte die Regel bis
+            #     zum 2026-12-03 nicht rufen: Sie druckt
+            #     Geburtsdaten in deutscher Schreibung — „9.3.1975"
+            #     steht in der Rauchprobe oben —, und
+            #     `pruefwerk.dezimalpunkte` las darin eine Zahl mit
+            #     zwei Punkten. Die Regel erkennt ein Datum jetzt an
+            #     seiner Form, nicht an „irgendwo zwei Punkte"
+            #     (REGELN.md 6e, Punkt 1).
+            #
+            #     Geprüft wird in jeder der vier Ansichten: Welche
+            #     Zahlen dastehen, entscheidet, welcher Mensch offen
+            #     ist — eine Prüfung an einer Stelle wäre eine,
+            #     deren Fall heute nicht vorkam.
+            fehler += pruefwerk.pruefe_dezimalpunkte(text,
+                                                     f'der Seite ({lage})')
+        #     Die Gegenprobe: ein grüner Riegel kann auch heißen, dass
+        #     er heute nichts zu finden hatte (`REGELN.md` 6e,
+        #     Nachsatz). Hier gilt das doppelt — die Seite druckt
+        #     Datumsangaben, und die Maske darüber darf nicht so weit
+        #     greifen, dass sie auch die Zahl daneben verdeckt.
+        if texte and not pruefwerk.pruefe_dezimalpunkte(
+                texte[0][1] + '\nOrbis 3.00 Grad'):
+            fehler.append('die Zahlenprüfung schlägt auf dem Text dieser '
+                          'Seite nicht mehr an — dann hält sie nur, was '
+                          'heute zufällig nicht dasteht')
 except Exception as e:
     fehler.append('Rauchprobe nicht gelaufen: ' + str(e)[:200])
 finally:

@@ -425,6 +425,10 @@ probe.write_text(r"""
 const {chromium}=(function(){const orte=[process.env.AC_PLAYWRIGHT,'playwright','/opt/npm-tools/node_modules/playwright'];for(const o of orte){if(!o)continue;try{return require(o);}catch(e){}}throw new Error('Playwright nicht gefunden. AC_PLAYWRIGHT setzen oder playwright installieren.');})();
 (async()=>{
 const b=await chromium.launch(); const f=[];
+/* Was auf der Seite steht, je Stufe. Geprueft wird in Python:
+   Der Rauchlauf berichtet, die Regel entscheidet
+   (REGELN.md 6e). */
+const texte=[];
 const p=await (await b.newContext({viewport:{width:390,height:900}})).newPage();
 p.on('pageerror',e=>f.push(String(e.message).slice(0,130)));
 await p.addInitScript(()=>{localStorage.removeItem('ac_kap_heute');
@@ -586,6 +590,7 @@ await p.waitForTimeout(260);
 const kapZurueck=await p.evaluate(()=>!document.getElementById('htthementeil').hidden);
 /* Auf Stufe 0 darf die Startseite keine Fachsprache zeigen. */
 await p.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(0); }); await p.waitForTimeout(400);
+texte.push(['Stufe 0',await p.evaluate(()=>document.body.innerText)]);
 /* Jetzt erst wird die Mechanik in „Schlaf und Bewegung“ gezählt.
    Vorher stand der Wissensstand auf dem Auslieferstand, und dort
    SOLL sie zu sehen sein — die Zahl maß also den Normalfall und
@@ -668,6 +673,7 @@ const th=await p.evaluate(()=>[...document.querySelectorAll('.th')].map(c=>({
 const t0=await p.evaluate(()=>[...document.querySelectorAll('.ac-tech')]
   .filter(e=>e.offsetParent!==null).length);
 await p.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(3); }); await p.waitForTimeout(400);
+texte.push(['Stufe 3',await p.evaluate(()=>document.body.innerText)]);
 const t3=await p.evaluate(()=>[...document.querySelectorAll('.ac-tech')]
   .filter(e=>e.offsetParent!==null).length);
 /* Die Bereichsauswahl: da, wirksam, und sie sagt, dass sie ausblendet. */
@@ -685,7 +691,7 @@ const einer=await p.evaluate(()=>({
 await p.evaluate(()=>{ window.AC_WAHL.setzen([]); });
 await p.waitForTimeout(800);
 const zurueck=await p.evaluate(()=>document.querySelectorAll('.ht-b').length);
-console.log(JSON.stringify({v,k,kapZurueck,j0,n0,th,kp,tr,bg,t0,t3,lauf,wo,auf,wahl,einer,zurueck,fehler:[...new Set(f)]}));
+console.log(JSON.stringify({v,k,kapZurueck,j0,n0,th,kp,tr,bg,t0,t3,lauf,wo,auf,wahl,einer,zurueck,fehler:[...new Set(f)],texte}));
 await b.close();})();
 """.replace('file://ZIEL', 'file://' + str(ziel)), encoding='utf-8')
 # Die Einsetzung greift auf die ganze Adresse und nicht auf das Wort
@@ -743,6 +749,30 @@ if pr:
         fehler.append('„Wenig" blendet die Bereiche aus — die sollen bleiben')
     if not k['jetztDa']:
         fehler.append('„Wenig" blendet auch das Jetzt-Band aus')
+    # ── Keine Zahl im sichtbaren Text trägt einen Punkt ─────────
+    #     `REGELN.md` Abschnitt 4 verlangt das Komma, und die Regel
+    #     dafür steht seit dem 2026-11-26 an einer Stelle — gerufen
+    #     hat sie bis zum 2026-12-03 fast niemand (Aufgabe 100). Die
+    #     Zahl mit dem Punkt entsteht erst beim Zeichnen; kein Blick
+    #     in den Quelltext findet sie.
+    #
+    #     Gelesen wird auf Stufe 0 und auf Stufe 3: Dort stehen die
+    #     Grade und Orben, die es auf Stufe 0 gar nicht gibt — eine
+    #     Prüfung an einer Stelle wäre eine, deren Fall heute nicht
+    #     vorkam (REGELN.md 6e).
+    _texte = pr.get('texte') or []
+    if len(_texte) < 2:
+        fehler.append(f'die Rauchprobe hat nur {len(_texte)} von zwei Stufen '
+                      'gelesen — ohne Text prüft die Zahlenregel nichts')
+    for _lage, _text in _texte:
+        fehler += pruefwerk.pruefe_dezimalpunkte(_text, f'der Seite ({_lage})')
+    #     Und die Gegenprobe: ein grüner Riegel kann auch heißen, dass
+    #     er heute nichts zu finden hatte (REGELN.md 6e).
+    if _texte and not pruefwerk.pruefe_dezimalpunkte(
+            _texte[0][1] + '\nOrbis 3.00 Grad'):
+        fehler.append('die Zahlenprüfung schlägt auf dem Text dieser Seite '
+                      'nicht mehr an — dann hält sie nur, was heute '
+                      'zufällig nicht dasteht')
     if pr['j0']:
         fehler.append('Fachsprache auf Stufe 0 sichtbar: ' + ', '.join(pr['j0']))
     # Namen darf die Seite nennen — aber nur, solange der Abschnitt

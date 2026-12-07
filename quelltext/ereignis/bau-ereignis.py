@@ -263,12 +263,11 @@ const quiz=await p.evaluate(()=>({
 /* Stufe 0: kein Fachwort irgendwo auf der sichtbaren Seite. */
 await p.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(0); });
 await p.waitForTimeout(500);
-const JARGON=['Konjunktion','Sextil','Quadrat','Trigon','Opposition','Orbis','Aszendent',
- 'Radix','Whole','Deszendent','Synastrie','Composite','Progression','Herrscher',
- 'Pluto','Neptun','Uranus','Saturn','Jupiter','Merkur','Venus','Mars',
- 'Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion',
- 'Schütze','Steinbock','Wassermann','Fische'];
-const j0=await p.evaluate(J=>{
+/* Die Wortliste stand bis zum 2026-12-04 hier als JS-Kopie und
+   führte 34 Wörter; die gemeinsame Liste führt 73 (Aufgabe 101).
+   Gemeldet wird jetzt der gelesene Text, gelesen wird er in Python
+   gegen `pruefwerk.STUFE0_VERBOTEN` — eine Liste statt zwei. */
+const text0=await p.evaluate(()=>{
   const t=(function(){ const b=document.body, aus=[];
     const lauf=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);
     let n; while(n=lauf.nextNode()){ const e=n.parentElement;
@@ -278,9 +277,8 @@ const j0=await p.evaluate(J=>{
       if(d&&!d.open&&!e.closest('summary')) continue;
       aus.push(n.nodeValue); }
     return aus.join(' '); })();
-  return J.filter(w=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+w+
-    '(?![A-Za-zÄÖÜäöüß])').test(t));
-}, JARGON);
+  return t;
+});
 const t0=await p.evaluate(()=>[...document.querySelectorAll('.ac-tech')]
   .filter(e=>e.offsetParent!==null).length);
 const satz0=await p.evaluate(()=>document.getElementById('egsatz').textContent.trim());
@@ -303,7 +301,7 @@ const ueber=await p.evaluate(()=>[...document.querySelectorAll('.wrap *')]
    wird sie in Python (pruefwerk.regler_tadel). */
 const regler=await acReglerTafel(p);
 
-console.log(JSON.stringify({da,ausgang,vorher,nachher,p1:p1.length,p2,quiz,j0,t0,t3,
+console.log(JSON.stringify({da,ausgang,vorher,nachher,p1:p1.length,p2,quiz,text0,t0,t3,
   satz0,satz3,ueber,regler,fehler:[...new Set(f)]}));
 await b.close();})();
 """.replace('ZIEL', str(ziel))
@@ -360,8 +358,18 @@ try:
         if not q['gesperrt']:       fehler.append('Das Quiz lässt nach der Antwort weiterklicken')
         if q['stand'] < 5:          fehler.append('Das Quiz zeigt keinen Stand')
 
-        if pr['j0']:
-            fehler.append('Stufe 0 zeigt Fachsprache: ' + ', '.join(pr['j0'])[:200])
+        # Auf Stufe 0 kein Fachwort — gegen die gemeinsame Liste und am
+        # gelesenen Text gemessen (Aufgabe 101).
+        _t0 = pr.get('text0') or ''
+        if len(_t0) < 200:
+            fehler.append(f'die Rauchprobe hat nur {len(_t0)} Zeichen Text '
+                          'gelesen — ohne Text prüft die Stufe-0-Regel nichts')
+        fehler += pruefwerk.pruefe_stufe0(_t0, 'der Seite (Stufe 0)')
+        # Gegenprobe (REGELN.md 6e): schlägt die Regel hier noch an?
+        if not pruefwerk.pruefe_stufe0(_t0 + '\nder Aszendenten in Skorpion'):
+            fehler.append('die Stufe-0-Regel schlägt auf dem Text dieser '
+                          'Seite nicht mehr an — dann hält sie nur, was '
+                          'heute zufällig nicht dasteht')
         if pr['t0']:
             fehler.append(f"Stufe 0 zeigt {pr['t0']} technische Blöcke")
         if not pr['t3']:

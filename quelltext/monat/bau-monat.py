@@ -387,22 +387,11 @@ if T:
 # ── 6 · Auf Stufe 0 kein Fachwort ──────────────────────────────
 #     TECH ist ausgenommen: dort gehört die Mechanik hin, und sie
 #     erscheint erst ab Stufe 2.
-VERBOTEN = (
-    ['Sonne', 'Mond', 'Merkur', 'Venus', 'Mars', 'Jupiter', 'Saturn',
-     'Uranus', 'Neptun', 'Pluto', 'Lilith', 'Chiron']
-    + ['Haus', 'Häuser', 'Hauses']
-    + ['Aspekt', 'Aspekte', 'Konjunktion', 'Opposition', 'Quadrat',
-       'Trigon', 'Sextil', 'Orbis', 'Orben']
-    + ['Transit', 'Transite', 'Aszendent', 'Aszendenten', 'Deszendent',
-       'Medium Coeli', 'rückläufig', 'winkelhaft', 'Radix', 'Ekliptik',
-       'Dispositor', 'Profektion', 'Firdaria', 'Whole Sign', 'Whole-Sign']
-    + ['Widder', 'Stier', 'Zwillinge', 'Krebs', 'Löwe', 'Jungfrau',
-       'Waage', 'Skorpion', 'Schütze', 'Steinbock', 'Wassermann', 'Fische']
-)
+#     Die Liste stand hier bis zum 2026-12-04 eigenständig und war
+#     die vierte von acht Fassungen. Jetzt ruft dieser Bau die
+#     gemeinsame (Aufgabe 101).
 for wo, text in lay_texte:
-    for v in VERBOTEN:
-        if re.search(r'(?<![A-Za-zÄÖÜäöüß])' + re.escape(v) + r'(?![A-Za-zÄÖÜäöüß])', text):
-            fehler.append(f'Fachwort "{v}" steht im Laientext {wo}: "{text[:60]}…"')
+    fehler += pruefwerk.pruefe_stufe0(text, f'im Laientext {wo}')
     if '°' in text:
         fehler.append(f'Gradzeichen im Laientext {wo}')
     m = re.search(r'\d\.\d', text)
@@ -485,12 +474,11 @@ const roh=await p.evaluate(()=>({sichtbar:document.getElementById('mbtext').offs
   spitz:/[<>]/.test(document.getElementById('mbtext').value)}));
 /* Stufe 0: kein Fachwort, keine Mechanik sichtbar. */
 await p.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(0); }); await p.waitForTimeout(400);
-const JARGON=['Konjunktion','Opposition','Quadrat','Trigon','Sextil','Orbis','Transit',
- 'Aszendent','Aszendenten','Radix','Pluto','Neptun','Uranus','Saturn','Jupiter','Merkur',
- 'Medium','Coeli'];
-const j0=await p.evaluate(J=>{ const t=document.body.innerText;
-  return J.filter(w=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+w+
-    '(?![A-Za-zÄÖÜäöüß])').test(t)); }, JARGON);
+/* Die Wortliste stand bis zum 2026-12-04 hier als JS-Kopie. Sie
+   filterte 18 Wörter; die gemeinsame Liste führt 73 (Aufgabe 101).
+   Gemeldet wird jetzt der gezeichnete Text, gelesen wird ihn in
+   Python gegen `pruefwerk.STUFE0_VERBOTEN` — eine Liste statt zwei. */
+const text0=await p.evaluate(()=>document.body.innerText);
 const t0=await p.evaluate(()=>[...document.querySelectorAll('.ac-tech')]
   .filter(e=>e.offsetParent!==null).length);
 await p.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(2); }); await p.waitForTimeout(400);
@@ -541,7 +529,7 @@ if(wahl.treffer && wahl.draussen.length){
 await p.evaluate(()=>{ window.AC_WAHL.setzen([]); });
 await p.waitForTimeout(700);
 const nachWahl=await p.evaluate(()=>document.querySelectorAll('.mb-brief .mb-wahl').length);
-console.log(JSON.stringify({v,knopf,zwei,spaeter,roh,j0,t0,t2,
+console.log(JSON.stringify({v,knopf,zwei,spaeter,roh,text0,t0,t2,
   wahl,wDrin,wDraussen,nachWahl,fehler:[...new Set(f)]}));
 await b.close();})();
 """.replace('ZIEL', str(ziel)), encoding='utf-8')
@@ -657,8 +645,19 @@ if pr:
                       f"{pr['roh']['laenge']} Zeichen")
     if pr['roh']['spitz']:
         fehler.append('im Text zum Bearbeiten stehen noch spitze Klammern')
-    if pr['j0']:
-        fehler.append('Fachsprache auf Stufe 0 sichtbar: ' + ', '.join(pr['j0']))
+    # Auf Stufe 0 kein Fachwort — gemessen am gezeichneten Text und
+    # gegen die gemeinsame Liste (Aufgabe 101).
+    _t0 = pr.get('text0') or ''
+    if len(_t0) < 200:
+        fehler.append(f'die Rauchprobe hat nur {len(_t0)} Zeichen Text '
+                      'gelesen — ohne Text prüft die Stufe-0-Regel nichts')
+    fehler += pruefwerk.pruefe_stufe0(_t0, 'der Seite (Stufe 0)')
+    # Gegenprobe: ein grüner Riegel kann auch heißen, dass er heute
+    # nichts zu finden hatte (REGELN.md 6e).
+    if not pruefwerk.pruefe_stufe0(_t0 + '\nder Aszendent in Skorpion'):
+        fehler.append('die Stufe-0-Regel schlägt auf dem Text dieser Seite '
+                      'nicht mehr an — dann hält sie nur, was heute '
+                      'zufällig nicht dasteht')
     if pr['t0'] != 0:
         fehler.append(f"{pr['t0']} Mechanik-Zeilen schon auf Stufe 0 sichtbar")
     if pr['t2'] < 1:

@@ -344,7 +344,7 @@ function lunaPersoenlich(ml, art){
     (b.bereich ? '<a href="'+esc(H_SEITE.berZiel)+esc(b.bereich.k)+'">'+esc(b.name)+' →</a>' : '<span>'+esc(b.name)+'</span>')+
     '<p>'+esc(satz)+'</p>';
   if(treffer) h+='<p class="th-pers-t">'+esc(tf(T_MOND_PERS.trifft,{was:B_ZIEL[treffer.k].was}))+
-    ' <span class="ac-tech" data-ab="2">'+esc(tf(T_MOND_PERS.tech,{punkt:B_ZIEL[treffer.k].wort, ab:treffer.ab.toFixed(1)}))+'</span></p>';
+    ' <span class="ac-tech" data-ab="2">'+esc(tf(T_MOND_PERS.tech,{punkt:B_ZIEL[treffer.k].wort, ab:AC_KOMMA(treffer.ab, 1)}))+'</span></p>';
   return h+'</div>';
 }
 
@@ -433,7 +433,7 @@ function themenBauen(){
       pers:lunaPersoenlich(ml, art),
       was:D.was, tut:tut, felder:D.felder, gut:D.gut, dazu:dazu,
       tech:tf(T_MOND.tech,{art:D.name, grad:gr(ml), zeichen:H_SIGNS[zI(ml)],
-        knoten:(fi?tf(T_MOND.techKnoten,{ab:fi.knoten.toFixed(1)}):'')})});
+        knoten:(fi?tf(T_MOND.techKnoten,{ab:AC_KOMMA(fi.knoten, 1)}):'')})});
   });
 
   /* 2b · Die Saturnrückkehr. Steht ganz oben, wenn sie läuft: Für
@@ -455,7 +455,7 @@ function themenBauen(){
         beiDir:beiDirZeile(sg),
         tech:tf(T_SATURN.tech,{grad:gr(lon('Saturn',jd)),
           zeichen:H_SIGNS[zI(lon('Saturn',jd))], gradN:gr(sg),
-          zeichenN:H_SIGNS[zI(sg)], ab:ab.toFixed(1)})});
+          zeichenN:H_SIGNS[zI(sg)], ab:AC_KOMMA(ab, 1)})});
     }
   }
 
@@ -470,7 +470,7 @@ function themenBauen(){
       tut:T_SONNE.kazimi.tut, gut:T_SONNE.kazimi.gut, dazu:T_SONNE.kazimi.dazu,
       beiDir:beiDirZeile(kz.lon),
       tech:tf(T_SONNE.kazimi.tech,{planet:kz.planet,
-        min:(AC_HIMMEL.GRENZEN.kazimi*60).toFixed(0)})});
+        min:AC_KOMMA(AC_HIMMEL.GRENZEN.kazimi*60, 0)})});
   }
   /* Sonnennähe gehört zum Planeten, nicht neben ihn. Ohne diese
      Zusammenlegung stünde Merkur dreimal untereinander: einmal
@@ -492,7 +492,7 @@ function themenBauen(){
       marke:T_KOPF.laeuft,
       was:tf(D.was,{planet:s.planet}), tut:D.tut, gut:D.gut, dazu:D.dazu,
       beiDir:beiDirZeile(lon(s.planet,jd)),
-      tech:tf(T_SONNE.techNah,{planet:s.planet, ab:s.ab.toFixed(1)})});
+      tech:tf(T_SONNE.techNah,{planet:s.planet, ab:AC_KOMMA(s.ab, 1)})});
   });
 
   ziel.innerHTML = karten.length ? karten.map(themaKarte).join('')
@@ -558,7 +558,7 @@ function trefferKarte(t, gross){
   var h = ['<article class="tr' + (gross ? ' tr-gross' : '') +
            (t.art === 'hart' ? ' tr-hart' : ' tr-weich') + '">'];
   h.push('<div class="tr-kopf"><h3 class="tr-n">' + bahnTitel(t) + '</h3>' +
-         '<span class="tr-nah">' + t.ab.toFixed(1) + '°</span></div>');
+         '<span class="tr-nah">' + AC_KOMMA(t.ab, 1) + '°</span></div>');
   h.push(naeheBalken(t));
   h.push('<p class="tr-s">' + esc(bahnSatz(t)) + '</p>');
   var unten = [];
@@ -573,7 +573,7 @@ function trefferKarte(t, gross){
            grad:gr(lon(t.wanderer, jetztJD())),
            zeichen:H_SIGNS[zI(lon(t.wanderer, jetztJD()))],
            aspekt:esc(t.aspekt), ziel:esc(t.ziel), gradZ:gr(P[t.ziel]),
-           zeichenZ:H_SIGNS[zI(P[t.ziel])], ab:t.ab.toFixed(2)}) + '</div>');
+           zeichenZ:H_SIGNS[zI(P[t.ziel])], ab:AC_KOMMA(t.ab, 2)}) + '</div>');
   h.push('</article>');
   return h.join('');
 }
@@ -613,7 +613,7 @@ function trefferBauen(){
     s.innerHTML = '<div class="trs-t">' + esc(B_KOPF.schnellTitel) + '</div>' +
       '<p class="trs-s">' + esc(B_KOPF.schnellSub) + '</p>' +
       '<ul class="trs-l">' + kurz.slice(0, 5).map(function(t){
-        return '<li><b>' + bahnTitel(t) + '</b><span>' + t.ab.toFixed(1) + '°</span></li>';
+        return '<li><b>' + bahnTitel(t) + '</b><span>' + AC_KOMMA(t.ab, 1) + '°</span></li>';
       }).join('') + '</ul>';
   } else { s.innerHTML = ''; }
 }
@@ -786,7 +786,7 @@ function koerperBauen(){
           gradN:gr(P[t.k]), zeichenN:H_SIGNS[zI(P[t.k])], haus:haus(P,P[t.k]),
           nachsatz:(t.genau
             ? tf(T_KOERPER.techWinkel,{winkel:(t.winkel||T_KOERPER.techWinkelNot),
-                                       ab:t.ab.toFixed(1)})
+                                       ab:AC_KOMMA(t.ab, 1)})
             : tf(T_KOERPER.techHaus,{haus:haus(P,lon('Mond',jd))}))}))+
         '</div></div>');
     });

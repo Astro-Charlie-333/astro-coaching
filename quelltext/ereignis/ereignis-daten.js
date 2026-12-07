@@ -100,7 +100,7 @@ var BAUSTEINE = [
     ['Transit','der heutige Himmel berührt das Geburtsbild'],
     ['Orbis','der Abstand zum genauen Winkel — je enger, desto lauter'],
     ['exakter Tag','der Höhepunkt, meist nicht der eindrücklichste'],
-    ['Station','ein Planet dreht — die intensivsten Wochen'],
+    ['Station','eine Kraft wechselt die Richtung — die intensivsten Wochen'],
     ['Rückläufigkeit','Rückschau und Prüfung statt Neuanfang'],
     ['Progression','ein Tag nach der Geburt zählt ein Lebensjahr']] }
 ];
