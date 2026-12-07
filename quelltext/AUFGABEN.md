@@ -123,6 +123,34 @@ Solange die Regel ein Datum für eine krumme Zahl hält, kann keine
 Seite sie rufen, die Daten zeigt — und das sind die meisten
 Arbeitsseiten der Praxis.
 
+*Stand vom 2026-12-03:* Die Lücke in der Regel ist zu. `pruefwerk`
+erkennt ein deutsches Kalenderdatum jetzt an seiner Form — Tag 1 bis
+31, Monat 1 bis 12, vierstelliges Jahr — und deckt es ab, bevor die
+Zahlenregel liest; feste Beispiele in beide Richtungen stehen
+darunter, auch für den Fall, dass neben dem Datum doch eine krumme
+Zahl steht. `praxis.html` ruft die Regel seither.
+
+`PUNKT_DURCH` führt jetzt **8 von 28** (vorher 2): dazu gekommen sind
+`bereiche`, `kern/heute`, `kern/ich`, `mond`, `werkstatt` und
+`zahlen`, jeder mit einer Gegenprobe, die den Bau abbricht, wenn die
+Regel auf dem Text dieser Seite nichts mehr findet.
+
+Und der erste Aufruf hat gleich etwas gefunden, und zwar auf der
+**Startseite**: „Neptun gegenüber deinem Mars 1.1°", „2.6°",
+„Orbis 3.00°" — auf Stufe 0 und auf Stufe 3. `heute-app.js` hat die
+Zahl mit `toFixed` selbst zu Text gemacht, an acht Stellen. Dass
+keine Quelltextregel das fand, hat einen Grund: Die Datei stand nie
+auf `KOMMA_OFFEN`, denn sie hatte keine eigene Kommafassung — sie
+schrieb den Punkt einfach hin. Genau dafür ist eine Regel am
+gezeichneten Text da. Die Balkenbreite im `style` behält den Punkt,
+weil CSS ihn verlangt.
+
+Was bleibt, ist der größere Teil und steht schon oben: Die
+restlichen 20 Bauten melden ihren gezeichneten Text nicht an Python.
+Ohne diese Meldung gibt es nichts nachzulesen, und sie ist je Bau
+ein paar Zeilen in der Rauchprobe — keine Zeile, die man nebenbei
+mitnimmt.
+
 ### 101 · Die Stufe-0-Wortliste steht in acht Bauten einzeln
 Gefunden beim Erledigen von Aufgabe 65 am 2026-11-27. `REGELN.md`
 Abschnitt 2 ist die Grundregel der Plattform und Abschnitt 5
@@ -147,9 +175,77 @@ der Liste: „Chart" gehört **nicht** hinein. Es ist kein Fachwort,
 sondern das Wort, unter dem die Zielgruppe die Sache kennt
 (`PRODUKT.md` Abschnitt 2, Punkt 1 und `REGELN.md` 2a).
 **Fertig, wenn:** keine Wortliste mehr in einem `bau-*.py` steht,
-alle acht `pruefwerk.pruefe_stufe0` rufen, `pruefe-alles.py`
-nachzählt, welcher Bau sie ruft, und ein Fachwort, das auf Stufe 0
-auf einer dieser Seiten erscheint, den Bau abbricht.
+alle `pruefwerk.pruefe_stufe0` oder `pruefwerk.stufe0_js` rufen,
+`pruefe-alles.py` nachzählt, welcher Bau sie ruft, und ein Fachwort,
+das auf Stufe 0 auf einer dieser Seiten erscheint, den Bau abbricht.
+
+*Stand vom 2026-12-04:* Die gemeinsame Liste ist jetzt die
+**Vereinigung** der acht, und das Zusammenlegen war selbst der
+Befund: Jede der acht kannte Wörter, die den anderen sieben fehlten.
+„Aszendenten" stand nur in `bau-monat.py`, „Rückläufig" mit großem R
+nur in `bau-ich.py`, „Composite" nur in `bau-bez.py`, „Placidus" nur
+in `bau-nd.py` und `bau-leitfaden.py`, die Knoten nur in dreien.
+Auf allen übrigen Seiten durften diese Wörter auf Stufe 0 stehen —
+nicht weil das entschieden war, sondern weil acht Listen nie
+gleichzeitig nachgezogen werden. 73 Wörter statt 59, 22, 18 oder 11.
+
+Dabei ist die Schreibung zur Form geworden (`REGELN.md` 6e, Punkt 1):
+Ein kleingeschriebener Eintrag trägt am Satzanfang einen großen
+Buchstaben, „Rückläufig" ist also dasselbe Fachwort wie „rückläufig"
+und braucht keine zweite Zeile. Umgekehrt gilt es nicht.
+
+Zwei Zählungen waren falsch, und beide in der Aufgabe selbst:
+
+* **Es sind nicht acht Listen, sondern dreizehn.** Fünf Bauten
+  entscheiden im Browser und nicht in Python — sie melden nur ihre
+  Fehlerliste zurück. Die trugen die Wortliste ein **zweites** Mal,
+  von Hand in JavaScript, und `bau-bereiche.py` führte sie damit
+  dreimal: einmal in Python mit allen zwölf Zeichen, zweimal in JS
+  mit keinem einzigen. `pruefwerk.stufe0_js` gibt dieselbe Liste
+  jetzt als JavaScript heraus, aus demselben Wortmuster, und ihre
+  Gegenprobe reist mit: zwei Sätze, die auf keiner Seite stehen,
+  laufen beim Laden der Probe und brechen sie ab, bevor die erste
+  Seite geöffnet wird.
+* **`bau-start.py` und `mach-content.py` gehören nicht dazu.** Ihre
+  `VERBOTEN` ist Verkäufersprache und Mystik-Vokabular — eine andere
+  Regel mit keinem Fachwort darin. Dafür führen vier Bauten eine
+  Fachwortliste, die hier nie genannt wurden:
+  `begleitung/bau-begleitung.py`, `haeuser/bau-haeuser.py`,
+  `mond/bau-mond.py`, `planeten/bau-planeten.py`.
+
+`STUFE0_DURCH` führt jetzt **9 von 28**: `app`, `bereiche`, `bez`,
+`ereignis`, `kern/ich`, `leitfaden`, `monat`, `nd`, `niveau/reading`
+— jeder mit einer Gegenprobe, die den Bau abbricht, wenn die Regel
+auf dem Text dieser Seite nichts mehr findet. Der Zähler bricht in
+beide Richtungen: ein Bau, der den Aufruf verliert, fällt auf; einer,
+der ihn dazubekommt und unter OFFEN steht, auch.
+
+Und der erste Aufruf hat gleich etwas gefunden, auf
+`ereignisse-lesen.html` und auf Stufe 0: „ein Planet dreht — die
+intensivsten Wochen" stand in der Beschreibung, die dort **statt**
+des Fachworts gezeigt wird, und die Liste fremder Rechner trug
+„Secondary Progressions", „Progressionsrechner" und
+„Transitrechner" offen auf jeder Stufe, weil ihr Absatz als einziger
+der drei kein `data-ab` hatte. Beides ist repariert.
+
+*Was noch offen ist:* 19 Bauten, davon fünf mit eigener Liste
+(`begleitung`, `haeuser`, `mond`, `planeten`, `zeit`). `zeit` ist
+dabei nicht nur ein Aufruf, sondern Aufgabe 121 — die Seite zeigt auf
+Stufe 0 zwölf Tierkreiszeichen als Kapitelnamen.
+
+*Und eine Prüfung, die nicht gebaut wurde, mit Grund:* Ein Riegel
+gegen eine **neue** eigene Wortliste lag nahe — „drei oder mehr
+Fachwörter in Anführungszeichen in einer Zeile" — und war fertig
+geschrieben, samt festen Beispielen. Gegen alle 28 Bauten gehalten
+schlug er in 13 an, und in den meisten zu Unrecht:
+`['Sonne','Mond','Merkur']` ist in `bau-karte.py` die Liste der
+Punkte, die die Karte zeichnet, und keine Verbotsliste. Die beiden
+sind als Zeichenfolge nicht zu unterscheiden — gemeint ist nicht die
+Aufzählung, sondern dass sie gegen einen Text gehalten wird.
+Das ist `REGELN.md` 6e, Punkt 1, und derselbe Fall wie die Initialen
+in `wiki/profil.js` bei Aufgabe 99: die Regel richtig befolgt und
+das Ergebnis falsch. Was die Klasse stattdessen hält, ist der Zähler
+in beide Richtungen plus die Gegenprobe je Bau.
 
 ### 102 · Der globale Wissensstand schreibt auf einer Seite mit, die ihn nicht benutzt
 Gefunden beim Erledigen von Aufgabe 65 am 2026-11-27, beim ersten
@@ -1288,6 +1384,142 @@ Fachwort sichtbar ist (`pruefe-alles.py` läuft durch); und die Antwort
 ohne das Wort „nur" auskommt, also nicht zurücknimmt, was die Seite
 leistet.
 
+### 120 · Das Datum ohne Jahr hält die Zahlenregel von `zauber.html` fern
+Gefunden beim Erledigen von Aufgabe 100 am 2026-12-03. Die
+Zahlenregel erkennt seit heute ein Datum an seiner Form, aber nur
+die Form **mit** Jahr: „9.3.1975" geht durch, „22.11." schlägt als
+krumme Zahl an.
+
+Das war eine Entscheidung und keine Nachlässigkeit — sie steht im
+Kommentar der Regel. „22.11." ist der Form nach nicht von einer Zahl
+am Satzende zu unterscheiden, und „für den Skorpion 6.7." **muss**
+anschlagen: dieselben zwei Punkte, dieselbe Stellung. Ein Blick auf
+das nächste Zeichen trennt die beiden nicht, sondern ist wieder ein
+Wort, das meistens dabeisteht (`REGELN.md` 6e, Punkt 1).
+
+Nur steht diese Form wirklich auf einer Seite: `wannKurz` in
+`zauber-app.js` setzt Tag und Datum ohne Jahr ein, sobald der leere
+Mondlauf an einem anderen Tag endet — „Vorbei ist es So, 22.11.,
+08:23 Uhr", derselbe Satz wie in Aufgabe 89. Solange die Regel darin
+eine Zahl liest, kann `rituale/bau-zauber.py` sie nicht rufen, und
+`PUNKT_OFFEN` kommt an dieser Stelle nicht weiter.
+
+Zwei Wege, und der zweite ist vermutlich der richtige: Entweder
+findet jemand eine Form, die das Datum ohne Jahr von der Zahl am
+Satzende trennt — oder die Anzeige schreibt das Jahr mit, so wie
+`ztKurz` in `zeit-app.js` es längst tut. Dann ist es ein Datum nach
+der Form, die die Regel kennt, und Aufgabe 89 wird im gleichen
+Zug einfacher.
+**Fertig, wenn:** entschieden und begründet ist, welcher der beiden
+Wege es wird; `rituale/bau-zauber.py` die Zahlenregel am
+gezeichneten Text ruft und unter `PUNKT_DURCH` steht; und ein
+absichtlich eingesetztes „1.6°" den Bau abbricht, während der Satz
+mit dem Datum durchgeht — beides mit festen Beispielen.
+
+
+### 123 · `rituale.html` sagt zwölf Handgriffe zweimal und sechsmal denselben Vollmondsatz
+Aus dem Gestaltungsdurchgang vom 2026-12-04 (Befund 04.12-1) zu
+`rituale.html`. Von den 191 Sätzen der gezeichneten Seite mit sechs
+Wörtern oder mehr kommen 13 mehrfach vor, und alle 13 stehen in den
+zwei aufeinanderfolgenden Abschnitten „Je nach Zeichen etwas anderes"
+(Pixel 6.064, 3.207 hoch) und „Dein Ritualkalender" (Pixel 9.271, 3.492
+hoch) — zusammen 36 Prozent der Seitenhöhe bei 390 Pixeln.
+
+Der Grund steht in `rituale/app.js`: `zeichenBauen()` setzt in Zeile 280
+`t[1]` aus `ZTEXT`, und `kalenderBauen()` setzt in Zeile 296 für jeden
+Neumond dasselbe `t[1]`. Der Vollmondzweig in Zeile 302 benutzt `t[1]`
+gar nicht, sondern eine feste Vorlage: Von den vierzig Wörtern einer
+Vollmondkarte sind dreißig in allen sechs Karten dieselben, darunter
+sechsmal wörtlich „Vollmonde fragen nicht, was du anfangen willst,
+sondern was du nicht länger trägst". Das dritte Feld `t[2]` — der Satz
+zum Aufschreiben — wird auf der ganzen Seite nirgends gedruckt.
+
+Dieselbe Vorlage erzeugt nebenbei zwei Lebensbereiche in einer Karte,
+die in allen sechs Fällen auseinandergehen („gehört zum Thema Zuhause
+und Herkunft" aus `t[0]` gegen „Im 10. Haus: Beruf und Sichtbarkeit" aus
+`HAUSTHEMA`), obwohl die Einleitung des Abschnitts vorher sagt, welcher
+gilt: „Mit Haus heißt: in welchem Lebensbereich deines Charts die
+Lunation landet — dort gehört das Thema hin."
+
+**Fertig, wenn:** im gezeichneten `rituale.html` bei 390 und bei 1.280
+Pixeln kein Satz mit sechs Wörtern oder mehr zweimal vorkommt; `ZTEXT`
+je Zeichen ein viertes Feld mit dem Handgriff für den Vollmond trägt und
+der Vollmondzweig es statt der festen Vorlage setzt; jede Kalenderkarte
+genau einen Lebensbereich nennt, nämlich den aus dem Haus; der Satz
+„Vollmonde fragen nicht …" einmal in der `.sub` des Abschnitts steht;
+und `rituale/pruefwerk.py` nach der goldenen Regel aus `REGELN.md`
+Abschnitt 5 den Bau abbricht, sobald im **gezeichneten** Text ein Satz
+mit sechs Wörtern oder mehr doppelt auftaucht — gemessen am Ergebnis
+und nicht am Quelltext, weil beide Abdrucke aus derselben Zeichenkette
+entstehen, und nach Abschnitt 6e gegen feste erfundene Profile und ein
+festes Datum gehalten, weil die Kalenderkarten vom Himmel des Tages
+abhängen.
+### 124 · Die 81 Grenzsätze der Themenräume liegen in der Coachin-Klappe
+Siehe Prüfung vom 2026-12-04 als Die Begleitete, Befund 1. Die zwölf
+Räume haben 81 Facetten, jede trägt eine zugeklappte Klappe „Für die
+Arbeit mit anderen — Gesprächsleitfaden", und in allen 81 steht am Ende
+ein Grenz- oder Verweissatz („Bei anhaltenden Symptomen gehört das zur
+Ärztin — immer, ohne Ausnahme", „Wenn jemand von Kontrolle, Gewicht,
+Schuld oder Verzicht spricht, ist das Coaching sofort zu Ende und gehört
+an eine Fachperson", „an eine Therapeutin verweisen"). Im sichtbaren Text
+der zwölf Räume kommt keines der Wörter Fachperson, Behandlung,
+Therapeutin, Ärztin, ärztlich, medizinisch oder Diagnose vor — einzige
+Ausnahme die Fußzeile von `raum-anders-verdrahtet.html`. Die Sätze sind
+gut, sie stehen nur hinter einem Titel, der sagt, es gehe um jemand
+anderen, und sie sprechen in der dritten Person von der Person, die sie
+liest.
+
+Dieselbe Fehlerklasse wie der Befund vom 30.10. zu `bereiche.html`
+(Aufgabe 32, erledigt — dort steht die Grenze heute offen und richtig).
+Aufgabe 40 will das vereinheitlichen, nennt aber nur den Monatsbericht
+und die Ich-Seite. `PRODUKT.md` Abschnitt 5: Im Zweifel steht **dabei**,
+dass ein Mensch gefragt gehört. `REGELN.md` Abschnitt 1 klappt die Sicht
+der Coachin zu; die Grenze gehört nicht ihr.
+**Fertig, wenn:** in jeder der 81 Facetten der Grenz- oder Verweissatz
+offen unter der Übung steht und die Leserin direkt anspricht („wenn du
+…", nicht „wenn jemand …"), die Gesprächsfragen zugeklappt bleiben
+dürfen, die Prüfung aus Aufgabe 40 an einer Stelle steht, die auch die
+zwölf Räume durchlaufen, und jeder Raumbau am **gezeichneten** Ergebnis
+abbricht, sobald ein Satz mit Verweis auf Behandlung, Fachperson, Ärztin
+oder Therapeutin innerhalb eines `details` liegt — geprüft an der Form
+und nicht an einem einzelnen Wort, mit festen Beispielen darunter
+(`REGELN.md` Abschnitt 6e), darunter „gehört ärztlich abgeklärt", das
+keines der gesuchten Wörter enthält.
+
+### 125 · Die Räume sprechen der Besucherin ein Thema ab
+Siehe Prüfung vom 2026-12-04 als Die Begleitete, Befund 2. In elf von
+zwölf Räumen steht offen über den Facetten: „Dagegen ist *X* bei dir
+auffällig ruhig. Das ist selbst eine Aussage: Dort liegt dein Thema
+nicht, auch wenn du dort zuerst gesucht hättest." Auf `raeume.html` steht
+derselbe Gedanke als „welche du getrost liegen lassen kannst", und die
+unteren Karten tragen „eher leise bei dir". Der Satz hängt allein am Rang
+der Gewichtung: Dieselbe Facette („Struktur, die hält" auf
+`raum-alltag.html`) ist beim einen erfundenen Profil die lauteste und
+beim anderen die, in der das Thema angeblich nicht liegt. Ein niedriges
+Gewicht heißt, dass wenige Faktoren angeschlagen haben — nicht, dass dort
+nichts ist.
+
+`PRODUKT.md` Abschnitt 5: „Die Plattform beschreibt Muster, sie stellt
+nichts fest." Hier wird festgestellt, und zwar gegen das, womit die
+Besucherin gekommen ist. Eingefangen würde es von dem Abschnitt, den
+`REGELN.md` Abschnitt 4 für jede rechnende Seite verlangt — die zwölf
+Räume haben keinen, und das Wort „Vorrang" steht auf keiner der zwölf
+Seiten. `bereiche.html` hat für genau diesen Fall bereits die richtige
+Antwort: „Dann stimmt dein Erleben und nicht die Seite. Deine Lage hat
+immer Vorrang."
+**Fertig, wenn:** der Satz die Rechnung beschreibt statt die Besucherin
+(„Hier haben wenige Stellen deines Bildes angeschlagen. Das heißt nicht,
+dass dort nichts ist" — und ein Satz, der dazu einlädt, trotzdem dort
+anzufangen); „getrost liegen lassen" von `raeume.html` verschwindet,
+während die Sortierung bleiben darf; jeder der zwölf Räume einen
+Abschnitt „Was das taugt — und was nicht" trägt, der die Antwort aus
+`bereiche.html` zum stillen Bereich enthält; und der Bau eines Raums am
+gezeichneten Ergebnis abbricht, sobald ein Satz einem Thema, einer
+Facette oder einem Bereich etwas abspricht oder der Abschnitt fehlt —
+gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
+nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
+Zugehörigkeit kam er bei beiden Profilen nicht vor.
+
 
 ## Was nicht gemacht wird
 
@@ -1968,6 +2200,59 @@ landet.
 ---
 
 *Gefunden am 2026-11-26 beim Erledigen von Aufgabe 64.*
+
+### 121 · Auf `zeiten.html` heißen die zwölf Kapitel nach den Tierkreiszeichen
+Gefunden beim Erledigen von Aufgabe 101 am 2026-12-04, beim ersten
+Aufruf der gemeinsamen Wortliste auf dieser Seite. Gemeldet wurden
+zehn Fachwörter auf Stufe 0 — „Aszendenten, Fische, Häuser,
+Jungfrau, Krebs, Löwe, Schütze, Skorpion, Steinbock, Wassermann".
+
+Der Grund steht in `zeit-daten.js`: `ZT_KAPITEL[0].n` ist `'Widder'`,
+`[1].n` ist `'Stier'`, und so weiter durch alle zwölf. Der Name eines
+Lebenskapitels **ist** der Name eines Zeichens, und `zeit-app.js`
+setzt ihn an acht Stellen als Beschriftung: in die Tabelle, auf die
+Knöpfe des Zeitstrahls, in die `aria-label`, in die kleine Übersicht.
+Daneben liegt in derselben Tafel ein `bild` — „anfangen und allein
+losgehen" —, also genau die Alltagssprache, die dort stehen müsste,
+nur als Satzteil und nicht als Überschrift.
+
+Dass es bisher niemandem auffiel, hat einen Grund: Die eigene Liste
+dieses Baus führte elf Wörter, darunter „Aphesis" und „Dispositor",
+und **kein einziges Tierkreiszeichen**. Sie prüfte das Seltene und
+ließ das Offensichtliche stehen. Das ist dieselbe Lehre wie bei
+Aufgabe 70, die für die Karten derselben Seite schon festhält, dass
+ein genanntes Zeichen erklärt gehört.
+
+Zwei Dinge sind dabei zu entscheiden, und beide gehören Mandy:
+wie die zwölf Kapitel auf Stufe 0 heißen — kurz genug für eine
+Tabellenzelle und einen Knopf —, und ob der Zeichenname ab Stufe 1
+oder erst ab Stufe 2 dazukommt.
+**Fertig, wenn:** auf Stufe 0 kein Tierkreiszeichen und kein „Haus"
+auf der Seite steht, jedes Kapitel dort einen Namen in Alltagssprache
+trägt, der Zeichenname ab der entschiedenen Stufe in `ac-tech`
+dazukommt, `bau-zeit.py` `pruefwerk.pruefe_stufe0` am gezeichneten
+Text ruft und damit nach `STUFE0_DURCH` wandert — und ein Zeichenname,
+der auf Stufe 0 zurückkommt, den Bau abbricht.
+
+### 122 · Vier Bauten führen eine Fachwortliste, die niemand gezählt hat
+Gefunden beim Erledigen von Aufgabe 101 am 2026-12-04. Aufgabe 101
+nannte acht Bauten; zwei davon (`bau-start.py`, `mach-content.py`)
+führen gar keine Fachwortliste, sondern eine für Verkäufersprache.
+Dafür führen vier, die nirgends genannt waren, eine eigene:
+`begleitung/bau-begleitung.py`, `haeuser/bau-haeuser.py`,
+`mond/bau-mond.py` und `planeten/bau-planeten.py` — jeweils als
+JS-Kopie in der Rauchprobe, mit dem von Hand geschriebenen
+`const wort=(t,x)=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+x+…)` daneben.
+
+Sie sind damit vier weitere Fassungen derselben Regel, und sie waren
+in der Zählung nicht einmal bekannt. Die Umstellung ist je Bau klein:
+Die Liste weicht `pruefwerk.stufe0_js()`, der Aufruf bleibt, und die
+Gegenprobe reist im Stück mit.
+**Fertig, wenn:** diese vier `pruefwerk.stufe0_js` oder
+`pruefe_stufe0` rufen, keine eigene Liste und keine von Hand
+geschriebene Wortgrenze mehr dafür in ihnen steht, `STUFE0_DURCH`
+sie führt — und ein Fachwort, das auf Stufe 0 auf einer dieser vier
+Seiten erscheint, den Bau abbricht.
 
 ### 104 · Der Wissensregler auf `ophiuchus.html` ändert nichts
 Beim Abgleich des gezeichneten Ergebnisses über alle fünf Stufen

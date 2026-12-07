@@ -1562,3 +1562,213 @@ untereinander in derselben Richtung, in der die Seite sie überall sonst
 zählt. Dass die zehn Spaltenköpfe dann nur noch Zeichen tragen, ist
 kein neuer Verlust, sondern derselbe wie in Befund 01.12-1 — und
 dieselbe Legende im Radrahmen deckt beide ab.
+
+### 04.12.2026 · `rituale.html` — Rituale
+
+Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
+erfundenen Profil (22.07.1993, 14:07, Hamburg). Seitenhöhe bei 390:
+18.724 Pixel, also gut zweiundzwanzig Bildschirme — die längste Seite,
+die in dieser Reihe bisher drankam. Bei 1.280: 10.594. Keine Fehler in
+der Konsole, nichts läuft über den Rand. Dieselbe Einschränkung wie seit
+dem 06.11.: In dieser Umgebung sind die Schriften von Google gesperrt,
+die Seite zeichnet mit Ersatzschriften. Beurteilt wurden Hierarchie,
+Größen, Abstände und Reihenfolge — nicht das Schriftbild.
+
+Was trägt: Der erste Bildschirm ist der beste, den diese Reihe bisher
+gesehen hat, und zwar auf beiden Breiten. „Rituale — *und was sie
+wirklich tun.*" ist eine Behauptung und keine Überschrift, und 230 Pixel
+darunter steht die dunkle Karte: Sichel, `GERADE`, „Letztes Viertel",
+„20 % beleuchtet · Abschneiden", darunter `WAS JETZT DRAN IST` — „Eine
+Sache tatsächlich beenden. Nicht vornehmen — tun." — und bei 1.280 noch
+zwei Felder nebeneinander mit dem nächsten Neu- und Vollmond samt Datum,
+Uhrzeit und „in 5 Tagen" / „in 20 Tagen". Diese Karte steht allein, passt
+in einen Bildschirm und sagt etwas über diesen Menschen. Sie besteht den
+Screenshot-Test ohne Nachhilfe.
+
+Das zweite, was trägt, ist „Material — was du brauchst und was nicht".
+`HERKUNFT PRÜFEN` über Palo Santo: „*Bursera graveolens* steht auf der
+Roten Liste der IUCN als **nicht gefährdet** — die weit verbreitete
+Behauptung, die Art sei vom Aussterben bedroht, verwechselt sie meist
+mit *Bulnesia sarmientoi*". `HEIKLER ALS GEDACHT` über weißen Salbei,
+mit dem Hinweis auf die indigenen Nationen Nordamerikas, die sich gegen
+den Verkauf ausgesprochen haben. Und `ENTLASTUNG`: „Keine Kristalle,
+keine bestimmten Karten, kein Set für 60 Euro." Das ist der Markenkern
+aus `PRODUKT.md` Abschnitt 3 in Reinform, mit zwei Quellenverweisen
+darunter. In diesem Feld macht das niemand.
+
+Eine Beobachtung, die hier keinen Befund ergibt, weil sie der Prüferin
+gehört: Die Seite hat kein `#nivleiste`, null Elemente mit `ac-tech` und
+null mit `data-ab`. Stufe 0 und Stufe 2 ergeben Bild für Bild dieselbe
+Seite — gleiche Prüfsumme, gleiche Höhe. Sichtbar ist dabei auf Stufe 0
+unter anderem „Mond in Waage", „Neumond in Schütze", die Marke
+„3. Haus" in 9,5 Pixeln an jeder Kalenderkarte und „dein 10. Haus" in
+der dunklen Karte ganz oben.
+
+Die beiden Befunde handeln von derselben Sache aus zwei Richtungen: Die
+Mitte der Seite sagt zweimal dasselbe, und das Beste steht hinten.
+
+#### 04.12-1 · Der Kalender druckt den Abschnitt darüber noch einmal und sagt sechsmal denselben Satz
+
+**Zitat:** Von den 191 Sätzen der Seite mit sechs Wörtern oder mehr
+kommen 13 mehrfach vor. Alle 13 stehen in zwei direkt
+aufeinanderfolgenden Abschnitten: „Je nach Zeichen etwas anderes"
+(Pixel 6.064, 3.207 hoch) und „Dein Ritualkalender" (Pixel 9.271, 3.492
+hoch). Zusammen 6.699 Pixel, also 36 Prozent der Seite.
+
+Der häufigste steht **sechsmal** wörtlich da, in jeder Vollmondkarte:
+**„Vollmonde fragen nicht, was du anfangen willst, sondern was du nicht
+länger trägst."** Eine Vollmondkarte hat vierzig Wörter, und dreißig
+davon sind in allen sechs Karten dieselben. Variabel sind ein Thema, ein
+Zeichen, ein Datum, eine Hausziffer und ein Bereichsname:
+
+> „Was jetzt ans Licht kommt, gehört zum Thema **Zuhause und Herkunft**.
+> Vollmonde fragen nicht, was du anfangen willst, sondern was du nicht
+> länger trägst. Dazu gehört der Zettel vom Neumond in **Schütze** am
+> **09.12.** Im **10.** Haus: **Beruf und Sichtbarkeit**."
+
+Die sechs Neumondkarten dagegen sind nicht gleich — sie sind nur schon
+dagewesen. `kalenderBauen()` in `app.js` Zeile 296 setzt `t[1]`, und
+`zeichenBauen()` 20 Zeilen darüber setzt dasselbe `t[1]`. Deshalb steht
+„Iss etwas Gutes, langsam, ohne Bildschirm", „Eine Stunde ohne Plan.
+Wasser hilft — Bad, Dusche, See", „Tu etwas, bevor du es zu Ende gedacht
+hast" je zweimal auf der Seite, rund drei Bildschirme auseinander.
+
+Dazu, im selben Satz: Jede Vollmondkarte nennt **zwei verschiedene
+Lebensbereiche** und sagt nicht, welcher gilt. In allen sechs gehen sie
+auseinander — Krebs/`Zuhause und Herkunft` gegen `10. Haus: Beruf und
+Sichtbarkeit`, Löwe/`Gesehen werden` gegen `11. Haus: Freundschaft und
+Zukunft`, Waage/`Ausgleich und Nein` gegen `1. Haus: Auftreten und
+Selbstbild`. Die Einleitung des Abschnitts hat die Frage vorher
+beantwortet: „Mit Haus heißt: in welchem Lebensbereich deines Charts die
+Lunation landet — **dort gehört das Thema hin**."
+
+**Kosten:** Der Stimmen-Test, und diesmal hört man die Datenbank nicht
+an einem Satz, sondern am Rhythmus. Wer von Pixel 6.064 bis 12.763
+scrollt — das sind acht Bildschirme, der längste zusammenhängende Teil
+der Seite —, liest zwölf gute, konkrete Handgriffe und danach noch
+einmal dieselben zwölf, mit einem Datum davor. Beim zweiten „Fische-
+Lunationen sind die einzigen, bei denen Nichtstun die Handlung ist" ist
+der Eindruck nicht mehr „diese Seite hat viel", sondern „diese Seite
+füllt". Und bei den Vollmonden wird aus dem Füllen ein Verlust: Der
+Abschnitt „Das Vollmond-Ritual" eine Bildschirmhöhe weiter oben hat
+sechs nummerierte Schritte, die ein Mensch geschrieben hat — „Zweites
+Blatt. Nicht ‚Selbstzweifel' — das ist zu groß und zu vage." Die
+Vollmondkarten im Kalender erben davon nichts. Sie beschreiben, und zwar
+alle sechs mit demselben Satz. Das ist genau der Unterschied, den
+`PRODUKT.md` Abschnitt 3 als den eigentlichen Vorsprung führt: „ein
+Handgriff, nicht eine Einsicht. Beschreiben können es andere auch."
+
+Die zwei Bereiche kosten zusätzlich und anders. Wer den Kalender
+überfliegt, weil er wissen will, worum es am 24.12. geht, bekommt in
+vier Zeilen zwei Antworten und keinen Hinweis, welche seine ist. Ein
+Screenshot davon hilft niemandem weiter; die Freundin fragt zurück,
+welcher der beiden jetzt gemeint war.
+
+**Vorschlag:** Drei Änderungen an einer Stelle, alle in `inhalt.js` und
+`app.js`, keine neue Fläche.
+
+1. `ZTEXT` bekommt ein viertes Feld je Zeichen: den Handgriff für den
+   Vollmond, geschrieben wie `t[1]` für den Neumond geschrieben ist —
+   zwölf Sätze, einer pro Zeichen. Der Vollmondzweig in
+   `kalenderBauen()` setzt `t[3]` und lässt die feste Vorlage weg.
+   Damit verschwindet auch der zweite Bereich: Ohne
+   „gehört zum Thema <b>t[0]</b>" bleibt genau eine Zuordnung in der
+   Karte stehen, nämlich die aus dem Haus — die, die die Einleitung
+   angekündigt hat.
+2. Der Satz „Vollmonde fragen nicht, was du anfangen willst, sondern was
+   du nicht länger trägst" wandert in die `.sub` des Abschnitts. Dort
+   gilt er für alle zwölf Karten und steht einmal.
+3. Der Neumondzweig setzt statt `t[1]` das dritte Feld `t[2]` — den
+   Satz, den man aufschreiben kann („Ich fange an, bevor ich mich bereit
+   fühle."). Der ist auf der ganzen Seite noch nirgends gedruckt, er
+   gehört zu einem Datum, und er ist das Stück, das in einen Screenshot
+   passt. Der Handgriff steht drei Bildschirme weiter oben und braucht
+   keinen zweiten Abdruck.
+
+Dazu, nach der goldenen Regel aus `REGELN.md` Abschnitt 5, eine Prüfung
+in `rituale/pruefwerk.py`, die die Klasse schließt statt des Falls: Im
+gezeichneten Ergebnis darf kein Satz mit sechs Wörtern oder mehr zweimal
+vorkommen. Die Prüfung läuft am gerenderten Text, nicht am Quelltext,
+weil beide Abdrucke aus derselben Zeichenkette entstehen und im
+Quelltext nur einmal stehen — und sie bekommt nach Abschnitt 6e feste
+erfundene Beispiele unter sich, weil ihre Eingabe vom Himmel des Tages
+abhängt.
+
+#### 04.12-2 · Die Seite beantwortet ihren eigenen Titel bei 91 Prozent
+
+**Zitat:** Die Überschrift fragt etwas: **„Rituale — *und was sie
+wirklich tun.*"** Die Antwort steht zweimal auf der Seite, und beide
+Male bekommt sie keine Größe.
+
+Einmal bei Pixel 245, als Nebensatz in der grauen Einleitung, 16 Pixel,
+Farbe `rgb(94, 88, 77)`, sechs Zeilen: „Es verändert, ob du etwas tust —
+weil es **eine feste Zeit** hat, **einen Körper** braucht und **eine
+Spur** hinterlässt, an der du später nachsehen kannst."
+
+Und einmal ausgeschrieben bei Pixel **17.084 von 18.724** — nach
+zwanzig Bildschirmen, bei 91 Prozent der Seite (bei 1.280 Pixeln: 91,4
+Prozent). Dort steht ein einziger Kasten, 920 Pixel hoch, 184 Wörter,
+jedes davon 16 Pixel groß. Die drei Dinge sind darin Fettanfänge
+mitten im Fließtext, `font-size: 16px`, `font-weight: 700`, bei den
+Pixeln 17.199, 17.395 und 17.592. Was in ihnen steht, ist das Beste,
+was auf dieser Seite geschrieben wurde:
+
+> „**Einen Körper.** Anzünden, schreiben, falten, verbrennen. Was die
+> Hände getan haben, erinnert man anders als das, was man sich
+> vorgenommen hat. **Der Rauch wirkt nicht; der Griff zum Feuerzeug
+> schon, weil er den Bruch markiert zwischen vorher und jetzt.**"
+>
+> „**Eine Spur.** Ein Zettel mit Datum ist das ehrlichste Werkzeug, das
+> es gibt. In vier Wochen liest du nach, was du wolltest, und siehst, ob
+> es passiert ist. Keine Erinnerung ist so unbestechlich."
+
+Zum Vergleich die Größen der ganzen Seite: eine Überschrift mit 32
+Pixeln (bei 1.280: 33), neun mit 26, **eine einzige** Stelle mit 21, und
+danach kommt nichts mehr über 18. Dreißig Textstellen stehen bei 9,5
+Pixeln. Zwischen der Abschnittsüberschrift und dem Fließtext gibt es auf
+18.724 Pixeln Länge keine dritte Stufe.
+
+**Kosten:** Der Kauf-Test und der Screenshot-Test, beide an derselben
+Stelle. „Der Rauch wirkt nicht; der Griff zum Feuerzeug schon" ist der
+Satz, bei dem eine 28-Jährige denkt, dass hier jemand sitzt, der weiß,
+wovon er spricht — und der Satz, den sie fotografiert. Er steht hinter
+zwanzig Bildschirmen, von denen acht (Befund 04.12-1) zweimal dasselbe
+sagen. Dieselbe Rechnung trifft „Material — was du brauchst und was
+nicht": Beginn bei Pixel 13.888, also 74 Prozent. Die beiden Abschnitte,
+die diese Seite von Co-Star und The Pattern unterscheiden, machen
+zusammen 4.836 Pixel aus — und beide fangen erst im letzten Viertel an.
+
+Dahinter liegt kein Reihenfolgeproblem allein, sondern ein
+Größenproblem: Die Seite hat ihre Antwort schon bei Pixel 245 im Haus,
+gibt ihr aber dieselbe Größe und dieselbe graue Farbe wie dem Satz
+daneben. Was auf dieser Plattform eine Stufe im Vordergrund bekommt,
+entscheidet bisher der Abschnittsrang, nicht die Aussage. Deshalb hat
+„Welches Ritual gerade passt" 26 Pixel und „eine feste Zeit" 16.
+
+**Vorschlag:** Die Einleitung `p.lede` in `koerper.html` wird zur
+Dreierreihe, in genau der Kartenform, die die Seite 6.000 Pixel weiter
+unten schon benutzt — `.zk` aus `#zeichenraster`: kleiner Kicker in
+Versalien, Name darüber, ein Satz darunter. Drei Karten, nebeneinander
+bei 1.280, untereinander bei 390:
+
+```
+FESTE ZEIT   Der Mond entscheidet, wann du über dein Leben nachdenkst —
+             zwölf- bis dreizehnmal im Jahr, ohne dass du den Termin setzt.
+KÖRPER       Anzünden, schreiben, falten, verbrennen. Was die Hände getan
+             haben, erinnert man anders als das, was man sich vornimmt.
+SPUR         Ein Zettel mit Datum. In vier Wochen liest du nach, was du
+             wolltest, und siehst, ob es passiert ist.
+```
+
+Die Sätze sind nicht neu zu schreiben, sie stehen gekürzt im Kasten bei
+17.084. Keine neue Farbe, keine neue Schrift, kein neuer Rahmentyp —
+nur die Stufe, die der Satz vorher nicht hatte.
+
+Der Kasten unten behält, was nach zwanzig Bildschirmen dorthin gehört:
+den vierten Absatz („Und was es nicht kann: Es ersetzt keine
+Entscheidung, kein Gespräch, keine Ärztin und kein Geld") und den
+`.tip`-Kasten für die Coachin. Die Überschrift dort heißt dann „Was ein
+Ritual nicht kann" — die andere Hälfte steht jetzt oben, wo der Titel
+sie versprochen hat. Und wenn Befund 04.12-1 erledigt ist, rückt
+„Material" um die Höhe nach vorn, die der Kalender verliert, ohne dass
+an seiner Stelle in der Reihenfolge etwas geändert werden muss.

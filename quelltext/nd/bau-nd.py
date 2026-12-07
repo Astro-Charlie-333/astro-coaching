@@ -204,11 +204,7 @@ probe = r'''
 const {chromium}=require('playwright');
 (async()=>{
 const f=[]; const b=await chromium.launch();
-const VERBOTEN=['Konjunktion','Quadrat','Trigon','Sextil','Opposition','Orbis','Transit','Aszendent','Deszendent','Whole','Placidus',
- 'Radix','Haus','Häuser','Hauses','Mondknoten','MC','IC','Planet','Planeten','Placement','Placements',
- 'Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische',
- 'Sonne','Mond','Merkur','Venus','Mars','Jupiter','Saturn','Uranus','Neptun','Pluto'];
-const wort=(t,x)=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+x+'(?![A-Za-zÄÖÜäöüß])').test(t);
+/*STUFE0*/
 const ueber=async(pg,wo)=>{ const r=await pg.evaluate(()=>{const w=document.documentElement.clientWidth; const r=[];
   document.querySelectorAll('body *').forEach(e=>{ if(e.closest('.nd-tabbox')) return; const bb=e.getBoundingClientRect();
     if(bb.width>0&&(bb.right>w+1.5||bb.left<-1.5)) r.push(e.tagName+'.'+(e.className.baseVal===undefined?e.className:'')+' '+Math.round(bb.right)); });
@@ -216,7 +212,7 @@ const ueber=async(pg,wo)=>{ const r=await pg.evaluate(()=>{const w=document.docu
   if(r.r.length||r.sw>r.w+1) f.push(wo+': läuft auf 390px über: '+r.r.join(' | ')); };
 const stufe0=async(pg,wo)=>{ await pg.evaluate(()=>AC_NIV.setzen(0)); await pg.waitForTimeout(300);
   const t=await pg.evaluate(()=>document.body.innerText);
-  const m=VERBOTEN.filter(x=>wort(t,x)); if(m.length) f.push(wo+', Stufe 0: '+m.join(', '));
+  const m=AC_STUFE0(t); if(m.length) f.push(wo+', Stufe 0: '+m.join(', '));
   if(/\d°/.test(t)) f.push(wo+', Stufe 0: Gradzahlen');
   const s=await pg.evaluate(()=>({h:document.querySelector('.nd-hinweis').checkVisibility(), c:document.getElementById('chart').checkVisibility(),
     teile:['verstehen','abklaerung','leben'].every(i=>document.getElementById(i).checkVisibility())}));
@@ -287,6 +283,17 @@ await ueber(q,'mit Profil, Stufe 0');
 console.log(JSON.stringify({fehler:f})); await b.close();})();
 '''
 pp = hier / '.probe-nd.js'
+# Die Wortliste kommt aus `rituale/pruefwerk.py` und nicht von Hand
+# (Aufgabe 101). „MC" und „IC" gehen als `extra` mit: Sie sind hier
+# Mechanik, stehen aber auf 22 bzw. 12 Seiten der Plattform auch im
+# Fachtext, und eine zweibuchstabige Zeichenfolge in der gemeinsamen
+# Liste schlägt irgendwann auf etwas an, was keine Mechanik ist
+# (REGELN.md 6e). Wer sie dort haben will, prüft das zuerst nach.
+probe = probe.replace('/*STUFE0*/',
+                      pruefwerk.stufe0_js(extra=('MC', 'IC')))
+# Gegenprobe: Das eingesetzte Stück muss die Regel wirklich mitbringen.
+if 'AC_STUFE0' not in probe or 'Aszendenten' not in probe:
+    raise SystemExit('die Stufe-0-Liste ist nicht in die Rauchprobe gekommen')
 pp.write_text(probe.replace('ZIEL', str(ziel)), encoding='utf-8')
 try:
     r = subprocess.run(['node', str(pp)], capture_output=True, text=True, timeout=200)

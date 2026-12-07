@@ -1650,7 +1650,7 @@ else:
 # ── Wer eine Seite zeichnet, liest ihre Zahlen nach (Aufgabe 65) ──
 # `pruefwerk.pruefe_dezimalpunkte` gibt es seit dem 2026-11-26, und
 # sie fängt eine Fehlerklasse, die kein Blick in den Quelltext findet:
-# Die Zahl entsteht erst beim Rendern. Gerufen hat sie bis heute genau
+# Die Zahl entsteht erst beim Rendern. Gerufen hat sie lange genau
 # ein Bau — und auf `reading.html` stand deshalb weiter „(1.6°)" und
 # „Feuer 0.0 · Erde 6.0".
 #
@@ -1658,18 +1658,35 @@ else:
 # **Eine Prüfung, die nicht aufgerufen wird, ist keine.** Hier wird
 # nachgezählt, welcher Bau mit einer Rauchprobe sie am gezeichneten
 # Text aufruft. Die Liste kann nur schrumpfen.
+#
+# Stand vom 2026-12-03: sechs Bauten dazu, und der erste davon hat
+# gleich etwas gefunden — auf der **Startseite** stand „1.1°", „2.6°"
+# und „Orbis 3.00°", also auf der Seite, die jede Besucherin zuerst
+# sieht. `heute-app.js` hat die Zahl mit `toFixed` selbst zu Text
+# gemacht, statt über `AC_KOMMA`; die Balkenbreite im `style` bleibt
+# beim Punkt, weil CSS ihn verlangt.
+#
+# Was den Zuwachs vorher aufgehalten hat, lag in der Regel selbst:
+# Sie las ein Geburtsdatum in deutscher Schreibung („9.3.1975") als
+# krumme Zahl, und damit konnte keine Seite sie rufen, die Daten
+# zeigt — die meisten Arbeitsseiten der Praxis also. Seit dem
+# 2026-12-03 erkennt `pruefwerk` ein Datum an seiner Form
+# (REGELN.md 6e, Punkt 1), und `praxis.html` ruft die Regel.
 PUNKT_OFFEN = {
     'analyse/bau-analyse.py', 'begleitung/bau-begleitung.py',
-    'bereiche/bau-bereiche.py', 'bez/bau-bez.py', 'dossier/bau-dossier.py',
+    'bez/bau-bez.py', 'dossier/bau-dossier.py',
     'ereignis/bau-ereignis.py', 'geist/bau-geist.py',
-    'haeuser/bau-haeuser.py', 'karte/bau-karte.py', 'kern/bau-heute.py',
-    'kern/bau-ich.py', 'leitfaden/bau-leitfaden.py', 'monat/bau-monat.py',
-    'mond/bau-mond.py', 'nd/bau-nd.py', 'planeten/bau-planeten.py',
+    'haeuser/bau-haeuser.py', 'karte/bau-karte.py',
+    'leitfaden/bau-leitfaden.py', 'monat/bau-monat.py',
+    'nd/bau-nd.py', 'planeten/bau-planeten.py',
     'raeume/bau-raeume.py', 'rituale/bau-zauber.py', 'start/bau-start.py',
-    'zahlen/bau-zahlen.py', 'zeit/bau-zeit.py', 'app/bau-app.py',
+    'zeit/bau-zeit.py', 'app/bau-app.py',
     'baukasten/bau-baukasten.py', 'schriften/bau-schriften.py',
-    'karte/bau-tiefe.py', 'werkstatt/bau-werkstatt.py'}
-PUNKT_DURCH = {'oph/bau-oph.py', 'niveau/bau-reading.py'}
+    'karte/bau-tiefe.py'}
+PUNKT_DURCH = {'oph/bau-oph.py', 'niveau/bau-reading.py',
+               'bereiche/bau-bereiche.py', 'kern/bau-heute.py',
+               'kern/bau-ich.py', 'mond/bau-mond.py',
+               'werkstatt/bau-werkstatt.py', 'zahlen/bau-zahlen.py'}
 
 _PUNKTAUFRUF = re.compile(r'\bpruefwerk\.pruefe_dezimalpunkte\s*\(')
 
@@ -1815,6 +1832,83 @@ if grossfehler:
 else:
     print(f'  {len(gross_ruft)} von {len(alle_bauten)} Bauten verriegeln den'
           f' großen Satzanfang gegen eine eigene Fassung')
+
+# ── Auf Stufe 0 kein Fachwort — eine Liste, nicht acht (Aufgabe 101)
+# `REGELN.md` Abschnitt 2 ist die Grundregel der Plattform, und
+# Abschnitt 5 verlangt sie von jedem `bau-*.py`. Die Wortliste dazu
+# stand bis zum 2026-12-04 in acht Bauten einzeln, in acht
+# verschiedenen Fassungen — fünf davon noch ein zweites Mal als
+# JS-Kopie in der Rauchprobe, also dreizehn Fassungen für eine Regel.
+# Das ist die Lage von `pruefe_handgriffe` vor dem 5.11.: Nach der
+# ersten Verschärfung sind zwölf davon veraltet.
+#
+# Dieselbe Lehre wie bei den Zahlen und beim großen Satzanfang: Eine
+# Prüfung, die nicht aufgerufen wird, ist keine. Wer sie ruft, wird
+# hier nachgezählt, und die Liste kann nur schrumpfen.
+#
+# Die Vereinigung der acht war selbst der Befund: Jede kannte Wörter,
+# die den anderen sieben fehlten, und beim ersten Aufruf fiel sofort
+# etwas auf — auf `ereignisse-lesen.html` stand auf Stufe 0 „ein
+# Planet dreht" und die Liste fremder Rechner mit „Progressionen"
+# darin. Beides ist repariert.
+STUFE0_OFFEN = {
+    'analyse/bau-analyse.py', 'baukasten/bau-baukasten.py',
+    'begleitung/bau-begleitung.py', 'dossier/bau-dossier.py',
+    'geist/bau-geist.py', 'haeuser/bau-haeuser.py',
+    'karte/bau-karte.py', 'karte/bau-tiefe.py',
+    'kern/bau-heute.py', 'mond/bau-mond.py', 'oph/bau-oph.py',
+    'planeten/bau-planeten.py', 'raeume/bau-raeume.py',
+    'rituale/bau-zauber.py', 'schriften/bau-schriften.py',
+    'start/bau-start.py', 'werkstatt/bau-werkstatt.py',
+    'zahlen/bau-zahlen.py', 'zeit/bau-zeit.py'}
+STUFE0_DURCH = {'app/bau-app.py', 'bereiche/bau-bereiche.py',
+                'bez/bau-bez.py', 'ereignis/bau-ereignis.py',
+                'kern/bau-ich.py', 'leitfaden/bau-leitfaden.py',
+                'monat/bau-monat.py', 'nd/bau-nd.py',
+                'niveau/bau-reading.py'}
+
+# Gerufen wird auf zwei Wegen, und beide zählen: `pruefe_stufe0` liest
+# den Text in Python, `stufe0_js` gibt dieselbe Liste samt Gegenprobe
+# an eine Rauchprobe heraus, die im Browser entscheidet.
+_STUFE0AUFRUF = re.compile(r'\bpruefwerk\.(?:pruefe_stufe0|stufe0_js)\s*\(')
+
+
+def _ruft_stufe0(quelle):
+    return bool(_STUFE0AUFRUF.search(re.sub(r'(?m)^[ \t]*#.*$', '', quelle)))
+
+
+# Feste Beispiele (REGELN.md 6e), dieselbe Falle wie bei den Zahlen:
+# Der Name steht auch im Kommentar daneben.
+assert _ruft_stufe0('fehler += pruefwerk.pruefe_stufe0(t, "x")')
+assert _ruft_stufe0("probe.replace('/*S*/', pruefwerk.stufe0_js(extra=('MC',)))")
+assert _ruft_stufe0('  for m in pruefwerk.pruefe_stufe0( t ):  # je Stufe')
+assert not _ruft_stufe0('# ruft pruefwerk.pruefe_stufe0(t) auf')
+assert not _ruft_stufe0('x = pruefe_stufe0')
+assert not _ruft_stufe0('')
+
+stufe0_ruft = {b for b in alle_bauten
+               if _ruft_stufe0((hier / b).read_text(encoding='utf-8'))}
+stufe0fehler = []
+if alle_bauten != STUFE0_OFFEN | STUFE0_DURCH:
+    stufe0fehler.append('die Liste der Bauten stimmt nicht: '
+                        + ', '.join(sorted(alle_bauten
+                                           ^ (STUFE0_OFFEN | STUFE0_DURCH))))
+if stufe0_ruft - STUFE0_DURCH:
+    stufe0fehler.append('ruft die gemeinsame Liste, steht aber unter OFFEN: '
+                        + ', '.join(sorted(stufe0_ruft - STUFE0_DURCH))
+                        + ' — nach STUFE0_DURCH verschieben')
+if STUFE0_DURCH - stufe0_ruft:
+    stufe0fehler.append('steht unter DURCH, ruft die Liste aber nicht: '
+                        + ', '.join(sorted(STUFE0_DURCH - stufe0_ruft))
+                        + ' — der Riegel ist aus dem Bau gefallen')
+if stufe0fehler:
+    for r in stufe0fehler:
+        print('  STUFE 0: ' + r)
+    fehlgeschlagen.append('die Stufe-0-Regel wird nicht überall gerufen')
+else:
+    print(f'  {len(stufe0_ruft)} von {len(alle_bauten)} Bauten halten Stufe 0'
+          f' über die gemeinsame Wortliste frei von Fachsprache'
+          f' — noch {len(STUFE0_OFFEN)} mit eigener Fassung oder ohne')
 
 print('=' * 62)
 print(f'  {time.time() - t0:.0f} Sekunden')
