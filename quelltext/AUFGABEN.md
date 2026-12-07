@@ -1417,6 +1417,45 @@ absichtlich eingesetztes „1.6°" den Bau abbricht, während der Satz
 mit dem Datum durchgeht — beides mit festen Beispielen.
 
 
+### 120 · `rituale.html` sagt zwölf Handgriffe zweimal und sechsmal denselben Vollmondsatz
+Aus dem Gestaltungsdurchgang vom 2026-12-04 (Befund 04.12-1) zu
+`rituale.html`. Von den 191 Sätzen der gezeichneten Seite mit sechs
+Wörtern oder mehr kommen 13 mehrfach vor, und alle 13 stehen in den
+zwei aufeinanderfolgenden Abschnitten „Je nach Zeichen etwas anderes"
+(Pixel 6.064, 3.207 hoch) und „Dein Ritualkalender" (Pixel 9.271, 3.492
+hoch) — zusammen 36 Prozent der Seitenhöhe bei 390 Pixeln.
+
+Der Grund steht in `rituale/app.js`: `zeichenBauen()` setzt in Zeile 280
+`t[1]` aus `ZTEXT`, und `kalenderBauen()` setzt in Zeile 296 für jeden
+Neumond dasselbe `t[1]`. Der Vollmondzweig in Zeile 302 benutzt `t[1]`
+gar nicht, sondern eine feste Vorlage: Von den vierzig Wörtern einer
+Vollmondkarte sind dreißig in allen sechs Karten dieselben, darunter
+sechsmal wörtlich „Vollmonde fragen nicht, was du anfangen willst,
+sondern was du nicht länger trägst". Das dritte Feld `t[2]` — der Satz
+zum Aufschreiben — wird auf der ganzen Seite nirgends gedruckt.
+
+Dieselbe Vorlage erzeugt nebenbei zwei Lebensbereiche in einer Karte,
+die in allen sechs Fällen auseinandergehen („gehört zum Thema Zuhause
+und Herkunft" aus `t[0]` gegen „Im 10. Haus: Beruf und Sichtbarkeit" aus
+`HAUSTHEMA`), obwohl die Einleitung des Abschnitts vorher sagt, welcher
+gilt: „Mit Haus heißt: in welchem Lebensbereich deines Charts die
+Lunation landet — dort gehört das Thema hin."
+
+**Fertig, wenn:** im gezeichneten `rituale.html` bei 390 und bei 1.280
+Pixeln kein Satz mit sechs Wörtern oder mehr zweimal vorkommt; `ZTEXT`
+je Zeichen ein viertes Feld mit dem Handgriff für den Vollmond trägt und
+der Vollmondzweig es statt der festen Vorlage setzt; jede Kalenderkarte
+genau einen Lebensbereich nennt, nämlich den aus dem Haus; der Satz
+„Vollmonde fragen nicht …" einmal in der `.sub` des Abschnitts steht;
+und `rituale/pruefwerk.py` nach der goldenen Regel aus `REGELN.md`
+Abschnitt 5 den Bau abbricht, sobald im **gezeichneten** Text ein Satz
+mit sechs Wörtern oder mehr doppelt auftaucht — gemessen am Ergebnis
+und nicht am Quelltext, weil beide Abdrucke aus derselben Zeichenkette
+entstehen, und nach Abschnitt 6e gegen feste erfundene Profile und ein
+festes Datum gehalten, weil die Kalenderkarten vom Himmel des Tages
+abhängen.
+
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
