@@ -26,6 +26,11 @@ if not sich.exists():
     sich.write_text(ziel.read_text(encoding='utf-8'), encoding='utf-8')
 s = sich.read_text(encoding='utf-8')
 
+# Prüfungen, die mehr als eine Seite angehen, stehen an einer Stelle
+# (REGELN.md Abschnitt 5).
+sys.path.insert(0, str(rit))
+import pruefwerk                                        # noqa: E402
+
 fehler = []
 ANKER = {
     'Zufallsknopf':   '<div class="zufall"><button class="btn2" id="zufall">',
@@ -199,6 +204,15 @@ if pr:
 print(f'planeten-in-haeusern.html  {ziel.stat().st_size:,} Bytes nachgerüstet')
 for h in hinweise:
     print('  Hinweis: ' + h)
+# ── Der gezeichnete Text hält die Zahlenregel (Aufgabe 100) ─────
+#     Die Zahl mit dem Punkt entsteht erst beim Zeichnen — kein Blick
+#     in den Quelltext findet sie. Abgelesen wird der sichtbare Text
+#     auf jeder Wissensstufe, und zwar an **einer** Stelle für alle
+#     Bauten (`pruefwerk.seitentexte`). Die Gegenprobe steht dort mit
+#     drin: Ein Riegel, der heute nichts findet, sagt nichts darüber,
+#     ob er morgen noch etwas fände (REGELN.md 6e).
+fehler += pruefwerk.pruefe_gezeichneten_text(ziel)
+
 for f in fehler:
     print('  FEHLER: ' + f)
 sys.exit(1 if fehler else 0)
