@@ -37,6 +37,47 @@ Adresse weiterleitet.
 Netlify-Konto und die Adressumstellung, also etwas außerhalb des
 Repositoriums. Die Anleitung dazu liegt in `NETLIFY-ANLEITUNG.md`.*
 
+### 127 · Die Selbstübernahme startet seit dem 2026-12-03 nicht mehr
+Gefunden beim Abliefern von Aufgabe 100 am 2026-12-08. Die Prüfung
+von Pull Request #142 war grün, der Zweig sauber, der Stand aktuell —
+und nichts passierte. `auto_merge` war leer.
+
+Der Grund: Der Ablauf `Selbstübernahme` endet bei **jedem** Lauf mit
+`startup_failure`, und zwar ohne einen einzigen Job. Er ist nie
+gestartet. Das ist kein Einzelfall und kein Zufall des Tages:
+
+    2026-12-02  success          taeglich/2026-12-02
+    2026-12-03  startup_failure  taeglich/2026-12-03
+    …           startup_failure  (11 weitere, sechs Zweigarten)
+    2026-12-08  startup_failure  taeglich/2026-12-08
+
+81 Läufe sind vorher durchgegangen, 13 in Folge nicht. Die Datei
+selbst ist seit dem 2026-11-18 unverändert und ihr YAML ist gültig,
+der Grund liegt also nicht im Repositorium. `startup_failure` ohne
+Job und ohne Anmerkung heißt bei GitHub fast immer: eine Einstellung
+außerhalb der Dateien — Actions eingeschränkt, ein Ausgabelimit
+erreicht, oder `pull_request_target` durch eine Richtlinie gesperrt.
+Diese Einstellungen sind aus der täglichen Arbeit nicht lesbar
+(HTTP 403) und gehören Mandy.
+
+Was das heißt, solange es so ist: **Jeder Pull Request der Agentinnen
+bleibt liegen, auch wenn alles grün ist.** Er wartet auf einen Klick.
+
+Und die Lehre dazu ist die aus `REGELN.md` 6c, nur eine Ebene höher.
+Dort steht, warum die Selbstübernahme eine Automatik ist und keine
+Anweisung: „Was verlässlich sein soll, gehört in die Maschine." Diese
+Maschine war sechs Tage lang aus, und gemerkt hat es niemand — weil
+niemand nachsieht, ob ein Ablauf, der existiert, auch startet. Das
+ist dieselbe Falle wie bei Aufgabe 100: Ein grüner Haken sagt nichts
+darüber, ob etwas gelaufen ist.
+**Fertig, wenn:** die Ursache bei GitHub behoben ist und ein Lauf der
+Selbstübernahme wieder `success` zeigt; und etwas Dauerhaftes merkt,
+wenn ein Ablauf nicht startet — nicht ein Mensch, der nachsieht.
+Denkbar ist ein Schritt am Ende der Prüfung, der den letzten Lauf der
+Selbstübernahme abfragt und rot wird, sobald er nicht gestartet ist;
+dann meldet sich der Ausfall am Pull Request selbst, so wie es der
+Ablauf für eine rote Prüfung schon tut.
+
 ### 99 · `niveau.js` schreibt den Satzanfang selbst groß
 *Hieß bis zum 2026-12-02 „Elf Dateien …". Es ist noch eine.*
 
