@@ -1521,6 +1521,49 @@ nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
+### 126 · `zauber.html` nennt sieben ausbleichende Steine nicht, und der Merkzettel steht bei 89 Prozent
+Aus dem Gestaltungsdurchgang vom 2026-12-11 (Befund 11.12-1) zu
+`zauber.html`. Der Abschnitt „Die Steine" verspricht in seiner
+Unterzeile bei Pixel 12.810 „den praktischen Teil, der in den meisten
+Läden fehlt: welcher kein Wasser verträgt und welcher in der Sonne
+ausbleicht". Diese Antwort steht zweimal auf der Seite, einmal in den
+Daten und einmal von Hand.
+
+Von Hand steht sie in `rituale/zauber-inhalt.js`, Zeile 217 und 219.
+Die Wasserliste nennt acht Steine, und `STEINE` führt genau diese acht
+mit `wasser:false`. Die Sonnenliste nennt fünf — mit `sonne:false`
+stehen dort **zwölf**. Es fehlen Labradorit, Lapislazuli, Malachit,
+Mondstein, Rauchquarz, Smaragd und Türkis, und alle sieben tragen auf
+ihrer eigenen Karte die Marke `bleicht in der Sonne`. Wer die
+Zusammenfassung liest statt 26 Karten, legt ihren Mondstein aufs
+Fensterbrett.
+
+Dazu die Stelle: Die zusammengefasste Fassung beginnt bei Pixel 17.998
+von 20.124, also bei 89,4 Prozent der Seite (bei 1.280 Pixeln: 9.155
+von 10.206, 89,7 Prozent), als Fettanfang in 14,2 Pixeln mitten im
+Fließtext. Verteilt steht dieselbe Sache als 26 Marken in 9,5 Pixeln
+über 4.842 Pixel. Beide Formen sind nicht fotografierbar, und es ist
+das einzige Stück dieser Seite, das eine Freundin ohne das Chart dieser
+Person gebrauchen kann (`PRODUKT.md` Abschnitt 2, Punkt 3).
+
+**Fertig, wenn:** die beiden Pflegesätze aus `STEINE` gebaut werden
+statt von Hand zu stehen — über `filter(s=>!s.wasser)` und
+`filter(s=>!s.sonne)`, mit den Begründungen („löst sich tatsächlich
+auf", „gibt Kupfer ab", „rosten") als optionalem Feld `grund` am Stein,
+damit sie nicht verlorengehen; im gezeichneten `zauber.html` bei 390
+und bei 1.280 Pixeln jeder Stein mit `sonne:false` im Sonnensatz und
+jeder mit `wasser:false` im Wassersatz vorkommt und keiner darin steht,
+der die Marke nicht trägt; über `#steinfilter` eine Karte in der Form
+`.st-k` steht, die beide Gruppen als zwei Namenszeilen zeigt und in
+einen Bildschirm bei 390 Pixeln passt; und `rituale/pruefwerk.py` nach
+der goldenen Regel aus `REGELN.md` Abschnitt 5 den Bau abbricht, sobald
+eine Zusammenfassung im **gezeichneten** Text eine andere Teilmenge
+nennt als die Liste, aus der die Karten entstehen — in beide Richtungen
+geprüft und nach Abschnitt 6e gegen feste erfundene Beispiele gehalten
+(eine Dreierliste, die durchgehen muss, dieselbe mit einem fehlenden
+und einem überzähligen Namen, die anschlagen müssen).
+
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
