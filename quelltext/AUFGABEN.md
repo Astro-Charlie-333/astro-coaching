@@ -1521,6 +1521,85 @@ nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
+### 126 · Der Beobachtungskasten auf `weg.html` lobt, widerspricht sich oder bleibt leer
+Siehe Prüfung vom 2026-12-11 als Die Andersgebaute, Befund 1. Der blaue
+Kasten „Heute beobachten" auf `weg.html` ist die einzige Stelle der
+Plattform, die eine Besucherin nur ein Tippen kostet („Ein Tippen,
+fertig"). Über zwölf erfundene Profile am selben Tag nachgestellt:
+**Sechs von zwölf** bekommen keinen Text, sondern eine Lücke —
+„Ein Transit berührt heute deinen ASC." (ebenso MC, Mond) —, darunter
+die Frage „Zeigt sich das heute bei dir?". **Zwei** bekommen Lob und
+Tadel aneinandergeklebt, ohne ein Wort dazwischen: „Wille und Tat
+greifen ineinander. Du setzt um, was du dir vornimmst, ohne dich zu
+überwinden. Dein Wollen und dein Handeln geraten sich in die Quere."
+**Eines** bekommt Schmeichelei: „Du spürst Stimmungen, bevor sie
+ausgesprochen sind. Das ist eine echte Gabe." **Zwei** bekommen
+wortgleich denselben Text für verschiedene Winkel („Sonne Trigon Merkur"
+und „Sonne Quadrat Merkur" ergeben beide „Denken und Wesen sind eins").
+Dazu trägt jede Fassung auf Stufe „Neu" die Kopfzeile „Neptun Trigon
+Mond" und die Zeile „Orbis 0.12° · sehr eng" — am Rechner im selben Bild
+wie die Zusage der Stufenleiste („keine Fachbegriffe, keine Grade, keine
+Planetennamen", 395 Pixel gegen 812).
+
+`PRODUKT.md` Abschnitt 5: „Keine Schmeichelei." `REGELN.md` Abschnitt 6d:
+Ein gebauter Satz nennt eine Folge und klebt nicht zwei Zustände
+aneinander. `REGELN.md` Abschnitt 2a führt „Orbis" in der Spalte Mechanik
+mit dem Vermerk **nie**, Abschnitt 4 verlangt das Komma. Was daran hängt,
+ist die Zählung darunter: „Nach etwa zehn Beobachtungen wird es
+aussagekräftig" — zehn Antworten auf eine unverständliche Frage sind
+keine Daten über die Besucherin.
+**Fertig, wenn:** der Kasten gar nicht gezeichnet wird, wo für den Winkel
+kein Text vorliegt (statt des Platzhalters „Ein Transit berührt heute
+deinen …"), und die Lücke über `AC_FUELL` aus `kern/fuellen.js`
+abbricht statt leer zu werden; jede Fassung entweder eine Aussage trägt
+oder beide Seiten ausdrücklich als Möglichkeiten nennt, nie beides
+hintereinander als Feststellung; kein Wertungswort („Gabe", „Geschenk",
+„Talent") mehr darin steht; verschiedene Winkel zwischen denselben zwei
+Punkten verschiedene Texte ergeben; die Kopfzeile auf Stufe 0 sagt, was
+passiert, während Name, Winkel und Orbis in `ac-tech` mit `data-ab="2"`
+warten; und der Bau von `weg.html` nach der goldenen Regel aus
+`REGELN.md` Abschnitt 5 abbricht, sobald im auf Stufe 0 **gezeichneten**
+Text des Kastens ein Platzhaltersatz, ein Wertungswort oder ein Begriff
+aus der Spalte Mechanik steht — gegen feste erfundene Profile und ein
+festes Datum gehalten (`REGELN.md` Abschnitt 6e), weil der Kasten den
+engsten Winkel des Tages nimmt und eine Prüfung mit einem einzigen Profil
+am Prüftag zufällig grün war.
+
+### 127 · Die zwölf Räume haben keine Tür
+Siehe Prüfung vom 2026-12-11 als Die Andersgebaute, Befund 2. Die
+Kopfnavigation führt Start · Dein Bild · Jetzt · Wissen; die zwölf
+Themenräume stehen nicht darin. `index.html` (36 Verweise),
+`bereiche.html` und `uebersicht.html` (48 Verweise, darunter `weg.html`)
+verweisen auf keinen Raum und nicht auf `raeume.html`. Der einzige Weg
+hinein ist der Fußverweis „← Anders arbeiten · Die Themenräume" auf
+`wissen.html`, am Telefon bei 7.935 von 8.294 Pixeln, am Rechner bei
+4.521 von 4.773 — unter allen neun Regalen. Die Suche derselben Seite
+findet die Räume nicht: „anders verdrahtet" gibt vier Treffer, keiner
+davon der gleichnamige Raum; „Themenraum", „Raum", „überlastet",
+„Erschöpfung" geben null. Die Bibliothek zählt sich selbst als „89
+Seiten" — ohne die Räume.
+
+Kein toter Verweis, `pruefe-alles.py` hat hier nichts zu melden. Es fehlt
+keine Datei, es fehlt die Tür. Die Räume sind die Seiten, die für die
+Andersgebaute und die Begleitete gebaut sind („Kurz / Ausführlich /
+Visuell", „Fang oben an", „Nicht alles auf einmal"), und sie sind die
+einzigen ausgelieferten Seiten, die von der Landeseite aus nicht
+erreichbar sind.
+**Fertig, wenn:** „Die Räume" als fünfter Eintrag in der Kopfnavigation
+jeder Seite steht; die Bibliothekssuche die zwölf Räume mit Titel,
+Leitfrage und Facettennamen führt, sodass „überlastet" den Raum „Anders
+verdrahtet" findet und „anders verdrahtet" ihn an erster Stelle zeigt;
+die Zählung der Bibliothek die Räume mitzählt; und die Rauchprobe aus
+`REGELN.md` Abschnitt 5 für jede ausgelieferte Seite zählt, über wie
+viele Verweise sie von `index.html` aus erreichbar ist, und abbricht,
+sobald eine Seite gar nicht oder nur über einen einzigen Verweis
+erreichbar ist. Dazu eine zweite Prüfung an der Suche: Jede gelistete
+Seite muss von ihrem eigenen Titel als Treffer gefunden werden — gegen
+feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil eine Suche, die
+heute grün ist, nur heißen kann, dass die geprüften Wörter zufällig im
+Index standen.
+
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
