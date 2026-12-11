@@ -1772,3 +1772,212 @@ Ritual nicht kann" — die andere Hälfte steht jetzt oben, wo der Titel
 sie versprochen hat. Und wenn Befund 04.12-1 erledigt ist, rückt
 „Material" um die Höhe nach vorn, die der Kalender verliert, ohne dass
 an seiner Stelle in der Reihenfolge etwas geändert werden muss.
+
+### 08.12.2026 · `zauber.html` — Zimt, Rosen, Steine
+
+Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
+erfundenen Profil (17.05.1991, 19:42, Leipzig, Wohnort Köln).
+Seitenhöhe bei 390: 19.861 Pixel, also gut dreiundzwanzig Bildschirme
+— die längste Seite, die in dieser Reihe bisher drankam. Bei 1.280:
+10.064. Keine Fehler in der Konsole; über den Rand laufen nur die
+Wahlknöpfe, und die sollen es (`.chips{overflow-x:auto}`).
+
+Die Einschränkung, die seit dem 06.11. unter jedem Durchgang stand,
+ist weg: Die Schriften liegen jetzt selbst ausgeliefert im
+Repositorium (`schriften/`), und alle drei standen hier auf
+`loaded` — Jost, DM Sans, JetBrains Mono. Das ist die erste Seite
+dieser Reihe, die mit ihrem echten Schriftbild beurteilt wurde.
+
+Was trägt: Der erste Bildschirm, auf beiden Breiten. „Zimt, Rosen,
+*Steine.*" ist ein Versprechen und keine Rubrik, und noch im selben
+Bildschirm steht die dunkle Karte: `JETZT GERADE`, „Stunde der Sonne",
+„Diese Stunde läuft noch bis **09:43**, dann übernimmt Venus",
+darunter „Heute ist **Dienstag**, der Tag des Mars — das färbt alle
+24 Stunden." Das ist eine Uhr, die sonst niemand hat, sie steht im
+ersten Bildschirm, und sie sagt eine Uhrzeit statt einer Stimmung.
+
+Das zweite, was trägt, sind die Ritualkarten unter „Wofür du gerade
+arbeitest" — „Die Zimtschwelle": „Eine Prise gemahlener Zimt in die
+hohle Hand … über die Schwelle in die Wohnung pusten — **hinein,
+nicht hinaus** … er dauert zwanzig Sekunden, und genau deshalb macht
+man ihn zwölfmal im Jahr statt einmal." Das ist der Handgriff aus
+`PRODUKT.md` Abschnitt 3 in Reinform. Und „Dein eigener Draht" bei
+Pixel 4.298: `DEIN TAG` Dienstag, `DEIN METALL` Eisen, `DEINE STEINE`
+Karneol, Roter Jaspis, Granat, Hämatit. Eine Karte, die allein steht,
+in einen Bildschirm passt und über diesen Menschen spricht. Sie
+besteht den Screenshot-Test ohne Nachhilfe.
+
+Drei Beobachtungen, die hier keinen Befund ergeben, weil sie woanders
+hingehören:
+
+* Stufe 0 und Stufe 2 ergeben Bild für Bild dieselbe Seite — gleiche
+  Prüfsumme, gleiche Höhe, kein `#nivleiste`, null `ac-tech`, null
+  `data-ab`. Sichtbar ist dabei auf Stufe 0 unter anderem „dein 2.
+  Haus", „♐ Schütze", „Dein Aszendent steht in Skorpion" und
+  „Chartherrscher". Das ist `REGELN.md` Abschnitt 2 und gehört der
+  Prüferin, nicht der Gestalterin.
+* In der dunklen Karte und in den Zielkarten rendert das
+  Tierkreiszeichen als farbiges Emoji — ein blauer Kreis zwischen
+  Messing und Creme, während die sieben Planetenglyphen daneben
+  sauber einfarbig stehen. Das ist dieselbe Klasse wie Aufgabe 6, nur
+  nicht in `strategie/`, sondern auf einer öffentlichen Seite. Ob es
+  auf jedem Gerät so aussieht, kann dieser Durchgang nicht sagen;
+  dass es hier so aussieht, schon.
+* „Aussuchen" bei Pixel 18.320 schließt mit: „Astrologisch gibt es
+  einen zweiten Weg — über den Herrscher deines Aszendenten. Welcher
+  das bei dir ist, **steht weiter unten**." Er steht bei Pixel 4.298,
+  also 14.000 Pixel weiter *oben*, und die Karte dort hat die Antwort
+  schon ausgeschrieben („Der erste Stein, den du dir zulegst …:
+  Karneol"). Ein Verweis in die falsche Richtung, eine Zeile in
+  `zauber-inhalt.js` 222.
+
+Die beiden Befunde handeln vom längsten und vom einzigen bildhaften
+Stück der Seite: Die Mitte sagt ihr Bestes in der kleinsten Schrift,
+und die eine Grafik widerspricht ihrer eigenen Unterschrift.
+
+#### 08.12-1 · Womit die Seite wirbt, steht in 9,5 Pixeln — zweiundfünfzigmal
+
+**Zitat:** Unter „Die Steine" steht die Ankündigung des Abschnitts:
+**„Welcher wofür — und der praktische Teil, der in den meisten Läden
+fehlt: welcher kein Wasser verträgt und welcher in der Sonne
+ausbleicht."** Dieser praktische Teil steht danach 52-mal am Fuß
+einer Karte, als zwei Pillen in **9,5 Pixeln**: „Wasser ja" (18-mal),
+„Sonne ja" (14-mal), „bleicht in der Sonne" (12-mal), „kein Wasser"
+(8-mal). 9,5 Pixel ist die kleinste Schrift der Seite — 88 Textstellen
+stehen dort, nichts steht darunter. Der Absatz über den Pillen hat
+14,3 Pixel, der Steinname 18.
+
+Dieselbe Angabe steht dreimal. Einmal in den Pillen. Einmal im
+Fließtext der Karte, bei **12 der 26 Steine**: „Bleicht in direkter
+Sonne aus, also nicht aufs Fensterbrett" (Citrin), „**Nie ins
+Wasser** — Pyrit rostet und zerfällt dabei", „Wird stumpf von Seife
+und Parfum" (Bernstein). Und einmal vollständig bei Pixel 17.617, im
+Kasten „Reinigen", als ein Satz:
+
+> „**Niemals ins Wasser:** Selenit (löst sich tatsächlich auf),
+> Malachit (gibt Kupfer ab), Pyrit und Hämatit (rosten), Bernstein,
+> Türkis, Lapislazuli und Smaragd (weich, porös oder behandelt)."
+
+Dazu die Länge. „Die Zutaten" beginnt bei Pixel 6.597 und ist 5.860
+Pixel hoch, 28 Karten, im Mittel 200 Pixel. „Die Steine" beginnt bei
+12.688 und ist 4.842 Pixel hoch, 26 Karten, im Mittel 177. Zusammen
+**10.702 von 19.861 Pixeln — 54 Prozent der Seite** — und beide
+Listen haben denselben Takt: weiße Karte, Name in 18 Pixeln,
+Planetenpille, vier Zeilen Fließtext. 54-mal hintereinander, ohne
+eine einzige Größenänderung dazwischen. Dass das niemand durchliest,
+sieht man der Zutatenliste an: Drei von 28 stehen außer der Reihe, die
+der Filter darüber verspricht — Kamille (Sonne) zwischen den beiden
+Mondeinträgen, Beifuß (Mond) und Kaffee (Mars) ganz am Ende hinter
+Saturn.
+
+**Kosten:** Der Screenshot-Test und der Kauf-Test, beide an derselben
+Stelle. Die Frage, mit der ein Mensch in diesen Abschnitt geht, lautet
+nicht „was bedeutet Labradorit", sondern „welcher von meinen darf
+nicht ins Wasser". Die Seite beantwortet sie auf zwei Wegen: 26 Karten
+lesen, oder bis 89 Prozent scrollen und einen Absatz lesen. Keiner der
+beiden ist ein Bild. Eine einzelne Steinkarte ist ein
+Lexikoneintrag — sie steht allein, aber sie sagt nichts über diesen
+Menschen, und „Tigerauge · Wasser ja · Sonne ja" fotografiert niemand.
+
+Teurer ist, was das mit dem Anspruch macht. Der Satz „der praktische
+Teil, der in den meisten Läden fehlt" ist die Stelle, an der diese
+Seite den Vorsprung aus `PRODUKT.md` Abschnitt 3 ausspricht: etwas
+Nachprüfbares, das Co-Star und The Pattern nicht drucken. Eine
+28-Jährige, die drei Steine auf dem Fensterbrett liegen hat, hätte
+dafür bezahlt. Sie bekommt es in der kleinsten Schrift der Seite, am
+Fuß von sechsundzwanzig gleich aussehenden Karten, und die
+zusammenhängende Antwort nach zwanzig Bildschirmen. Die Seite hat das
+Pfund im Haus und legt es unter den Tresen.
+
+**Vorschlag:** Über die Steinkarten kommt eine Übersicht, und zwar in
+genau der Form, die `bereiche.html` schon hat und die der Durchgang
+vom 03.11. als das beste Stück jener Seite bezeichnet hat („Auf einen
+Blick": zehn Zeilen, Marke links, Wort rechts, in zwei Sekunden
+gelesen). Hier: 26 Zeilen, Steinname links, zwei Marken rechts, in den
+Farben, die heute schon an den Pillen hängen — bei 390 Pixeln ein
+Bildschirm, bei 1.280 ein halber. Das ist das Bild, das in einen
+Screenshot passt und die Frage beantwortet, ohne dass jemand eine
+Karte öffnet.
+
+Dafür entfallen die 52 Pillen am Kartenfuß: Die Angabe steht dann
+oben als Bild und bei der Hälfte der Steine ohnehin im Fließtext. Und
+der Absatz „Niemals ins Wasser:" im Kasten „Reinigen" schrumpft auf
+den Handgriff, der ihm gehört („Diese trocken reinigen: in Reis
+legen, ausbürsten, oder über Rauch halten") — die Namensliste steht
+dann 5.000 Pixel weiter oben, wo sie gebraucht wird. Keine neue Farbe,
+keine neue Schrift, kein neuer Rahmentyp: dieselben zwei Marken, eine
+Stufe größer und an der Stelle, an der jemand sie sucht.
+
+Dazu, nach der goldenen Regel aus `REGELN.md` Abschnitt 5, eine
+Prüfung in `bau-zauber.py`, die die Klasse schließt statt des Falls:
+Im gezeichneten Ergebnis darf jede Pflegeangabe eines Steins genau
+einmal vorkommen — der Bau bricht ab, sobald derselbe Stein seine
+Wasser- oder Sonnenangabe zweimal trägt. Sie läuft am gerenderten
+Text und nicht am Quelltext, weil beide Abdrucke aus derselben Zeile
+in `zauber-inhalt.js` entstehen, und sie bekommt nach Abschnitt 6e
+feste Beispiele unter sich.
+
+#### 08.12-2 · Die Nachtstunden sind hellblau, und die Unterschrift nennt sie dunkel
+
+**Zitat:** Unter der Stundentafel steht in 14 Pixeln: „Von
+Sonnenaufgang bis Sonnenaufgang. Die Stunden sind ungleich lang — im
+Sommer dauert eine Tagstunde deutlich länger als eine Nachtstunde, im
+Winter umgekehrt. **Dunkel hinterlegt sind die Nachtstunden.**"
+
+Darüber im Bild: Die zwölf Nachtkacheln haben `#DCE6FB`, ein blasses
+Blaugrau. Nachgemessen in Helligkeit, Weiß als 100 gesetzt: Tagkachel
+100, Creme-Grund der Seite 88, Nachtkachel **79**. Was die
+Unterschrift „dunkel" nennt, ist zehn Punkte dunkler als der
+Seitengrund. Die `.jz`-Karte, die dieselbe Seite 800 Pixel weiter
+oben trägt, liegt bei 1. Bei 1.280 Pixeln stehen Satz und Bild in
+einem Blick zusammen — die Tafel endet bei 1.072, der Satz beginnt
+bei 1.087.
+
+Die Farbe kommt aus `--nacht-bg`, und der Name des Merkmals ist die
+ganze Geschichte: Es heißt Nacht und ist `#DCE6FB`, während `--nacht`
+auf derselben Seite `#1B1B1B` ist. Auf dieser Seite steht das Blau
+**dreizehnmal**: zwölfmal als Nachtstunde — und einmal als der Kasten
+„Bei dir gerade" unter jedem der fünf Ziele (`.z-dein`), also an dem
+einzigen Block der Seite, der aus dem Chart dieses Menschen kommt.
+
+**Kosten:** Der Jahreszahl-Test und der Screenshot-Test, beide an
+derselben Stelle. Die Stundentafel ist das Einzige auf diesen 19.861
+Pixeln, das ein Bild ist und kein Absatz: 24 Kacheln, eine davon in
+Messing gerahmt — „meine Stunde". Das ist das Stück, das jemand
+abfotografiert. Fotografiert wird ein Feld aus hellem Blau unter einer
+Zeile, die „dunkel" sagt. Wer das liest, muss raten, wofür das Blau
+steht: Nacht, ausgewählt, oder „das bist du" — denn 4.000 Pixel
+tiefer heißt dasselbe Blau genau das.
+
+Und die Seite verschenkt dabei ihr eigenes Thema. Es geht um
+Planetenstunden; Tag und Nacht sind nicht Dekoration, sondern der
+Gegenstand. Weiß gegen Blassblau auf Creme ist der schwächste
+Kontrast, den diese Seite besitzt — während das kräftigste Dunkel,
+das sie hat, 800 Pixel weiter oben in der `.jz`-Karte steht und
+unterhalb davon nie wieder vorkommt. Bei 1.280 fällt zusätzlich auf,
+dass der Tag-Nacht-Bruch mitten in einer Reihe liegt: Bei sieben
+Kacheln je Zeile beginnt die Nacht bei Kachel 13, also in der zweiten
+Zeile hinten. Aus zwei Hälften wird dort ein Treppenmuster statt
+einer Hälfte.
+
+**Vorschlag:** `.tz.nacht` bekommt `background:var(--nacht)` und
+`border-color:var(--nacht)` — dasselbe Schwarz, das die `.jz`-Karte
+800 Pixel weiter oben schon trägt. Dazu die Schriftfarben, die
+dieselbe Karte auf Dunkel bereits erprobt hat: `.tz.nacht .zt` in
+`#E8C97A` statt `var(--messing)`, `.tz.nacht .gl` ebenso, `.tz.nacht
+.nr` und `.nm` in `rgba(244,239,230,.88)`. Jeder dieser Werte steht
+heute schon in `zauber-stil.css`; es kommt kein einziger neuer dazu.
+Der Messing-Rahmen von `.tz.jetzt` bleibt und gewinnt dabei, weil er
+auf einer dunklen Kachel mehr heraussticht als auf einer weißen.
+
+Danach stimmt die Unterschrift, die Tafel zeigt Tag und Nacht auf
+einen Blick, und das Blassblau hat auf dieser Seite nur noch eine
+Bedeutung: „Bei dir".
+
+Dazu, nach Abschnitt 5, eine Prüfung in `bau-zauber.py` am
+gezeichneten Ergebnis: Die Helligkeit der Nachtkacheln muss unter der
+der Tagkacheln liegen. Geprüft wird die Form, nicht das Wort
+(Abschnitt 6e Punkt 1) — gemessen werden die beiden
+Hintergrundfarben, nicht das Vorkommen von „dunkel" —, und darunter
+stehen feste Farbpaare, die durchgehen müssen, und solche, die
+anschlagen müssen.

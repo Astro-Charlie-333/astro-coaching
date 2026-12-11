@@ -276,19 +276,21 @@ probe = r'''
 const {chromium}=require('playwright');
 (async()=>{
 const f=[]; const b=await chromium.launch();
-const MECHANIK=['Konjunktion','Quadrat','Trigon','Sextil','Orbis','Transit','Aszendent','Deszendent','Whole','Placidus',
- 'Radix','Ekliptik','Haus','Häuser','Hauses','Mondknoten','MC','IC'];
-const ZEICHEN=['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'];
-const PLAN=['Merkur','Venus','Mars','Jupiter','Saturn','Uranus','Neptun','Pluto'];
+/*STUFE0*/
 const wort=(t,x)=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+x+'(?![A-Za-zÄÖÜäöüß])').test(t);
 const ueber=async(pg,wo)=>{ const r=await pg.evaluate(()=>{const w=document.documentElement.clientWidth; const r=[];
   document.querySelectorAll('body *').forEach(e=>{ if(e.closest('.hz-tabbox')) return; const bb=e.getBoundingClientRect();
     if(bb.width>0&&(bb.right>w+1.5||bb.left<-1.5)) r.push(e.tagName+'.'+(e.className.baseVal===undefined?e.className:'')+' '+Math.round(bb.right)); });
   return {r:r.slice(0,4),sw:document.documentElement.scrollWidth,w}; });
   if(r.r.length||r.sw>r.w+1) f.push(wo+': läuft auf 390px über: '+r.r.join(' | ')); };
+const gelesen={};
 const stufe0=async(pg,wo)=>{ await pg.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(0); }); await pg.waitForTimeout(300);
   const t=await pg.evaluate(()=>document.body.innerText);
-  const m=MECHANIK.filter(x=>wort(t,x)).concat(ZEICHEN.filter(x=>wort(t,x)),PLAN.filter(x=>wort(t,x)));
+  /* Was gelesen wurde und von welcher Stufe — Python entscheidet
+     (REGELN.md 6e). Ohne die Stufe könnte der Riegel auf Text von
+     Stufe 2 laufen und wäre dort richtigerweise still. */
+  gelesen[wo]={stufe:await pg.evaluate(()=>window.AC_NIV?AC_NIV.stufe():null), laenge:t.length, text:t.slice(0,400)};
+  const m=AC_STUFE0(t);
   if(m.length) f.push(wo+', Stufe 0: '+m.join(', '));
   if(/\d°/.test(t)) f.push(wo+', Stufe 0: Gradzahlen'); };
 
@@ -357,16 +359,45 @@ AX.forEach(([x,y],i)=>{ const t=bq.ach[i], na=bq.n[x]>0, nb=bq.n[y]>0;
   if(!soll.test(t)) f.push('Paar '+(x+1)+'–'+(y+1)+': Satz passt nicht zur Rechnung'); });
 await stufe0(q,'mit Profil');
 await ueber(q,'mit Profil');
-console.log(JSON.stringify({fehler:f})); await b.close();})();
+console.log(JSON.stringify({fehler:f, gelesen:gelesen})); await b.close();})();
 '''
 pp = hier / '.probe-haeuser.js'
+# Die Stufe-0-Wortliste kommt aus `rituale/pruefwerk.py` und nicht von
+# Hand (Aufgabe 101). Von Hand stand sie hier dreimal — MECHANIK,
+# ZEICHEN und PLAN — und kannte 34 Wörter; die gemeinsame Liste kennt
+# 73. Gefehlt haben unter anderem „Sonne", „Mond", „Lilith",
+# „Stellium", „Aspekt", „Opposition", „rückläufig", „Nordknoten",
+# „Synastrie" und „Herrscher" — nicht weil das entschieden war,
+# sondern weil eine zweite Liste nie mit der ersten nachgezogen wird
+# (REGELN.md Abschnitt 5).
+# „MC" und „IC" gehen als `extra` mit, aus demselben Grund wie in
+# `bau-nd.py`: Sie sind hier Mechanik, stehen aber plattformweit auch
+# im Fachtext, und eine zweibuchstabige Zeichenfolge in der
+# gemeinsamen Liste schlägt irgendwann auf etwas an, was keine
+# Mechanik ist (REGELN.md 6e).
+probe = probe.replace('/*STUFE0*/', pruefwerk.stufe0_js(extra=('MC', 'IC')))
+# Gegenprobe: Das eingesetzte Stück muss die Regel wirklich mitbringen.
+if 'AC_STUFE0' not in probe or 'Aszendenten' not in probe:
+    raise SystemExit('die Stufe-0-Liste ist nicht in die Rauchprobe gekommen')
 pp.write_text(probe.replace('ZIEL', str(ziel)), encoding='utf-8')
 try:
     r = subprocess.run(['node', str(pp)], capture_output=True, text=True, timeout=160)
     if r.returncode != 0:
         fehler.append('Rauchprobe gescheitert: ' + (r.stderr or '')[-400:])
     else:
-        fehler.extend(json.loads(r.stdout.strip().splitlines()[-1])['fehler'])
+        _pr = json.loads(r.stdout.strip().splitlines()[-1])
+        fehler.extend(_pr['fehler'])
+        # Der Riegel oben war still — jetzt die Frage, ob er überhaupt
+        # etwas zu lesen hatte und ob es von Stufe 0 kam (Aufgabe 101).
+        for _wo, _g in sorted(_pr.get('gelesen', {}).items()):
+            fehler += pruefwerk.pruefe_stufe0_gelesen(
+                _g['stufe'], ' ' * _g['laenge'], f'haeuser.html ({_wo})')
+            # Und die Gegenprobe: Auf dem Text dieser Seite muss die
+            # Regel noch anschlagen, wenn ein Fachwort darin steht.
+            if not pruefwerk.pruefe_stufe0(_g['text']
+                                           + '\nder Aszendent in Skorpion'):
+                fehler.append('die Stufe-0-Regel schlägt auf dem Text von '
+                              f'haeuser.html ({_wo}) nicht mehr an')
 except Exception as e:
     fehler.append('Rauchprobe nicht gelaufen: ' + str(e)[:200])
 finally:

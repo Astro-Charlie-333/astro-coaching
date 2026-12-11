@@ -1690,6 +1690,73 @@ assert '"Zeichen"' not in stufe0_js()
 del _t
 
 
+# ── Und der Text muss wirklich von Stufe 0 stammen ─────────────
+#  Gefunden am 2026-12-09 beim Umstellen der Bauten auf die
+#  gemeinsame Liste (Aufgabe 101), und zwar an den Themenräumen:
+#  `bau-raeume.py` hatte keinen Stufe-0-Riegel, und seine Rauchprobe
+#  liest die Seite bei der **voreingestellten** Stufe. Die ist nicht
+#  0, sondern 2 (`niveau/niveau.js`, `lies()`: „Noch nichts gewählt
+#  … sonst Mittel"). Mit einem Profil geladen und auf Stufe 0 gestellt
+#  zeigt jeder der zwölf Räume zwischen 10 und 17 Fachwörter —
+#  „Aszendent", „Haus", „Sextil", „Trigon", Planeten- und
+#  Zeichennamen.
+#
+#  Daraus die Fehlerklasse, die diese Regel unmöglich macht: Ein
+#  Riegel, der auf Text von Stufe 2 läuft, findet dort richtigerweise
+#  nichts und ist trotzdem grün. Das ist dieselbe Lehre wie in
+#  `REGELN.md` 6c, Nachsatz — dass eine Prüfung grün ist, heißt nicht,
+#  dass sie etwas geprüft hat.
+#
+#  Geprüft wird deshalb die Herkunft des Textes und nicht, ob im Bau
+#  irgendwo „setzen(0)" steht: Die drei Bauten, die heute auf Stufe 0
+#  stellen, tun es auf drei Wegen — `AC_NIV.setzen(0)`, ein Klick auf
+#  `#rdstufe button[data-s="0"]`, und `bau-app.py` liest gar keine
+#  Seite, sondern den Quelltext der Ohne-Netz-Seite. Eine Suche nach
+#  dem Wort wäre genau der Fehler aus `REGELN.md` 6e, Punkt 1.
+def pruefe_stufe0_gelesen(stufe, text, woher='der Seite', mindestens=200):
+    """Der Text, auf dem die Stufe-0-Regel läuft, muss von Stufe 0
+    stammen und lang genug sein, damit die Regel etwas zu finden
+    hatte. `stufe` ist, was die Seite selbst gemeldet hat
+    (`AC_NIV.stufe()`), `None` heißt: Die Rauchprobe hat es nicht
+    berichtet."""
+    text = text or ''
+    if stufe is None:
+        return ['die Rauchprobe berichtet nicht, auf welcher Stufe sie %s '
+                'gelesen hat — dann prüft die Stufe-0-Regel vielleicht '
+                'Text von Stufe 2 (REGELN.md 6c)' % woher]
+    if int(stufe) != 0:
+        return ['die Stufe-0-Regel läuft auf %s auf Text von Stufe %d — '
+                'dort steht Mechanik erlaubt, die Regel findet nichts und '
+                'ist trotzdem grün (REGELN.md 6c)' % (woher, int(stufe))]
+    if len(text) < mindestens:
+        return ['die Rauchprobe hat auf %s nur %d Zeichen Text von Stufe 0 '
+                'gelesen (mindestens %d) — ohne Text prüft die Regel nichts'
+                % (woher, len(text), mindestens)]
+    return []
+
+
+# ── Die festen Beispiele (REGELN.md 6e) ────────────────────────
+_LANG = 'Du beruhigst dich, indem du etwas in Ordnung bringst. ' * 6
+# Was durchgehen muss: Stufe 0 und genug Text.
+assert pruefe_stufe0_gelesen(0, _LANG) == []
+assert pruefe_stufe0_gelesen('0', _LANG) == []
+assert pruefe_stufe0_gelesen(0, 'kurz', mindestens=4) == []
+# Was anschlagen muss: die voreingestellte Stufe, eine andere Stufe,
+# kein Bericht, und zu wenig Text.
+assert 'Stufe 2' in pruefe_stufe0_gelesen(2, _LANG)[0]
+assert 'Stufe 4' in pruefe_stufe0_gelesen(4, _LANG)[0]
+assert 'berichtet nicht' in pruefe_stufe0_gelesen(None, _LANG)[0]
+assert '0 Zeichen' in pruefe_stufe0_gelesen(0, '')[0]
+assert 'nur 12 Zeichen' in pruefe_stufe0_gelesen(0, 'zwölf Zeiche')[0]
+# Und die Reihenfolge: Die falsche Stufe wiegt schwerer als die Länge,
+# weil ein kurzer Text von Stufe 2 zwei Gründe hat und nur einer
+# behoben werden muss.
+assert 'Stufe 2' in pruefe_stufe0_gelesen(2, '')[0]
+assert 'der Jetzt-Seite' in pruefe_stufe0_gelesen(2, _LANG,
+                                                  'der Jetzt-Seite')[0]
+del _LANG
+
+
 # ═══════════════════════════════════════════════════════════════
 #  Deutscher Text wird nicht kleingeschrieben
 #

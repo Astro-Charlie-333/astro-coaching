@@ -1853,16 +1853,18 @@ else:
 # darin. Beides ist repariert.
 STUFE0_OFFEN = {
     'analyse/bau-analyse.py', 'baukasten/bau-baukasten.py',
-    'begleitung/bau-begleitung.py', 'dossier/bau-dossier.py',
-    'geist/bau-geist.py', 'haeuser/bau-haeuser.py',
+    'dossier/bau-dossier.py',
+    'geist/bau-geist.py',
     'karte/bau-karte.py', 'karte/bau-tiefe.py',
     'kern/bau-heute.py', 'mond/bau-mond.py', 'oph/bau-oph.py',
     'planeten/bau-planeten.py', 'raeume/bau-raeume.py',
     'rituale/bau-zauber.py', 'schriften/bau-schriften.py',
     'start/bau-start.py', 'werkstatt/bau-werkstatt.py',
     'zahlen/bau-zahlen.py', 'zeit/bau-zeit.py'}
-STUFE0_DURCH = {'app/bau-app.py', 'bereiche/bau-bereiche.py',
+STUFE0_DURCH = {'app/bau-app.py', 'begleitung/bau-begleitung.py',
+                'bereiche/bau-bereiche.py',
                 'bez/bau-bez.py', 'ereignis/bau-ereignis.py',
+                'haeuser/bau-haeuser.py',
                 'kern/bau-ich.py', 'leitfaden/bau-leitfaden.py',
                 'monat/bau-monat.py', 'nd/bau-nd.py',
                 'niveau/bau-reading.py'}
