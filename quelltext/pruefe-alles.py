@@ -1672,23 +1672,47 @@ else:
 # zeigt — die meisten Arbeitsseiten der Praxis also. Seit dem
 # 2026-12-03 erkennt `pruefwerk` ein Datum an seiner Form
 # (REGELN.md 6e, Punkt 1), und `praxis.html` ruft die Regel.
-PUNKT_OFFEN = {
-    'analyse/bau-analyse.py', 'begleitung/bau-begleitung.py',
-    'bez/bau-bez.py', 'dossier/bau-dossier.py',
-    'ereignis/bau-ereignis.py', 'geist/bau-geist.py',
-    'haeuser/bau-haeuser.py', 'karte/bau-karte.py',
-    'leitfaden/bau-leitfaden.py', 'monat/bau-monat.py',
-    'nd/bau-nd.py', 'planeten/bau-planeten.py',
-    'raeume/bau-raeume.py', 'rituale/bau-zauber.py', 'start/bau-start.py',
-    'zeit/bau-zeit.py', 'app/bau-app.py',
-    'baukasten/bau-baukasten.py', 'schriften/bau-schriften.py',
-    'karte/bau-tiefe.py'}
+#
+# Stand vom 2026-12-08: Das Ablesen selbst steht jetzt an einer
+# Stelle. `pruefwerk.pruefe_gezeichneten_text(ziel)` zeichnet die
+# gebaute Seite, liest ihren Text auf jeder Wissensstufe ab und hält
+# ihn gegen die Zahlenregel — samt Gegenprobe. Damit ist aus „je Bau
+# ein eigenes Stück Rauchprobe" eine Zeile geworden, und 17 Bauten
+# sind an einem Tag dazugekommen. Was eine Seite dort künftig
+# strenger prüft, prüft sie für alle auf einmal (REGELN.md 5).
+#
+# Zwei Bauten bleiben offen, und bei beiden liegt der Grund auf der
+# Seite und nicht im Aufruf:
+#   `rituale/bau-zauber.py` — „Vorbei ist es So, 22.11., 08:23 Uhr".
+#     Das Datum ohne Jahr liest die Regel als krumme Zahl. Aufgabe 120
+#     entscheidet, welcher der beiden Wege es wird.
+#   `raeume/bau-raeume.py` — auf allen 13 Raumseiten steht der Orbis
+#     als „1.4°", und zwar auf jeder Stufe. 63 mal `toFixed(1)` in
+#     `raum-daten.js` und `raum-motor.js`, und `kern/fuellen.js` liegt
+#     auf diesen Seiten nicht mit — also auch kein `AC_KOMMA`.
+#     Aufgabe 126.
+PUNKT_OFFEN = {'raeume/bau-raeume.py', 'rituale/bau-zauber.py'}
 PUNKT_DURCH = {'oph/bau-oph.py', 'niveau/bau-reading.py',
                'bereiche/bau-bereiche.py', 'kern/bau-heute.py',
                'kern/bau-ich.py', 'mond/bau-mond.py',
-               'werkstatt/bau-werkstatt.py', 'zahlen/bau-zahlen.py'}
+               'werkstatt/bau-werkstatt.py', 'zahlen/bau-zahlen.py',
+               'analyse/bau-analyse.py', 'begleitung/bau-begleitung.py',
+               'bez/bau-bez.py', 'dossier/bau-dossier.py',
+               'ereignis/bau-ereignis.py', 'geist/bau-geist.py',
+               'haeuser/bau-haeuser.py', 'karte/bau-karte.py',
+               'karte/bau-tiefe.py', 'leitfaden/bau-leitfaden.py',
+               'monat/bau-monat.py', 'nd/bau-nd.py',
+               'planeten/bau-planeten.py', 'start/bau-start.py',
+               'zeit/bau-zeit.py', 'app/bau-app.py',
+               'baukasten/bau-baukasten.py'}
+# Ein Bau ohne eigene Seite kann keinen gezeichneten Text nachlesen.
+# Das ist keine offene Aufgabe, sondern eine Begründung — sonst steht
+# die Zeile für immer auf OFFEN und sagt jeden Morgen etwas Falsches.
+PUNKT_OHNE_SEITE = {'schriften/bau-schriften.py': 'legt Schriftdateien ab,'
+                                                  ' zeichnet keine Seite'}
 
-_PUNKTAUFRUF = re.compile(r'\bpruefwerk\.pruefe_dezimalpunkte\s*\(')
+_PUNKTAUFRUF = re.compile(r'\bpruefwerk\.(?:pruefe_dezimalpunkte'
+                          r'|pruefe_gezeichneten_text)\s*\(')
 
 
 def _ruft_punkt(quelle):
@@ -1702,15 +1726,26 @@ assert _ruft_punkt('  for m in pruefwerk.pruefe_dezimalpunkte( t ):  # je Stufe'
 assert not _ruft_punkt('# ruft pruefwerk.pruefe_dezimalpunkte(t) auf')
 assert not _ruft_punkt('x = pruefe_dezimalpunkte')
 assert not _ruft_punkt('')
+# Seit dem 2026-12-08 zählt auch der gemeinsame Aufruf, der das
+# Ablesen gleich mitbringt — er ruft die Zahlenregel in sich.
+assert _ruft_punkt('fehler += pruefwerk.pruefe_gezeichneten_text(ziel)')
+assert _ruft_punkt('raus = pruefwerk.pruefe_gezeichneten_text( z, breite=360 )')
+assert not _ruft_punkt('# pruefwerk.pruefe_gezeichneten_text(ziel) kommt noch')
+assert not _ruft_punkt('pruefe_gezeichneten_text(ziel)')
 
 alle_bauten = {b.relative_to(hier).as_posix() for b in hier.glob('*/bau-*.py')}
 punkt_ruft = {b for b in alle_bauten
               if _ruft_punkt((hier / b).read_text(encoding='utf-8'))}
 punktfehler = []
-if alle_bauten != PUNKT_OFFEN | PUNKT_DURCH:
+if alle_bauten != PUNKT_OFFEN | PUNKT_DURCH | set(PUNKT_OHNE_SEITE):
     punktfehler.append('die Liste der Bauten stimmt nicht: '
                        + ', '.join(sorted(alle_bauten
-                                          ^ (PUNKT_OFFEN | PUNKT_DURCH))))
+                                          ^ (PUNKT_OFFEN | PUNKT_DURCH
+                                             | set(PUNKT_OHNE_SEITE)))))
+if set(PUNKT_OHNE_SEITE) & punkt_ruft:
+    punktfehler.append('steht als „ohne Seite", liest aber nach: '
+                       + ', '.join(sorted(set(PUNKT_OHNE_SEITE) & punkt_ruft))
+                       + ' — die Begründung ist überholt')
 if punkt_ruft - PUNKT_DURCH:
     punktfehler.append('liest die Zahlen nach, steht aber unter OFFEN: '
                        + ', '.join(sorted(punkt_ruft - PUNKT_DURCH))
@@ -1723,8 +1758,10 @@ if punktfehler:
         print('  ZAHLEN: ' + r)
     fehlgeschlagen.append('die Zahlenprüfung wird nicht überall gerufen')
 else:
-    print(f'  {len(punkt_ruft)} von {len(alle_bauten)} Bauten lesen die Zahlen'
-          ' der gezeichneten Seite nach')
+    print(f'  {len(punkt_ruft)} von'
+          f' {len(alle_bauten) - len(PUNKT_OHNE_SEITE)} Bauten mit eigener'
+          ' Seite lesen die Zahlen der gezeichneten Seite nach'
+          + (f' — noch {len(PUNKT_OFFEN)} offen' if PUNKT_OFFEN else ''))
 
 # ── Wer deutschen Text baut, lässt ihn groß (Aufgabe 66) ──────
 # `REGELN.md` Abschnitt 4 sagt seit Monaten: „Niemals `toLowerCase`
