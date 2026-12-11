@@ -1521,6 +1521,64 @@ nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
+### 126 · „Heute" wird nur für den Tag des Baus gezeichnet
+Siehe Recherche vom 2026-12-09, Spur B, erster Fund. `kern/bau-heute.py`
+setzt `index.html` zusammen und zeichnet die Seite in seiner Rauchprobe
+genau einmal — gegen den Himmel des Tages, an dem der Bau läuft. In der
+ganzen Datei steht keine Datumsangabe der Form `'JJJJ-MM-TT'`, und
+`kern/heute-app.js` holt den Tag in `jetztJD()` aus `new Date()`: Einen
+Weg, der Seite einen anderen Tag zu geben, gibt es nicht.
+`bereiche.html` und `zeiten.html` haben einen und prüfen damit, dass der
+Stichtag die Anzeige wirklich ändert.
+
+Die Regeln in `bau-heute.py` werden gegen feste Beispiele gehalten, wie
+`REGELN.md` Abschnitt 6e es verlangt. Die gezeichnete Seite wird es
+nicht. Damit ist auf der Hauptseite nicht prüfbar, ob zwei verschiedene
+Tage verschiedene Sätze ergeben — die Achse, auf der ein Beobachter von
+außen beim Marktführer nachgesehen hat. Über die Menschen ist die Klasse
+auf `uebersicht.html` gedeckt (`GLEICH_HOECHSTENS = 25` in
+`kern/bau-ich.py`, fünf erfundene Bilder); über die Tage ist sie
+nirgends gedeckt. Das Werkzeug liegt bereit: Aufgabe 115 stellt die Uhr
+der Rauchproben still, `bau-zauber.py` tut es seit dem 1.12. mit
+`clock.setFixedTime`. Gehört in einen Zug mit 115 — dieselbe Zeile.
+**Fertig, wenn:** „Heute" den Tag aus einer von außen setzbaren Stelle
+nimmt (die ausgelieferte Seite liest weiter die Uhr),
+`kern/bau-heute.py` die Seite für mindestens drei feste, absichtlich
+verschiedene Tage zeichnet — einer mit einer Planetendrehung, einer mit
+einem Neu- oder Vollmond, einer ohne beides — und mit einem erfundenen
+Bild abbricht, sobald zwei dieser Tage wortgleiche Kernaussagen tragen;
+die Schwelle dafür aus einem gemessenen Lauf über zwölf feste Tage
+stammt und nicht geraten ist, mit der gemessenen Grundlinie als
+Kommentar daneben; und die Messung dieselbe Funktion benutzt wie
+`bau-ich.py`, nicht eine zweite.
+
+### 127 · Der zweite der vier Vorsprungspunkte in `PRODUKT.md` trifft nicht zu
+Siehe Recherche vom 2026-12-09, Spur B, zweiter Fund. `PRODUKT.md`
+Abschnitt 3 zählt beim ersten Vorsprung vier Dinge auf, die bei den
+Marktführern nicht stehen; der zweite ist „wie lange es läuft, mit
+Datum". The Pattern führt einen eigenen Bereich dafür — eine Übersicht
+der Daten und Bedeutungen laufender Zyklen, dazu eine Eingabe für ein
+genaues Datum (Bustle, 15.05.2024; Apples Verzeichniseintrag der App).
+Zeitangaben mit Datum sind dort beworben und zum Teil bezahlt, also
+nicht das Fehlende. Die drei anderen Punkte halten, soweit die Quellen
+reichen.
+
+Dazu kommt eine Unklarheit, die den Fehler erst gefährlich macht: Der
+Absatz spricht von der Paarsicht, die Liste wird aber als Maßstab für
+alles angelegt — `PRODUKT.md` führt sich selbst so, und `REGELN.md`
+Abschnitt 1 nennt die Einzelsicht den Normalfall. An `index.html`
+gemessen stimmt der Punkt nicht.
+**Fertig, wenn:** der zweite Punkt nicht mehr behauptet, es gebe im
+Markt keine Zeitangabe mit Datum, sondern das Überprüfbare nennt —
+Datum mit Jahreszahl auf derselben Karte wie der Handgriff, erzwungen
+beim Bauen (`_datum_ohne_jahr` in `kern/bau-heute.py`, `REGELN.md`
+Abschnitt 4, `PRODUKT.md` Abschnitt 2 Punkt 3); über der Liste steht,
+ob die vier Punkte für die Paarsicht oder für die ganze Plattform
+gelten; und jeder der vier Punkte seine Quelle mit Datum trägt oder als
+ungeprüft gekennzeichnet ist, damit die nächste Leserin nicht wieder
+dieselbe Besprechung zum dritten Mal aufschlägt.
+
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
