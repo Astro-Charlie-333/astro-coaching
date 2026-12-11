@@ -125,6 +125,29 @@ var R_MODUS={
    der Stufe, die keinen kennt. */
 function RD_REG(liste, n){ return liste[Math.min(n, liste.length - 1)]; }
 
+/* ── Das Lebenskapitel, vedisch gerechnet ─────────────────────
+   Wofür jede Phase steht. Der Schlüssel ist der Name, den
+   `AC_RDR.DASHA` führt; `bau-reading.py` hält beide Listen
+   aneinander. Die Worte stehen ohne Fall, damit sie hinter „ein
+   Kapitel von" und hinter einem Doppelpunkt gleich gut stehen. */
+var R_DASHA={
+ Ketu:'Rückzug, Loslassen und innerer Klärung',
+ Venus:'Liebe, Schönheit, Genuss und Beziehungen',
+ Sonne:'Selbstbild, Richtung und eigener Kraft',
+ Mond:'Gefühl, Fürsorge und Zugehörigkeit',
+ Mars:'Mut, Kraft und Durchsetzung',
+ Rahu:'Ehrgeiz, Sehnsucht und Neuland',
+ Jupiter:'Wachstum, Sinn und Weitergeben',
+ Saturn:'Aufbau, Verantwortung und Reife',
+ Merkur:'Lernen, Sprache und Austausch'};
+
+/* Die 27 Mondhäuser, in ihrer Reihenfolge ab null Grad. */
+var R_NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra',
+ 'Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni',
+ 'Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula',
+ 'Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha',
+ 'Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+
 var RD_T = {
 
  /* Kopf */
@@ -212,6 +235,69 @@ var RD_T = {
  /* Wo es kippen kann */
  kippTitel: 'Wo es kippen kann',
  kippTech:  '{punkt} im {haus}. Haus — Schattenmechanik, nicht Diagnose.',
+
+ /* Welches Kapitel gerade läuft (vedisch). Ein Name wie „Dasha"
+    oder „Sade Sati" steht erst ab Stufe 1 und wird im selben Absatz
+    erklärt, bevor etwas über seine Wirkung dasteht, mitsamt dem,
+    was oft zu groß erzählt wird (`REGELN.md` 2a). */
+ kapTitel: ['Welches Kapitel gerade läuft', 'Dein Lebenskapitel gerade',
+            'Lebensphase, vedisch gerechnet', 'Vimshottari-Dasha und Sade Sati'],
+ kapEin: [
+  'Eine zweite, sehr alte Rechenart aus Indien teilt das Leben in lange '
+  + 'Kapitel. Jedes hat ein eigenes Grundthema. Das erklärt oft, warum sich '
+  + 'das Leben irgendwann anders anfühlt als vorher, obwohl sich außen wenig '
+  + 'geändert hat. ',
+  'Die vedische Astrologie aus Indien teilt das Leben in lange Kapitel, die '
+  + 'Dashas. Jede steht unter einem Planeten und trägt dessen Thema. Sie '
+  + 'rechnet mit einem um etwa 24 Grad verschobenen Tierkreis, deshalb können '
+  + 'dort andere Zeichen stehen als in deinem übrigen Reading. ',
+  'Vedisch gerechnet, also im siderischen Tierkreis, läuft das Leben in '
+  + 'Planetenphasen, den Dashas, jede mit Unterphasen. ',
+  'Vimshottari, Unterphasen im Verhältnis der Hauptphase. '],
+ kapJetzt0: 'Seit {von} läuft bei dir ein Kapitel von {thema}. Es dauert bis {bis}. ',
+ kapJetzt:  'Seit {von} läuft bei dir die {pl}-Phase, ein Kapitel von {thema}. Sie dauert bis {bis}. ',
+ kapUnter0: 'Darin läuft bis {bis} ein kürzerer Abschnitt, in dem es um {thema} geht.',
+ kapUnter:  'Darin läuft bis {bis} die Unterphase {pl}: {thema}.',
+ kapGleich0: 'Gerade läuft der Anfang davon, in dem dieses Thema am reinsten zu spüren ist, bis {bis}.',
+ kapGleich:  'Gerade läuft die erste Unterphase, die dasselbe Thema in reiner Form trägt, bis {bis}.',
+ sadeJetzt0: 'Außerdem steckst du von {von} bis {bis} in einer bekannten '
+  + 'Prüfungszeit von etwa siebeneinhalb Jahren. Sie fragt, was in deinem '
+  + 'Leben trägt: Was nicht trägt, geht, und was trägt, wird fester. ',
+ sadeJetzt: 'Außerdem läuft bei dir von {von} bis {bis} Sade Sati. So heißen '
+  + 'die etwa siebeneinhalb Jahre, in denen Saturn durch das Zeichen vor '
+  + 'deinem Mond, über ihn und durch das Zeichen danach wandert. Es ist eine '
+  + 'Zeit der Prüfung: Was nicht trägt, geht, und was trägt, wird fester. ',
+ sadeTeil: {
+  aufgang: 'Gerade ist der Anfang, in dem sich Loslassen und Aufräumen anbahnen. ',
+  hoehe:   'Gerade ist die Mitte, die dichteste Zeit. ',
+  abklang: 'Gerade ist der Ausklang: Es wird leichter, und Geld und Selbstwert ordnen sich. '},
+ sadeSpaeter0: 'Eine bekannte Prüfungszeit von etwa siebeneinhalb Jahren beginnt bei dir im {von}. ',
+ sadeSpaeter: 'Sade Sati, die etwa siebeneinhalb Jahre, in denen Saturn um '
+  + 'deinen Mond herum wandert, beginnt bei dir im {von}. ',
+ sadeGross: [
+  'Das ist kein Unglück, wie es manchmal erzählt wird, sondern eine Zeit, in '
+  + 'der aufgeräumt wird.',
+  'Was oft zu groß erzählt wird: Sade Sati gilt vielen als Unglückszeit. So '
+  + 'stimmt das nicht. Viele erleben darin Abschlüsse, die sich hinterher '
+  + 'richtig anfühlen.',
+  'Sade Sati gilt oft als Unglückszeit. Das ist übertrieben: Es ist eine '
+  + 'Prüfung, kein Urteil.'],
+ kapTaugt: [
+  'Nimm die Kapitel als Überschrift, nicht als Vorhersage. Ob sie passen, '
+  + 'merkst du, wenn du auf die Jahre zurückschaust. Die Wechsel stimmen auf '
+  + 'etwa zwei Monate genau.',
+  'Nimm die Kapitel als Überschrift, nicht als Vorhersage. Ob sie passen, '
+  + 'merkst du am ehesten, wenn du auf die Wechsel zurückschaust. Die stimmen '
+  + 'auf etwa zwei Monate genau.',
+  'Eine zweite Linse für das Timing, nicht überprüft. Am Erleben abgleichen, '
+  + 'besonders an den Wechseln. Die Mondrechnung der Plattform ist auf etwa '
+  + 'ein Zehntel Grad genau, die Wechsel damit auf etwa zwei Monate.'],
+ kapTech2: 'Mond-Nakshatra {nak}, Beginn in der {start}-Phase. Ayanamsa nach Lahiri.',
+ kapTech3: 'Mond siderisch {grad} · Nakshatra {nak}, {anteil} % durchlaufen · '
+  + 'Ayanamsa Lahiri {ay}° · Beginn in der {start}-Phase',
+ /* Ein Datum heißt hier Monat und Jahr. Der Abstand dazwischen ist
+    ein Trenner und steht als solcher hier. */
+ datumRaum:   ' ',
 
  /* Zum Schluss */
  schlussTitel: 'Zum Schluss',

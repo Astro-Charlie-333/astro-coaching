@@ -174,6 +174,42 @@ function readingBauen(p, n){
       (n >= 4) ? AC_FUELL(RD_T.kippTech, {punkt: sp.k, haus: sp.h}) : null, n);
   }
 
+  /* Welches Kapitel gerade läuft — vedisch gerechnet */
+  var kp = null;
+  try{ kp = R.kapitel(p, P, heuteJD()); }catch(e){ kp = null; }
+  if(kp && kp.haupt){
+    var dat = function(jd){
+      var d = datVon(jd);
+      return MN[d.getUTCMonth()] + RD_T.datumRaum + d.getUTCFullYear();
+    };
+    var hp = kp.haupt, up = kp.unter;
+    var kt = reg(RD_T.kapEin, n) + AC_FUELL(n === 0 ? RD_T.kapJetzt0 : RD_T.kapJetzt,
+      {von: dat(hp.von), pl: hp.k, thema: R_DASHA[hp.k], bis: dat(hp.bis)});
+    if(up){
+      kt += (up.k === hp.k)
+        ? AC_FUELL(n === 0 ? RD_T.kapGleich0 : RD_T.kapGleich, {bis: dat(up.bis)})
+        : AC_FUELL(n === 0 ? RD_T.kapUnter0 : RD_T.kapUnter,
+                   {bis: dat(up.bis), pl: up.k, thema: R_DASHA[up.k]});
+    }
+    var sd = kp.sade, sg = '';
+    if(sd.lage === 'jetzt' && sd.bis !== null){
+      sg = AC_FUELL(n === 0 ? RD_T.sadeJetzt0 : RD_T.sadeJetzt,
+                    {von: dat(sd.von), bis: dat(sd.bis)}) + RD_T.sadeTeil[sd.teil];
+    } else if(sd.lage === 'spaeter'){
+      sg = AC_FUELL(n === 0 ? RD_T.sadeSpaeter0 : RD_T.sadeSpaeter, {von: dat(sd.von)});
+    }
+    if(sg) sg += reg(RD_T.sadeGross, n);
+    var kTech = null;
+    if(n === 2) kTech = AC_FUELL(RD_T.kapTech2, {nak: R_NAK[kp.nak], start: kp.start});
+    if(n >= 3) kTech = AC_FUELL(RD_T.kapTech3, {grad: W.grad(kp.mond),
+      nak: R_NAK[kp.nak], anteil: AC_KOMMA(kp.anteil * 100, 0),
+      ay: AC_KOMMA(kp.ay, 2), start: kp.start});
+    h += '<section class="rd-ab rd-kapitel"><h3>' + reg(RD_T.kapTitel, n) + '</h3>'
+      + '<p>' + kt + '</p>' + (sg ? '<p>' + sg + '</p>' : '')
+      + '<p>' + reg(RD_T.kapTaugt, n) + '</p>'
+      + (kTech ? '<p class="rd-tech">' + kTech + '</p>' : '') + '</section>';
+  }
+
   /* Zum Schluss */
   h += '<section class="rd-ab rd-schluss"><h3>' + RD_T.schlussTitel + '</h3>'
     + '<p>' + reg(RD_T.schluss, n) + '</p></section>';

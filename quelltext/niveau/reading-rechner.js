@@ -82,8 +82,101 @@ function betont(P){
     .sort(function(a, b){ return b.n - a.n; });
 }
 
+/* ── Das Lebenskapitel, vedisch gerechnet ─────────────────────
+   Mandy am 2026-12-11: Die vedische Astrologie soll als zweite Linse
+   ins Reading, für das Timing. Gerechnet wird gegen die Engine
+   (`REGELN.md` Abschnitt 5): Der siderische Tierkreis ist der
+   tropische minus die Ayanamsa nach Lahiri, eine Zahl und keine
+   zweite Himmelsrechnung.
+
+   Zwei Dinge kommen heraus, beide als Schlüssel und Tage, ohne
+   Worte:
+     · die Phase nach Vimshottari, die gerade läuft, samt
+       Unterphase — sie hängt am Nakshatra des Mondes bei der Geburt;
+     · Sade Sati: die Jahre, in denen Saturn durch das Zeichen vor,
+       auf und nach dem Geburtsmond läuft. */
+var JAHR = 365.2425, NAK = 360 / 27;
+/* Reihenfolge und Länge in Jahren. Die Namen sind Schlüssel; wie
+   eine Phase heißt und wofür sie steht, sagt `R_DASHA`. */
+var DASHA = [['Ketu', 7], ['Venus', 20], ['Sonne', 6], ['Mond', 10],
+             ['Mars', 7], ['Rahu', 18], ['Jupiter', 16], ['Saturn', 19],
+             ['Merkur', 17]];
+
+function ayanamsa(jd){
+  return 23.85304 + (jd - 2451545) / JAHR * 50.2788 / 3600;
+}
+function siderisch(l, jd){ return nrm(l - ayanamsa(jd)); }
+function geburtJD(p){ return jdFromUT(p.y, p.mo, p.d, p.h + p.mi / 60 - p.tz); }
+
+/* Die neun Hauptphasen ab der Geburt, jede mit ihren neun
+   Unterphasen. Die erste ist angebrochen: Wie viel von ihr vor der
+   Geburt lag, sagt der durchlaufene Teil des Nakshatras. */
+function phasen(p, P){
+  var jd0 = geburtJD(p), ms = siderisch(P.Mond, jd0);
+  var nk = Math.floor(ms / NAK), anteil = (ms - nk * NAK) / NAK;
+  var i0 = nk % 9, t = jd0 - DASHA[i0][1] * anteil * JAHR, out = [];
+  for(var k = 0; k < 10; k++){
+    var j = (i0 + k) % 9, ende = t + DASHA[j][1] * JAHR, a = t, unter = [];
+    for(var q = 0; q < 9; q++){
+      var jj = (j + q) % 9, ae = a + DASHA[j][1] * DASHA[jj][1] / 120 * JAHR;
+      unter.push({k:DASHA[jj][0], von:a, bis:ae});
+      a = ae;
+    }
+    out.push({k:DASHA[j][0], von:t, bis:ende, unter:unter});
+    t = ende;
+  }
+  return {liste:out, nak:nk, anteil:anteil, mond:ms, ay:ayanamsa(jd0),
+          start:DASHA[i0][0]};
+}
+
+/* Saturn in den drei Zeichen um den Geburtsmond. Eine Lücke unter
+   einem Jahr ist eine Rückläufigkeit über die Grenze und gehört zum
+   selben Durchgang. Gesucht wird neun Jahre zurück und achtzehn nach
+   vorn, so dass ein laufender Durchgang immer ganz drinliegt. */
+function sadeSati(p, P, jd){
+  var mz = Math.floor(siderisch(P.Mond, geburtJD(p)) / 30), laeufe = [], von = null;
+  for(var t = jd - 9 * JAHR; t < jd + 18 * JAHR; t += 2){
+    var z = Math.floor(siderisch(geo('Saturn', (t - 2451545) / 36525), t) / 30);
+    var drin = [11, 0, 1].indexOf(((z - mz) % 12 + 12) % 12) >= 0;
+    if(drin && von === null) von = t;
+    if(!drin && von !== null){ laeufe.push({von:von, bis:t}); von = null; }
+  }
+  if(von !== null) laeufe.push({von:von, bis:null});
+  var zus = [];
+  laeufe.forEach(function(l){
+    var v = zus[zus.length - 1];
+    if(v && v.bis !== null && l.von - v.bis < JAHR) v.bis = l.bis;
+    else zus.push({von:l.von, bis:l.bis});
+  });
+  var jetzt = zus.filter(function(l){
+    return l.von <= jd && (l.bis === null || jd < l.bis); })[0];
+  if(jetzt){
+    var zs = Math.floor(siderisch(geo('Saturn', (jd - 2451545) / 36525), jd) / 30);
+    var stelle = ((zs - mz) % 12 + 12) % 12;
+    return {lage:'jetzt', von:jetzt.von, bis:jetzt.bis,
+            teil:(stelle === 11 ? 'aufgang' : (stelle === 0 ? 'hoehe' : 'abklang'))};
+  }
+  var naechst = zus.filter(function(l){ return l.von > jd; })[0];
+  return naechst ? {lage:'spaeter', von:naechst.von, bis:naechst.bis}
+                 : {lage:'keine'};
+}
+
+/* Was an einem Tag läuft. */
+function kapitel(p, P, jd){
+  var ph = phasen(p, P), haupt = null, unter = null;
+  ph.liste.forEach(function(m){
+    if(m.von <= jd && jd < m.bis){
+      haupt = m;
+      m.unter.forEach(function(u){ if(u.von <= jd && jd < u.bis) unter = u; });
+    }
+  });
+  return {haupt:haupt, unter:unter, nak:ph.nak, anteil:ph.anteil,
+          mond:ph.mond, ay:ph.ay, start:ph.start, sade:sadeSati(p, P, jd)};
+}
+
 window.AC_RDR = {
   ELE:ELE, MODUS:MODUS, HAUPT:HAUPT, SCHWELLE:SCHWELLE,
-  zeichen:zeichen, aspekte:aspekte, bilanz:bilanz, betont:betont
+  zeichen:zeichen, aspekte:aspekte, bilanz:bilanz, betont:betont,
+  DASHA:DASHA, ayanamsa:ayanamsa, kapitel:kapitel
 };
 })();

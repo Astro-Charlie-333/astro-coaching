@@ -230,6 +230,28 @@ for _rname, _dname in (('ELE', 'R_ELEMENT'), ('MODUS', 'R_MODUS')):
         fehler.append(f'{_rname} im Rechner und {_dname} in den Daten sagen '
                       f'nicht dasselbe: {_schluessel} gegen {_worte}')
 
+# ── 3d · Jede Phase hat ihr Thema ──────────────────────────────
+#
+#      Der Rechner führt die neun Phasen in `DASHA` als Schlüssel, die
+#      Daten ihr Thema in `R_DASHA`. Fehlt dort einer, stünde
+#      „undefined" in genau dem Reading, dessen Mensch gerade in
+#      dieser Phase ist — an jedem anderen Tag wäre es grün
+#      (`REGELN.md` 6e, Nachsatz).
+_r = re.search(r'var DASHA\s*=\s*\[(.*?)\];', rechner, re.S)
+_d = re.search(r'var R_DASHA=\{(.*?)\};', daten, re.S)
+if not _r or not _d:
+    fehler.append('DASHA im Rechner oder R_DASHA in den Daten fehlt')
+else:
+    _phasen = re.findall(r"\['([^']+)',\s*\d+\]", _r.group(1))
+    _themen = re.findall(r'^\s*([A-Za-zÄÖÜäöü]+):', _d.group(1), re.M)
+    if len(_phasen) != 9 or sorted(_phasen) != sorted(_themen):
+        fehler.append(f'DASHA und R_DASHA sagen nicht dasselbe: {_phasen} gegen {_themen}')
+    if sum(int(x) for x in re.findall(r"\['[^']+',\s*(\d+)\]", _r.group(1))) != 120:
+        fehler.append('die neun Phasen ergeben nicht 120 Jahre')
+_nak = re.search(r'var R_NAK=\[(.*?)\];', daten, re.S)
+if not _nak or len(re.findall(r"'[^']+'", _nak.group(1))) != 27:
+    fehler.append('R_NAK führt nicht genau 27 Mondhäuser')
+
 klar = htmlmod.unescape(re.sub(r'<[^>]+>', ' ', koerper))
 
 # ── 4 · Jeder Text ist vollständig und lang genug ──────────────
@@ -334,6 +356,7 @@ for(const lage of ['ohne','mit']){
         return a?a.innerText.replace(/\s+/g,' ').trim():''; });
       raus['d'+s]=await p.evaluate(()=>({
         abschnitte:document.querySelectorAll('article.rd section.rd-ab').length,
+        klassen:document.querySelector('article.rd .rd-kapitel')?'kapitel':'',
         tech:document.querySelectorAll('article.rd .rd-tech').length,
         gedrueckt:[...document.querySelectorAll('#rdstufe button[data-s]')]
           .filter(x=>x.getAttribute('aria-pressed')==='true').length,
@@ -343,6 +366,20 @@ for(const lage of ['ohne','mit']){
           .map(e=>e.innerText.trim()).filter(t=>/^[a-zäöü]/.test(t)).slice(0,5),
         breit:document.body.scrollWidth, fenster:window.innerWidth}));
     }
+
+    /* Das Lebenskapitel gegen feste Beispiele (REGELN.md 6e): ein
+       fester Tag statt heute, Sollwerte aus der Swiss Ephemeris mit
+       Lahiri. Die Mondrechnung der Engine ist auf etwa ein Zehntel
+       Grad genau, deshalb sechzig Tage Spielraum. */
+    raus.kapitel=await p.evaluate(()=>{
+      const tag=jdFromUT(2026,12,11,12), out={};
+      AC_P.alle().forEach(x=>{
+        const k=AC_RDR.kapitel(x,chartVon(x),tag);
+        const f=j=>j===null?null:Math.round(j);
+        out[x.id]={md:k.haupt&&k.haupt.k,von:k.haupt&&f(k.haupt.von),
+          ad:k.unter&&k.unter.k,adbis:k.unter&&f(k.unter.bis),
+          lage:k.sade.lage,sv:f(k.sade.von||null)};});
+      return out;});
     /* Die Wahl „Für wen" muss den Inhalt wirklich wechseln. */
     await (await p.$('#rdstufe button[data-s="2"]')).click();
     await p.waitForTimeout(300);
@@ -446,6 +483,29 @@ try:
             fehler += pruefwerk.pruefe_dezimalpunkte(text, f'der Seite ({lage})')
         if pr['ueber']:
             fehler.append('ragt über den Rand: ' + ', '.join(pr['ueber'])[:150])
+
+        # Das Lebenskapitel, gegen die Swiss Ephemeris (Lahiri) für den
+        # 2026-12-11. Julianische Tage: p1 Rahu ab 2026-04-28, erste
+        # Unterphase bis 2029-01-08, Sade Sati ab 2034-07-13; p2 Rahu
+        # ab 2024-09-10, erste Unterphase bis 2027-05-24.
+        _soll = {'p1': ('Rahu', 2461158, 'Rahu', 2462144, 'spaeter', 2464156),
+                 'p2': ('Rahu', 2460564, 'Rahu', 2461550, 'spaeter', None)}
+        for _pid, (_md, _von, _ad, _bis, _lage, _sv) in _soll.items():
+            _ist = (pr.get('kapitel') or {}).get(_pid)
+            if not _ist:
+                fehler.append(f'Lebenskapitel für {_pid} nicht gerechnet'); continue
+            if _ist['md'] != _md or _ist['ad'] != _ad:
+                fehler.append(f"Lebenskapitel {_pid}: {_ist['md']}/{_ist['ad']} statt {_md}/{_ad}")
+            for _was, _s in (('von', _von), ('adbis', _bis), ('sv', _sv)):
+                if _s is not None and (_ist[_was] is None or abs(_ist[_was] - _s) > 60):
+                    fehler.append(f'Lebenskapitel {_pid}: {_was} weicht um mehr '
+                                  f'als sechzig Tage ab ({_ist[_was]} statt {_s})')
+            if _ist['lage'] != _lage:
+                fehler.append(f"Lebenskapitel {_pid}: Sade Sati „{_ist['lage']}“ statt „{_lage}“")
+        # Jede Stufe zeigt das Kapitel.
+        for s in range(5):
+            if 'kapitel' not in (pr.get('d%d' % s) or {}).get('klassen', 'kapitel'):
+                fehler.append(f'Stufe {s}: das Lebenskapitel fehlt')
 
         w = pr['wahl']
         if w['anzahl'] != 2:
