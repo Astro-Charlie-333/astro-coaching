@@ -1520,6 +1520,49 @@ gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
 nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
+### 126 · `zauber.html` zeigt 54 Karten und sagt nicht, welche zwei die eigenen sind
+Aus dem Gestaltungsdurchgang vom 2026-12-15 (Befund 15.12-1) zu
+`zauber.html`. Der Kasten `.draht` bei Pixel 4.494 nennt unter `DEINE
+STEINE` und `DEINE ZUTATEN` die Namen, die zum Aszendentenherrscher
+gehören — beim erfundenen Merkur-Profil „Achat, Fluorit" — und schließt
+mit „Der erste Stein, den du dir zulegst […]: Achat."
+
+Die Karte „Achat" steht 9.219 Pixel tiefer, bei 14.193, und trägt die
+Klasse `st-k` wie die anderen vierundzwanzig. Die beiden Kataloge „Die
+Zutaten" (28 Karten) und „Die Steine" (26 Karten) machen bei 390 Pixeln
+zusammen 12.156 von 19.800 Pixeln aus, also 62 Prozent der Seite, und
+beide stehen beim Aufschlagen auf `alle` (`zauber-app.js` Zeile 207 und
+224). Tippt man in der Steineliste `☿ Merkur` an, bleiben genau Achat
+und Fluorit stehen, und die Seite wird auf 15.263 Pixel kurz.
+
+Ausgerechnet ist der Planet längst: `drahtBauen()` bestimmt
+`hr=HERRSCHER[ascZ]` und holt damit `STEIN.filter(s.p===hr)` und
+`ZUTAT.filter(z.p===hr)` — dieselbe Auswahl, die der Chip ausführt, nur
+drei Funktionen weiter oben. Die Einleitung über den Zutaten sagt sogar
+„Nach Planet gefiltert" und nennt den Planeten nicht.
+
+**Fertig, wenn:** `zutFilter` und `stFilter` bei vorhandenem Profil auf
+dem Herrscher aus `drahtBauen()` starten statt auf `'alle'` (ohne Profil
+bleibt `alle`), der Chip `alle` als Ausweg stehen bleibt, der vorgewählte
+Chip bei 390 Pixeln sichtbar ist statt außerhalb seines Behälters zu
+liegen, jede Karte des Katalogs, deren Name im Kasten `.draht` steht, in
+ihrer `.kopf`-Zeile als eigene markiert ist — und `bau-zauber.py` nach
+der goldenen Regel aus `REGELN.md` Abschnitt 5 am gezeichneten Ergebnis
+abbricht, sobald ein Name aus `DEINE STEINE` oder `DEINE ZUTATEN` im
+Katalog unmarkiert steht oder eine markierte Karte einen Namen trägt,
+den der Kasten nicht nennt. Gemessen am gerenderten Text, nicht am
+Quelltext, weil Kasten und Katalog aus derselben Liste entstehen und dort
+beide nur einmal stehen, und nach `REGELN.md` Abschnitt 6e gegen feste
+erfundene Profile mit verschiedenen Herrschern gehalten, weil die Antwort
+je Geburtsbild eine andere ist (Merkur zwei Steine, Venus fünf, Mond
+vier).
+
+*Befund 15.12-2 aus demselben Durchgang — vier der sieben Planetenchips
+liegen bei 390 Pixeln außerhalb des sichtbaren Teils, ohne Verlauf,
+Pfeil oder Bildlaufleiste — bleibt offen und ist die Voraussetzung
+dafür, dass der Ausweg `alle` und die übrigen Planeten auf dem Telefon
+überhaupt erreichbar sind.*
+
 
 ## Was nicht gemacht wird
 
