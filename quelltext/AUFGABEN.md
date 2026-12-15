@@ -1520,7 +1520,12 @@ gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
 nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
-### 126 · `zauber.html` zeigt 54 Karten und sagt nicht, welche zwei die eigenen sind
+### 131 · `zauber.html` zeigt 54 Karten und sagt nicht, welche zwei die eigenen sind
+*Nummer 126 wäre die nächste freie gewesen und ist es nicht: Sechs
+offene Pull Requests (#142 bis #147) vergeben sie gerade gleichzeitig,
+weil seit dem 2026-12-03 keiner mehr zusammengeführt wird. 131 ist die
+erste Nummer oberhalb aller sechs. Siehe Aufgabe 127 in #142.*
+
 Aus dem Gestaltungsdurchgang vom 2026-12-15 (Befund 15.12-1) zu
 `zauber.html`. Der Kasten `.draht` bei Pixel 4.494 nennt unter `DEINE
 STEINE` und `DEINE ZUTATEN` die Namen, die zum Aszendentenherrscher

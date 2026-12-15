@@ -1775,6 +1775,31 @@ an seiner Stelle in der Reihenfolge etwas geändert werden muss.
 
 ### 15.12.2026 · `zauber.html` — Zimt, Rosen, Steine
 
+**Vorweg, und wichtiger als beide Befunde unten:** Das ist der dritte
+Durchgang zu dieser Seite hintereinander. Am 08.12. lief sie schon
+(Pull Request #143, „Zimt, Rosen, Steine"), am 11.12. noch einmal
+(#146, „Pflegewissen und Nachtstunden"). Beide stehen offen. Abschnitt
+3 des Auftrags sagt, die nächste Seite ergebe sich aus dem letzten
+Eintrag unten — und unten steht der 04.12., weil die Einträge vom 08.
+und 11.12. in ihren Zweigen liegen und nie in `main` angekommen sind.
+
+Der Grund ist nicht die Gestalterin. Der Ablauf
+`.github/workflows/selbstuebernahme.yml`, den `REGELN.md` Abschnitt 6c
+als Automatik beschreibt, bricht seit dem 2026-12-03 bei **jedem** Lauf
+mit `startup_failure` ab, bevor ein einziger Schritt läuft — bei diesem
+Durchgang wieder (Lauf 49499415462). Acht Pull Requests stehen deshalb
+offen, der älteste seit dem 08.12., und sechs davon vergeben gerade
+dieselbe Aufgabennummer 126. Gefunden und beschrieben ist das längst:
+als Aufgabe 127 in #142 vom 08.12. — die selbst in einem Zweig
+feststeckt, den dieselbe kaputte Automatik nicht zusammenführt.
+
+Für diese Datei heißt das: Der Zeiger auf die nächste Seite steht in
+einem Dokument, das sich nur beim Zusammenführen bewegt. Solange nicht
+zusammengeführt wird, läuft die Reihe gegen dieselbe Seite, und jeder
+Durchgang hält sich dabei an den Auftrag. Die Befunde unten sind andere
+als die vom 08. und 11.12. — doppelt ist die Seite, nicht die Arbeit —,
+aber das ist Glück und kein Verfahren.
+
 Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
 erfundenen Profil (11.03.1996, 17:42, Leipzig) und zur Gegenprobe mit
 drei weiteren erfundenen. Seitenhöhe bei 390: 19.800 Pixel, also gut
