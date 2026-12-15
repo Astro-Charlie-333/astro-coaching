@@ -1772,3 +1772,252 @@ Ritual nicht kann" — die andere Hälfte steht jetzt oben, wo der Titel
 sie versprochen hat. Und wenn Befund 04.12-1 erledigt ist, rückt
 „Material" um die Höhe nach vorn, die der Kalender verliert, ohne dass
 an seiner Stelle in der Reihenfolge etwas geändert werden muss.
+
+### 15.12.2026 · `zauber.html` — Zimt, Rosen, Steine
+
+**Vorweg, und wichtiger als beide Befunde unten:** Das ist der dritte
+Durchgang zu dieser Seite hintereinander. Am 08.12. lief sie schon
+(Pull Request #143, „Zimt, Rosen, Steine"), am 11.12. noch einmal
+(#146, „Pflegewissen und Nachtstunden"). Beide stehen offen. Abschnitt
+3 des Auftrags sagt, die nächste Seite ergebe sich aus dem letzten
+Eintrag unten — und unten steht der 04.12., weil die Einträge vom 08.
+und 11.12. in ihren Zweigen liegen und nie in `main` angekommen sind.
+
+Der Grund ist nicht die Gestalterin. Der Ablauf
+`.github/workflows/selbstuebernahme.yml`, den `REGELN.md` Abschnitt 6c
+als Automatik beschreibt, bricht seit dem 2026-12-03 bei **jedem** Lauf
+mit `startup_failure` ab, bevor ein einziger Schritt läuft — bei diesem
+Durchgang wieder (Lauf 49499415462). Acht Pull Requests stehen deshalb
+offen, der älteste seit dem 08.12., und sechs davon vergeben gerade
+dieselbe Aufgabennummer 126. Gefunden und beschrieben ist das längst:
+als Aufgabe 127 in #142 vom 08.12. — die selbst in einem Zweig
+feststeckt, den dieselbe kaputte Automatik nicht zusammenführt.
+
+Für diese Datei heißt das: Der Zeiger auf die nächste Seite steht in
+einem Dokument, das sich nur beim Zusammenführen bewegt. Solange nicht
+zusammengeführt wird, läuft die Reihe gegen dieselbe Seite, und jeder
+Durchgang hält sich dabei an den Auftrag. Die Befunde unten sind andere
+als die vom 08. und 11.12. — doppelt ist die Seite, nicht die Arbeit —,
+aber das ist Glück und kein Verfahren.
+
+Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
+erfundenen Profil (11.03.1996, 17:42, Leipzig) und zur Gegenprobe mit
+drei weiteren erfundenen. Seitenhöhe bei 390: 19.800 Pixel, also gut
+dreiundzwanzig Bildschirme — die längste Seite, die in dieser Reihe
+bisher drankam, 1.076 Pixel länger als `rituale.html`. Bei 1.280:
+10.057. Keine Fehler in der Konsole, nichts läuft über den Rand.
+
+**Die Einschränkung seit dem 06.11. gilt nicht mehr.** Die Schriften
+kommen seit diesem Durchgang aus `schriften/` und nicht mehr von
+Google; `document.fonts` meldet Jost, DM Sans und JetBrains Mono alle
+drei als geladen. Das Schriftbild war zum ersten Mal seit sechs Wochen
+wirklich zu beurteilen. (Nebenbei, ohne Befund: `--serif` zeigt auf
+Jost, nicht auf Fraunces.)
+
+Was trägt: Der erste Bildschirm. „Zimt, Rosen, *Steine.*" in 32 Pixeln,
+sechs Zeilen Einleitung, und bei Pixel 400 — noch über der Kante — die
+dunkle Karte: `JETZT GERADE`, „Stunde der Venus", „Diese Stunde läuft
+noch bis **10:08**, dann übernimmt Merkur." Darunter, warum: „Heute ist
+**Dienstag**, der Tag des Mars — das färbt alle 24 Stunden." Diese
+Karte sagt in zwei Sätzen, was die Seite ist, und sie sagt es mit einer
+Uhrzeit. Sie besteht den Screenshot-Test allein.
+
+Das zweite, was trägt, ist der Ton der Katalogtexte. „Katzengold. Steht
+für Geld, das bleibt, nicht für Geld, das kommt." über Pyrit. „Der
+Stein für Auftritte, bei denen man sich beobachtet fühlt. Sieht aus wie
+ein Blick und soll genau das zurückgeben." über Tigerauge. „Das
+Siegerblatt. Man schreibt einen Wunsch darauf und verbrennt es — ein
+Blatt, ein Wunsch, nie mehrere." über Lorbeer. Dazu auf jeder
+Steinkarte die zwei Marken, die `PRODUKT.md` Abschnitt 3 meint:
+`kein Wasser`, `bleicht in der Sonne`. Der Stimmen-Test geht glatt
+durch — von 196 Sätzen mit sechs Wörtern oder mehr kommt **keiner**
+zweimal vor. Das ist nach dem 04.12. erwähnenswert.
+
+Und „Die Zimtschwelle" bei Pixel 3.454 ist der beste Handgriff, den
+diese Reihe bisher gesehen hat: „Eine Prise gemahlener Zimt in die
+hohle Hand. An der Wohnungstür stehen, nach innen gewandt, und über die
+Schwelle in die Wohnung pusten — **hinein, nicht hinaus**. […] Das ist
+der ganze Ablauf, er dauert zwanzig Sekunden, und genau deshalb macht
+man ihn zwölfmal im Jahr statt einmal."
+
+Keinen Befund ergibt, weil es der Prüferin gehört und als Aufgabe 87
+schon steht: Die Seite hat kein `#nivleiste` und null Elemente mit
+`ac-tech`. Stufe 0 und Stufe 2 ergeben dieselbe Seite — gleiche Höhe,
+gleiche Textlänge (17.622 Zeichen). Sichtbar ist auf Stufe 0 unter
+anderem „dein 7. Haus", „Dein Aszendent steht in Jungfrau",
+„Chartherrscher" und „Merkur steht in Fische".
+
+Die beiden Befunde handeln von derselben Stelle: Die Seite weiß, wer
+davorsitzt, und lässt es ihre eigenen 54 Karten nicht wissen.
+
+#### 15.12-1 · Die Seite kennt ihren Planeten und stellt den Katalog trotzdem auf „alle"
+
+**Zitat:** Bei Pixel 4.494 steht der beste Kasten der Seite, 877 Pixel
+hoch, als einziger auf der ganzen Seite in Messing umrandet: **„☿ Dein
+Planet ist Merkur"**. Darin sechs Felder, deren Marken 9,5 Pixel groß
+sind und deren Werte 18:
+
+> `DEIN TAG` Mittwoch · `DEIN METALL` Quecksilber · `DEINE FARBEN`
+> Hellblau, Gelb, changierend · **`DEINE STEINE` Achat, Fluorit** ·
+> `DEINE ZUTATEN` Lavendel, Anis und Sternanis · `SONNE UND MOND` …
+
+Und darunter der Satz, der die Seite zusammenfasst: „Der erste Stein,
+den du dir zulegst, wenn du einen aussuchen willst statt auf einen zu
+warten: **Achat**. Nicht weil er der stärkste wäre, sondern weil er zu
+dem Planeten gehört, der bei dir ohnehin alles durchläuft."
+
+Dieser Kasten ist 1.004 Pixel lang, also **5 Prozent der Seite**.
+Danach kommen „Die Zutaten" (28 Karten, 6.068 Pixel) und „Die Steine"
+(26 Karten, 6.088 Pixel): zusammen 12.156 Pixel, **62 Prozent**, auf
+dem Telefon vierzehn Bildschirme in einer Spalte, 54 weiße Karten
+hintereinander.
+
+Die Karte „Achat" steht bei Pixel **14.193**, die Karte „Fluorit" bei
+14.351 — 9.219 beziehungsweise 9.377 Pixel unter dem Kasten, der ihre
+Namen genannt hat. Beide tragen die Klasse `st-k` wie die anderen
+vierundzwanzig und sind durch nichts von ihnen unterschieden. „Lavendel"
+steht bei 8.234, „Anis und Sternanis" bei 8.434, ebenso unmarkiert.
+
+Über beiden Katalogen steht eine Chipreihe, und sie steht auf `alle`
+(`zauber-app.js` Zeile 207 und 224: `var zutFilter='alle';`,
+`var stFilter='alle';`). Wer in der Steineliste **☿ Merkur** antippt,
+bekommt genau zwei Karten: **Achat und Fluorit.** Die Seite wird dabei
+von 19.800 auf 15.263 Pixel kurz. Die Einleitung über den Zutaten sagt
+es sogar selbst — „Aus Küche, Garten und Bahndamm. *Nach Planet
+gefiltert.*" — und nennt den Planeten nicht, den sie zwei
+Bildschirme vorher ausgerechnet hat.
+
+Denn ausgerechnet ist er längst: `drahtBauen()` in `zauber-app.js`
+bestimmt `hr=HERRSCHER[ascZ]` und holt sich damit `STEIN.filter(s.p===hr)`
+und `ZUTAT.filter(z.p===hr)` — dieselbe Zeile, die der Chip ausführt,
+nur drei Funktionen weiter oben.
+
+**Kosten:** Der Kauf-Test, und er fällt an der Stelle durch, an der die
+Seite ihn fast bestanden hätte. Was eine 28-Jährige hier bekommt, ist
+zu 62 Prozent ein Nachschlagewerk, das jeder Besucherin dasselbe zeigt
+— 26 Steine, von denen sie nicht erfährt, welche zwei ihre sind, obwohl
+die Seite es weiß und obwohl sie es ihr fünf Bildschirme vorher gesagt
+hat. Vierzehn Bildschirme lang ist diese Seite dann ein Kräuterlexikon,
+und Kräuterlexika sind kostenlos und zahlreich (`PRODUKT.md`
+Abschnitt 6, zweite Prüffrage). Der Vorsprung aus Abschnitt 3 — „wie
+jemand damit arbeitet" statt „so ist das" — liegt in dem einen
+877-Pixel-Kasten und wird danach nicht mehr angefasst.
+
+Auch der Screenshot-Test hängt daran. Die Karte „Achat — Erdend und
+unaufgeregt. Der Stein für lange Gespräche und schwierige
+Verhandlungen" ist für sich ein Lexikoneintrag; eine Freundin, die ihn
+bekommt, fragt zurück, warum gerade der. „**Dein Stein** · Achat" mit
+demselben Text ist ein Screenshot, der sich selbst erklärt — und es
+fehlt dafür genau ein Wort, nicht eine neue Fläche.
+
+**Vorschlag:** Zwei Änderungen in `zauber-app.js`, keine neue Farbe,
+keine neue Schrift, keine neue Kartenform.
+
+1. `zutFilter` und `stFilter` starten nicht auf `'alle'`, sondern auf
+   dem Herrscher aus `drahtBauen()`, sobald ein Profil da ist. Der Chip
+   `alle` bleibt stehen und wird zum Ausweg statt zum Anfang; beim
+   Profilwechsel läuft die Vorwahl mit, weil `allesNeu()` ohnehin alle
+   fünf Bauten ruft. Ohne Profil bleibt `alle`, wie bisher. Damit sind
+   die beiden Kataloge beim Aufschlagen 2 und 3 Karten lang statt 26
+   und 28, die Seite ist bei 390 Pixeln rund 4.500 Pixel kürzer, und
+   das, was in der Spalte steht, gehört der Leserin.
+2. Die eigenen Karten bekommen eine Marke in der `.kopf`-Zeile, in
+   derselben Form wie der Planetenchip daneben, der dort schon sitzt:
+   `DEIN STEIN` beziehungsweise `DEINE ZUTAT`. Sie bleibt auch
+   sichtbar, wenn jemand auf `alle` zurückgeht — dann sind es im
+   Durchlauf zwei markierte unter sechsundzwanzig, und wer scrollt,
+   findet seine wieder.
+
+Dazu, nach der goldenen Regel aus `REGELN.md` Abschnitt 5, eine
+Prüfung, die die Klasse schließt statt des Falls: Im gezeichneten
+Ergebnis muss jeder Name, den der Kasten `.draht` unter `DEINE STEINE`
+oder `DEINE ZUTATEN` nennt, im Katalog auf einer Karte wiederkehren,
+die als eigene markiert ist — und umgekehrt darf keine markierte Karte
+einen Namen tragen, der im Kasten nicht steht. Gemessen am gerenderten
+Text, nicht am Quelltext, weil Kasten und Katalog aus derselben Liste
+entstehen und im Quelltext beide nur einmal stehen. Und nach Abschnitt
+6e gegen feste erfundene Profile gehalten, deren Herrscher bekannt und
+verschieden ist, weil die Antwort je Geburtsbild eine andere ist: beim
+Merkur-Profil zwei Steine, beim Venus-Profil fünf (Rosenquarz, Smaragd,
+Jade, Malachit, Türkis), beim Mond-Profil vier.
+
+#### 15.12-2 · Vier von sieben Planeten gibt es auf dem Telefon nicht
+
+**Zitat:** Alle drei Filterreihen der Seite tragen die Klasse `.chips`,
+und die hat in `zauber-stil.css` Zeile 8 genau diese Regel:
+
+```css
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;…}
+.chips::-webkit-scrollbar{display:none;}
+```
+
+Bei 390 Pixeln ist der sichtbare Teil 338 Pixel breit. Gemessen:
+
+| Reihe | bei Pixel | Inhalt breit | abgeschnitten |
+|---|---|---|---|
+| Ziele | 2.362 | 475 | `Glück und Schutz` — 7 von 144 Pixeln sichtbar |
+| Zutaten | 6.480 | 706 | ♀ Venus, ♂ Mars, ♃ Jupiter, ♄ Saturn |
+| Steine | 12.571 | 706 | dieselben vier |
+
+Der Chip **☿ Merkur** endet bei Pixel 338 — bündig mit der Schnittkante,
+mit seinem Rahmen, ohne einen Pixel Rest dahinter. Daneben: kein
+Verlauf, keine Maske (`mask-image: none`, `background-image: none`),
+kein Pfeil, und die Bildlaufleiste ist in Zeile 9 ausdrücklich
+abgeschaltet. Was auf dem Telefon dasteht, ist eine vollständig
+wirkende Reihe aus vier Elementen: `alle · ☉ Sonne · ☽ Mond ·
+☿ Merkur`. Bei 1.280 Pixeln stehen alle acht nebeneinander, dort ist
+nichts zu sehen.
+
+Welche vier fehlen, ist nicht beliebig. Der Kasten `.draht` bestimmt
+den Planeten über den Aszendentenherrscher, und die vier unsichtbaren
+regieren acht der zwölf Aszendentenzeichen: Venus Stier und Waage, Mars
+Widder und Skorpion, Jupiter Schütze und Fische, Saturn Steinbock und
+Wassermann. Zur Gegenprobe drei weitere erfundene Profile angelegt —
+zwei bekamen „Dein Planet ist Venus", eines „Dein Planet ist Mond". In
+allen drei Fällen zeigte die Reihe dieselben vier Chips, und in zweien
+davon war der eigene nicht darunter.
+
+**Kosten:** Der Jahreszahl-Test, und zwar der Teil davon, der nichts
+mit Geschmack zu tun hat. Eine Reihe, die bündig an der Kante aufhört,
+ohne dass ein angeschnittenes Element, ein Verlauf oder ein Pfeil sagt,
+dass es weitergeht, liest sich nicht als Anfang einer Liste, sondern
+als die ganze Liste. Das ist die Lösung von 2014, als Mausräder die
+Regel waren; eine Besucherin, die mit Instagram groß geworden ist,
+wischt Karussells, aber nur, wenn eines zu sehen ist.
+
+Praktisch heißt das: Für zwei Drittel der Aszendenten ist der eigene
+Planet auf dem Telefon nicht anwählbar, und das trifft genau die
+Bedienung, von der Befund 15.12-1 handelt. Selbst wer den Kasten
+gelesen hat, „Dein Planet ist Venus" weiß und unten filtern möchte,
+findet Venus nicht. Der Weg aus dem Lexikon heraus ist da, und er ist
+auf dem Gerät, auf dem diese Zielgruppe liest, unsichtbar.
+
+Dasselbe eine Zeile höher bei den Zielen: `Glück und Schutz` ist eines
+von fünf und zeigt sieben Pixel. Wer es nie sieht, sieht auch die drei
+Rituale darunter nie.
+
+**Vorschlag:** Eine Regel in `zauber-stil.css`, und sie steht schon
+fertig in der Seite — die Kartenraster brechen bei 390 Pixeln ohnehin
+um. `.chips` bekommt `flex-wrap:wrap` unterhalb der Breite, bei der
+der Inhalt nicht mehr hineinpasst; acht Chips ergeben dort drei Zeilen
+à rund 50 Pixeln, also 100 Pixel mehr an zwei Stellen einer 19.800
+Pixel langen Seite — und Befund 15.12-1 holt das Vierzigfache davon
+wieder herein. Keine neue Farbe, keine neue Schrift, keine neue
+Komponente; die Chips bleiben, wie sie sind.
+
+Wer das Wischen behalten will, hat die andere Hälfte der Wahl: `mask-image`
+mit einem Verlauf am rechten Rand, dazu `padding-right` so gesetzt, dass
+der nächste Chip immer zur Hälfte hereinragt. Dann sagt das Bild, dass es
+weitergeht. Beides ist richtig; was nicht geht, ist der jetzige Zustand,
+in dem es ohne Rest aufhört.
+
+Und nach der goldenen Regel die Prüfung dazu, die für alle drei Reihen
+auf einmal gilt und die Fehlerklasse schließt: Im gezeichneten
+`zauber.html` darf bei 390 Pixeln kein Bedienelement ganz außerhalb
+seines Behälters liegen — `scrollWidth > clientWidth` ist erlaubt, ein
+Chip, dessen linke Kante jenseits der rechten Kante des Behälters
+liegt, nicht. Das gehört nach `rituale/pruefwerk.py`, weil die Regel
+nicht nur hier steht: `beziehung-stil.css` Zeile 11 trägt dieselbe —
+`display:flex; overflow-x:auto; scrollbar-width:none` — und damit
+dieselbe Klasse von Fehler. Gemessen wird in der Rauchprobe, nicht am
+Quelltext.
