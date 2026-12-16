@@ -1326,3 +1326,234 @@ Recherchedokument und in keiner Aufgabenliste. Genau so verschwinden
 Kleinigkeiten. Wer das für zu wichtig hält, um es dem Zufall zu
 überlassen, macht doch eine Aufgabe daraus — dann aber statt einer der
 beiden oben, nicht zusätzlich.
+
+### 2026-12-16 · Spur B · Die zwei Verbote, über die `PRODUKT.md` nicht verhandelt, stehen in 3 und in 1 von 28 Bauten
+
+**Gesehen:** Co-Star ist der größte Anbieter dieses Marktes und der
+einzige, der täglich kurze Sätze an Millionen Menschen schickt. Die
+englische Wikipedia führt den Start am 17.10.2017 auf iOS, die
+Android-Fassung im Januar 2020 mit 120.000 Wartenden und im April 2021
+eine Finanzierungsrunde über 15 Millionen Dollar unter Führung von Spark
+Capital, zu diesem Zeitpunkt über 20 Millionen Ladevorgänge
+(`en.wikipedia.org/wiki/Co–Star`). Das ist die Zusammenfassung einer
+Enzyklopädie aus Pressebelegen, keine Primärquelle.
+
+Woran dieser Anbieter öffentlich angeeckt ist, steht in zwei
+Meinungsbeiträgen aus dem Frühjahr 2021. Serena Murre schreibt am
+18.05.2021 bei Her Campus, die Mitteilungen seien stellenweise
+verstörend und griffen Menschen in schlechter Verfassung an; sie nennt
+Sätze, die den Tod, Sekten und die Untauglichkeit für menschlichen
+Kontakt aufrufen, und berichtet, die Gründerin habe sie als Satire
+bezeichnet und in einem Gespräch eingeräumt, die Anwendung ziehe ihre
+Nutzerinnen auf
+(`hercampus.com/school/ucsc/why-co-star-deserves-no-stars-horoscope-horror-story/`).
+Jules Krainin nennt am 15.04.2021 bei Crystal Crush Magazine dieselbe
+Härte und dazu einen Scherz über einen Widder, der in eine manische
+Episode gerate
+(`crystalcrushmagazine.com/magick/4-15-2021/198f0um5tl368gc7ted1oauyd7ca21`).
+Beide nennen denselben Vorfall vom Juni 2020, einen Bildscherz zu den
+Protesten der Bürgerrechtsbewegung, für den sich das Unternehmen
+entschuldigt hat.
+
+Der Punkt, auf den es für uns ankommt, ist die **Form** dieser beiden
+Fehlschläge. Keiner von beiden ist eine Warnung. Der eine sagt etwas
+über den Wert eines Menschen, der andere setzt einen Krankheitsnamen in
+einen Scherz. Ein Riegel, der nach Warnwörtern sucht, hätte beide
+durchgelassen.
+
+Bei uns steht das Verbot zweimal und beide Male ohne Verhandlung:
+`PRODUKT.md` Abschnitt 5 nennt „Keine Diagnose" und „Keine Angst als
+Hebel" unter den Grenzen, die nicht verhandelbar sind, und `REGELN.md`
+2a sagt, ein Thema, das mit „vermeide", „bloß nicht" oder „gefährlich"
+arbeite, lasse den Bau scheitern. Nachgezählt im Repo, Stand dieses
+Commits, bei 28 `bau-*.py`:
+
+* **Angst: drei Bauten prüfen, in zwei Fassungen.** `mond/bau-mond.py`
+  Zeile 291 und `bez/bau-bez.py` Zeile 413 suchen dieselben drei
+  Wörter. `kern/bau-heute.py` Zeile 827 sucht acht — dazu „meide",
+  „auf keinen fall", „warnung", „achtung!" und „niemals".
+* **Zwei weitere nennen die Regel in der Überschrift und prüfen etwas
+  anderes.** Über `niveau/bau-reading.py` Zeile 294 steht „Keine
+  Versprechen, kein Verkaufston, keine Angst", über `oph/bau-oph.py`
+  Zeile 257 fast derselbe Satz. Geprüft werden in beiden vier
+  Versprechenswörter und das Ausrufezeichen. Kein Angstwort kommt in
+  der Liste vor. Das ist der Fall aus `REGELN.md` 6c: dass eine
+  Prüfung grün ist, heißt nicht, dass sie etwas prüft.
+* **Diagnose: ein Bau prüft.** Die Liste `DIAGNOSE` mit zwanzig
+  Einträgen — von „Störung" über „ADHS" und „Autismus" bis „Patient"
+  — steht in `bereiche/bau-bereiche.py` Zeile 461 und wird an fünf
+  Stellen derselben Datei gerufen. In den übrigen 27 Bauten kommt sie
+  nicht vor.
+
+**Heißt für uns:** Das ist dieselbe Lage wie bei der Stufe-0-Wortliste
+vor Aufgabe 101 und bei der Namensprüfung in Aufgabe 88, nur bei der
+Regel, die `PRODUKT.md` am schärfsten formuliert. Aufgabe 101 hat beim
+Zusammenlegen den eigentlichen Befund geliefert: Die Vereinigung der
+acht Listen war größer als jede einzelne, 73 Wörter statt 59, und auf
+allen übrigen Seiten durften diese Wörter stehen — nicht weil das
+entschieden war, sondern weil acht Listen nie gleichzeitig nachgezogen
+werden. Bei Angst sind es zwei Listen, bei Diagnose eine, die 27 Seiten
+nicht sieht. Was dort heute steht, hat niemand entschieden.
+
+Der Markt liefert dazu den Hinweis, welche Form zu prüfen wäre. Ein
+Wort ist die billige Hälfte. Die teure ist der Satz, der etwas über den
+Menschen sagt statt über seine Lage — und genau daran arbeitet Aufgabe
+125 gerade für die zwölf Räume.
+
+**Vorschlag:** Beide Listen wandern nach `rituale/pruefwerk.py`, an
+eine Stelle, mit festen Beispielen darunter und mit einem `extra` für
+die Seiten, die ein Wort führen dürfen. Siehe Aufgabe 128.
+
+**Dagegen spricht:** Erstens, und das wiegt am schwersten: **Der Markt
+hat diesen Fehler nicht bestraft.** Die Kritik ist von 2021, und im
+selben April 2021 stehen die 15 Millionen Dollar und die 20 Millionen
+Ladevorgänge. Der Anbieter, dem man Härte vorwirft, ist derselbe, der
+den Markt anführt. Wer aus diesen Quellen liest, Härte koste etwas,
+liest etwas hinein. Belegt ist nur, dass es Menschen gibt, die deshalb
+aufgehört haben.
+
+Zweitens ist die Quellenlage dünner, als die Zahl der Belege aussehen
+lässt. Beide kritischen Texte sind Meinungsbeiträge, keiner ist
+Recherche, einer davon von einer studentischen Beiträgerin; die Aussage
+der Gründerin steht in beiden aus zweiter Hand; eine dritte Behauptung
+desselben Textes, der Anbieter rechne mit einem selten benutzten
+Häusersystem, habe ich nicht nachprüfen können und zähle sie deshalb
+nicht mit. Andrew Knowles beschreibt die Mitteilungen 2022 bei Rolling
+Stone Australia von der anderen Seite: Er öffne die Anwendung kaum und
+schätze die Mitteilungen als Unterhaltung, nicht als Rat
+(`au.rollingstone.com/culture/culture-features/the-unexpected-joy-of-co-star-42305`).
+Wer sie so liest, nimmt auch den harten Satz nicht als Urteil.
+
+Drittens ist bei uns nichts gemeldet. Keine Nutzerin hat einen Satz
+beanstandet, und die drei Bauten, die prüfen, sind die mit den
+tagesaktuellen Themenkarten — also genau die, bei denen täglich neuer
+Text entsteht. Auf den Seiten ohne Prüfung steht seit Monaten derselbe
+geschriebene Text. Die Lücke ist eine Lücke in der Sicherung, kein
+bekannter Schaden.
+
+Viertens wird die Diagnoseliste nicht einfach größer, sondern an
+mindestens einer Stelle falsch: Die Seiten unter `nd/` müssen „ADHS"
+und „Autismus" nennen dürfen, sonst können sie ihren Gegenstand nicht
+benennen. Eine Sperre über alle 28 Bauten braucht also von Anfang an
+Ausnahmen, und eine Prüfung mit Ausnahmeliste ist eine Prüfung, der man
+beim nächsten Fehlalarm eine Ausnahme hinzufügt. Das ist der Weg,
+auf dem eine Sperre leise aufhört zu greifen.
+
+Fünftens: Es ist der dritte Fund dieser Bauart. 88 und 101 stehen
+offen, beide verlangen denselben Umzug nach `pruefwerk.py` für eine
+andere Liste. Drei Aufgaben, die dieselbe Datei an derselben Stelle
+anfassen, sind wahrscheinlich eine Aufgabe. Wer 128 vor 88 und 101
+macht, macht die Arbeit dreimal.
+
+### 2026-12-16 · Spur B · Der Marktführer verkauft die Antwort auf die Frage; unsere Seite gibt die Frage heraus und sagt dazu, dass sie nicht antwortet
+
+**Gesehen:** Seit 2023 verkauft Co-Star Antworten einzeln. Jillian
+Giandurco beschreibt die Funktion am 23.05.2023 bei Bustle: Start am
+4. Mai, eine eigene Fläche in der Anwendung, die Nutzerin tippt eine
+Frage ein oder wählt eine aus einer Liste darüber, drei Fragen sind
+frei, danach kostet eine 99 Cent, fünf kosten 2,99 Dollar, zehn kosten
+4,99 Dollar. Zu jeder Antwort gehört eine Zeichnung der Stellungen, auf
+die sie sich stützt. Als einzige Einschränkung nennt der Beitrag den
+Rat, größere Entscheidungen nicht allein darauf zu stützen
+(`bustle.com/life/co-star-astrology-app-ai-feature`).
+
+Lakshmi Varanasi hat für Business Insider am 22.07.2023 den Automaten
+besucht, den derselbe Anbieter im April 2023 in einem Zeitschriftenladen
+in Manhattan aufgestellt hat; er ist kostenlos und wirbt für den
+bezahlten Dienst. Dort wählt man aus etwa hundert Fragen in fünf
+Gruppen — Selbst, Liebe, Ausdruck, Soziales, Arbeit. Der Anbieter hat
+der Reporterin per E-Mail mitgeteilt, die **Fragen** hätten
+hauseigene Astrologinnen und Dichterinnen geschrieben, nicht eine
+Maschine, und die Antworten entstünden aus Sprachmodellen zusammen mit
+einer eigenen Textsammlung und herkömmlicher Rechnung; vorhandene
+Werkzeuge wie ChatGPT seien in Astrologie schlecht. Den eigenen
+Rechenweg hat er nicht offengelegt. Die Reporterin nennt die Antwort,
+die sie bekam, bedrückend (gelesen in der Übernahme bei Yahoo Finance,
+`finance.yahoo.com/news/co-star-astrology-machine-answers-104600992.html`).
+
+Dazu unsere Seite, nachgezählt im Repo, Stand dieses Commits:
+`bereiche/bereich-daten.js` führt in `B_FRAGEN` zehn Bereiche mit je
+genau drei Fragen, dreißig im Ganzen. `bereiche/bau-bereiche.py` ab
+Zeile 466 bricht den Bau ab, wenn ein Bereich nicht genau drei hat,
+wenn eine nicht mit einem Fragezeichen endet, wenn eine unter 25
+Zeichen lang ist, wenn eine ein Wort aus der Diagnoseliste enthält oder
+wenn dieselbe Frage in zwei Bereichen steht. Der Rahmensatz darüber
+sagt, die drei Fragen seien zum Mitnehmen — zu einer Coachin, in eine
+Therapie, oder zu jemandem, dem man vertraut —, die Antworten stünden
+nicht hier, und das sei der Sinn der Fragen. Ein Eingabefeld für eine
+freie Frage gibt es auf der ganzen Plattform nicht; die einzigen
+Freitextfelder liegen in `werkstatt/` und `monat/` und gehören der
+Coachin.
+
+**Heißt für uns:** Der Markt hat auf die Frage einen Preis geschrieben
+und behält von der ganzen Sache ausgerechnet das von Hand, was bei uns
+auch von Hand ist: die Fragenliste. Verkauft wird die Antwort. Unsere
+dreißig Fragen sind derselbe Gegenstand, nur strenger geprüft — und der
+Satz darüber verweigert die Antwort ausdrücklich und schickt die
+Besucherin zu einem Menschen. Das ist der zweite Vorsprung aus
+`PRODUKT.md` Abschnitt 3 und die fünfte der fünf aus Abschnitt 2 in
+einem Satz, und beides ist gebaut und geprüft. Hier ist nichts
+nachzuziehen.
+
+Für Abschnitt 4 heißt es außerdem: Es gibt einen vierten Weg, Tiefgang
+zu verkaufen, und er steht dort nicht — einzeln, je Frage, unter einem
+Euro. Er braucht aber einen Server und eine erzeugte Antwort. Das ist
+Stufe 3 frühestens, und er kostet den vierten Vorsprung. Die Liste der
+drei Wege bleibt, wie sie ist.
+
+**Vorschlag:** Kein Vorschlag. Aus dieser Hälfte der Recherche folgt
+keine Aufgabe.
+
+**Dagegen spricht:** Erstens ist „kein Vorschlag" hier bequem, und eine
+Aufgabe läge nahe: Wenn die Frage der Gegenstand ist, auf den der Markt
+einen Preis schreibt, dann sind dreißig wenige, und sie liegen auf einer
+einzigen Seitenfamilie. Die neun anderen rechnenden Seiten haben keine.
+Dass ich daraus nichts mache, liegt an der Liste und nicht am Befund.
+
+Zweitens vergleiche ich Ungleiches. Die hundert Fragen sind die
+Auswahl eines Automaten im Laden; in der Anwendung selbst wird frei
+getippt. Dreißig Fragen in einer Schublade gegen einen Automaten zu
+halten, schmeichelt uns.
+
+Drittens kommt fast alles, was ich über den Rechenweg des Anbieters
+sage, vom Anbieter selbst, per E-Mail an eine Reporterin. Das ist die
+unabhängigste Angabe nicht, sondern die abhängigste — derselbe Einwand
+wie am 18.11. Und eine Zahl fehlt ganz: Wie oft jemand die 99 Cent
+wirklich zahlt, steht in keiner meiner Quellen.
+
+Viertens ist die Zeichnung der Stellungen, die laut Bustle zu jeder
+Antwort gehört, genau das, was wir unter „Gerechnet, nicht behauptet"
+führen. In diesem Punkt tut der Anbieter etwas, das wir uns als
+Vorsprung zuschreiben, und er tut es an der Stelle, an der er Geld
+nimmt.
+
+Und fünftens der unangenehmste Einwand: Wir verweigern die Antwort auch
+deshalb, weil eine statische Seite keine geben kann. Eine technische
+Grenze zur Haltung zu erklären, ist dasselbe Muster, vor dem
+`PRODUKT.md` Abschnitt 7 warnt, wenn er die Offenheit von Stufe 1
+„kein Mangel" nennt. Die Probe darauf ist eine ehrliche Frage an Mandy
+und nicht an mich: Würden wir die Antwort auch dann verweigern, wenn
+wir sie geben könnten? Fällt die Antwort nein aus, ist dieser Fund
+keine Bestätigung, sondern eine Warnung.
+
+**Nachtrag vom 2026-12-16, nach dem Öffnen des Pull Requests.** Diese
+Woche war nicht Spur B. Welche Spur dran ist, habe ich am letzten
+Eintrag dieser Datei abgelesen — 2026-12-02, Spur A — und daraus B
+gefolgert. Der Eintrag vom 2026-12-09 fehlt hier aber nur deshalb,
+weil er in Pull Request #145 liegt und der nicht zusammengeführt ist:
+Er ist ebenfalls Spur B. Damit ist dies das zweite B hintereinander
+und Spur C fällt zum zweiten Mal aus. Dasselbe gilt für die Nummer:
+#145 vergibt 126 und 127, dieser Fund hatte zuerst ebenfalls 126 und
+heißt jetzt 128.
+
+Der Grund ist nicht Unachtsamkeit, sondern die Bauart. Der
+Spurenzeiger steht am Ende einer Datei, die jede Späherin nur in der
+zusammengeführten Fassung sieht. Liegt eine Woche im Stau, liest die
+nächste einen Stand, der zwei Wochen alt ist, und wiederholt
+folgerichtig die Spur. Das ist der Fall aus `REGELN.md` 6c: Was
+verlässlich sein soll, gehört in die Maschine und nicht in einen
+Satz am Dateiende. Ein Zeiger, den `pruefe-alles.py` aus den
+vorhandenen Überschriften selbst ausrechnet und meldet, wäre
+unabhängig davon, welcher Pull Request gerade offen ist — das ist
+aber eine Aufgabe für die Bauende und steht hier nur als
+Beobachtung, weil diese Woche schon eine Aufgabe trägt.
