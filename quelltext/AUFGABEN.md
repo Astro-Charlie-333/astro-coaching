@@ -1520,7 +1520,7 @@ gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
 nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
-### 126 · Angst- und Diagnoseverbot: zwei Listen, drei und ein Bau von 28
+### 128 · Angst- und Diagnoseverbot: zwei Listen, drei und ein Bau von 28
 Siehe Recherche vom 2026-12-16, erster Fund. `PRODUKT.md` Abschnitt 5
 führt „Keine Diagnose" und „Keine Angst als Hebel" unter den nicht
 verhandelbaren Grenzen, `REGELN.md` 2a lässt den Bau an „vermeide",

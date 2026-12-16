@@ -1402,7 +1402,7 @@ Menschen sagt statt über seine Lage — und genau daran arbeitet Aufgabe
 
 **Vorschlag:** Beide Listen wandern nach `rituale/pruefwerk.py`, an
 eine Stelle, mit festen Beispielen darunter und mit einem `extra` für
-die Seiten, die ein Wort führen dürfen. Siehe Aufgabe 126.
+die Seiten, die ein Wort führen dürfen. Siehe Aufgabe 128.
 
 **Dagegen spricht:** Erstens, und das wiegt am schwersten: **Der Markt
 hat diesen Fehler nicht bestraft.** Die Kritik ist von 2021, und im
@@ -1442,7 +1442,7 @@ auf dem eine Sperre leise aufhört zu greifen.
 Fünftens: Es ist der dritte Fund dieser Bauart. 88 und 101 stehen
 offen, beide verlangen denselben Umzug nach `pruefwerk.py` für eine
 andere Liste. Drei Aufgaben, die dieselbe Datei an derselben Stelle
-anfassen, sind wahrscheinlich eine Aufgabe. Wer 126 vor 88 und 101
+anfassen, sind wahrscheinlich eine Aufgabe. Wer 128 vor 88 und 101
 macht, macht die Arbeit dreimal.
 
 ### 2026-12-16 · Spur B · Der Marktführer verkauft die Antwort auf die Frage; unsere Seite gibt die Frage heraus und sagt dazu, dass sie nicht antwortet
@@ -1535,3 +1535,25 @@ Grenze zur Haltung zu erklären, ist dasselbe Muster, vor dem
 und nicht an mich: Würden wir die Antwort auch dann verweigern, wenn
 wir sie geben könnten? Fällt die Antwort nein aus, ist dieser Fund
 keine Bestätigung, sondern eine Warnung.
+
+**Nachtrag vom 2026-12-16, nach dem Öffnen des Pull Requests.** Diese
+Woche war nicht Spur B. Welche Spur dran ist, habe ich am letzten
+Eintrag dieser Datei abgelesen — 2026-12-02, Spur A — und daraus B
+gefolgert. Der Eintrag vom 2026-12-09 fehlt hier aber nur deshalb,
+weil er in Pull Request #145 liegt und der nicht zusammengeführt ist:
+Er ist ebenfalls Spur B. Damit ist dies das zweite B hintereinander
+und Spur C fällt zum zweiten Mal aus. Dasselbe gilt für die Nummer:
+#145 vergibt 126 und 127, dieser Fund hatte zuerst ebenfalls 126 und
+heißt jetzt 128.
+
+Der Grund ist nicht Unachtsamkeit, sondern die Bauart. Der
+Spurenzeiger steht am Ende einer Datei, die jede Späherin nur in der
+zusammengeführten Fassung sieht. Liegt eine Woche im Stau, liest die
+nächste einen Stand, der zwei Wochen alt ist, und wiederholt
+folgerichtig die Spur. Das ist der Fall aus `REGELN.md` 6c: Was
+verlässlich sein soll, gehört in die Maschine und nicht in einen
+Satz am Dateiende. Ein Zeiger, den `pruefe-alles.py` aus den
+vorhandenen Überschriften selbst ausrechnet und meldet, wäre
+unabhängig davon, welcher Pull Request gerade offen ist — das ist
+aber eine Aufgabe für die Bauende und steht hier nur als
+Beobachtung, weil diese Woche schon eine Aufgabe trägt.
