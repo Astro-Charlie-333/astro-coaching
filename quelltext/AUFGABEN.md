@@ -1520,6 +1520,45 @@ gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
 nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
+### 126 · Angst- und Diagnoseverbot: zwei Listen, drei und ein Bau von 28
+Siehe Recherche vom 2026-12-16, erster Fund. `PRODUKT.md` Abschnitt 5
+führt „Keine Diagnose" und „Keine Angst als Hebel" unter den nicht
+verhandelbaren Grenzen, `REGELN.md` 2a lässt den Bau an „vermeide",
+„bloß nicht" und „gefährlich" scheitern. Geprüft wird das bei 28
+`bau-*.py` in dreien: `bau-mond.py` Zeile 291 und `bau-bez.py` Zeile
+413 mit denselben drei Wörtern, `bau-heute.py` Zeile 827 mit acht.
+Über `bau-reading.py` Zeile 294 und `bau-oph.py` Zeile 257 steht
+„keine Angst" in der Überschrift, geprüft werden darunter vier
+Versprechenswörter und das Ausrufezeichen — kein Angstwort
+(`REGELN.md` 6c: dass eine Prüfung grün ist, heißt nicht, dass sie
+etwas prüft). Die Liste `DIAGNOSE` mit zwanzig Einträgen steht in
+`bau-bereiche.py` Zeile 461 und wird nur innerhalb dieser Datei
+gerufen; die übrigen 27 Bauten kennen sie nicht.
+
+Dieselbe Lage wie bei Aufgabe 101 und Aufgabe 88, und deshalb
+dieselbe Erwartung: Beim Zusammenlegen ist die Vereinigung größer als
+jede Einzelliste, und was auf den übrigen Seiten bisher stehen
+durfte, hat niemand entschieden. Zwei Dinge sind beim Umzug zu
+entscheiden und gehören als Kommentar neben die Liste: Die Seiten
+unter `nd/` müssen „ADHS" und „Autismus" nennen dürfen, sonst können
+sie ihren Gegenstand nicht benennen — dafür ist das `extra` von
+`pruefe_stufe0` die vorhandene Bauart. Und `leitfaden/` führt ein
+Datenfeld `vermeide`, dessen Inhalt in die Coachin-Schublade geht:
+Dort ist das Wort ein Feldname und richtet sich an die Coachin, nicht
+an die Besucherin. Entweder heißt das Feld anders, oder die Prüfung
+sieht nur den gezeichneten Text.
+
+**Fertig, wenn:** keine Angst- und keine Diagnoseliste mehr in einem
+`bau-*.py` steht, beide als eine Funktion in `rituale/pruefwerk.py`
+mit festen Beispielen darunter (`REGELN.md` 6e), alle 28 Bauten sie
+rufen, `pruefe-alles.py` nachzählt, welcher Bau sie ruft, und ein von
+Hand eingesetztes Angst- oder Diagnosewort im gezeichneten Text den
+Bau abbricht — auch auf einer der 25 Seiten, die heute nicht prüfen.
+
+*Vor 88 und 101 ist das vergeudete Arbeit: alle drei ziehen eine
+Wortliste an dieselbe Stelle in `pruefwerk.py`. Zusammen eine
+Aufgabe, nacheinander dreimal dieselbe.*
+
 
 ## Was nicht gemacht wird
 
