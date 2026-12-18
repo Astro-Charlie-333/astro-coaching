@@ -1279,6 +1279,37 @@ Befunds an einem zweiten Geburtsbild. Beide Breiten (390 und 1440), Stufe
 „Neu" von Hand gesetzt, **bevor** die erste Seite geladen wurde
 (`ac_niveau` steht auf `0`).
 
+**Nachtrag, nach dem Abliefern bemerkt — und wichtiger als alles
+andere in diesem Durchgang.** Die Rolle wurde aus der letzten Zeile
+dieser Datei bestimmt, und die stand auf dem 04.12. Das war falsch, aber
+nicht, weil hier jemand falsch gezählt hätte: Der Durchgang vom 11.12.
+gibt es, er war **ebenfalls** Die Andersgebaute, und er steht als Pull
+Request #147 seit sieben Tagen offen. Er ist nicht der einzige. Offen
+und nicht übernommen sind heute **elf** Pull Requests, der älteste vom
+06.12.: #139, #142, #143, #144, #145, #146, #147, #149, #150, #151, #152
+— und dieser hier. Die Selbstübernahme aus
+`.github/workflows/selbstuebernahme.yml` ist dafür der Grund: Ihr letzter
+erfolgreicher Lauf war am 02.12., seither bricht sie bei **jedem** Lauf
+schon vor dem ersten Schritt ab (`startup_failure`, 16 Tage am Stück).
+Die Pflichtprüfung „Alles bauen und prüfen" läuft weiter und ist grün —
+übernommen wird nur nichts mehr.
+
+Zwei Folgen, die man sehen kann. Erstens: Von Nummer 126 an ist die
+Aufgabenliste mehrfach vergeben — #142, #143, #144, #145, #146, #147 und
+#153 beanspruchen alle die 126, und 127 bis 132 ebenso. Dieser Durchgang
+trägt deshalb 133 und 134 statt der eigentlich nächsten Nummern.
+Zweitens, und das ist die Schleife: **Pull Request #142 vom 08.12.
+enthält bereits die Aufgabe „Die Selbstübernahme startet seit dem
+2026-12-03 nicht".** Die Diagnose steht seit zehn Tagen geschrieben und
+kommt nicht an, weil das, was sie beschreibt, sie am Ankommen hindert.
+
+Das ist nichts, was eine Prüferin beheben darf — diese Rolle fasst keinen
+Code an, und `REGELN.md` Abschnitt 6c sagt ausdrücklich, dass für die
+Übernahme nichts zu tun ist. Gemeldet ist es hiermit, und solange es
+gilt, ist jeder dieser Durchgänge ein Zettel im Sinne von Abschnitt 6c.
+**Der nächste Durchgang nimmt Das Gegenüber-Paar**, weil die
+Andersgebaute damit zweimal dran war.
+
 Weg durch die Seite: `index.html` → `wissen.html` → Suche „ADHS" →
 `anders-verdrahtet.html` → `raum-anders-verdrahtet.html` →
 `methoden.html` → `organizer.html`. Das ist der Weg dieses Menschen: Er
@@ -1479,4 +1510,5 @@ hier fehlt, ist nicht Text, sondern eine Wahl.
 
 **Keine Aufgabe zu diesem Befund.** Zwei sind die Obergrenze, und die
 beiden darüber kosten mehr und sind kleiner zu machen. Dieser hier steht
-gemeldet und wartet.
+gemeldet und wartet. Die beiden anderen stehen als Aufgabe 133 und 134 —
+zu den Nummern siehe den Nachtrag im Kopf dieses Durchgangs.

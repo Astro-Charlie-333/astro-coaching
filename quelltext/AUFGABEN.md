@@ -1521,9 +1521,12 @@ nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
-### 126 · Zwei Handgriffe sagen voraus, was dabei herauskommt
+### 133 · Zwei Handgriffe sagen voraus, was dabei herauskommt
 Gefunden im Prüfdurchgang vom 18.12. als Die Andersgebaute (Befund
-18.12-1). Auf `anders-verdrahtet.html`, Bereich „Emotionen", steht unter
+18.12-1). *Nummer 133 statt der nächsten freien: Die Nummern 126 bis 132
+sind in elf offenen, nicht übernommenen Pull Requests schon vergeben
+(#139 bis #152), mehrere davon doppelt. Siehe den Hinweis im Kopf des
+Durchgangs vom 18.12. in `PRUEFERIN.md`.* Auf `anders-verdrahtet.html`, Bereich „Emotionen", steht unter
 „EINE SACHE": „Frag dich einmal täglich: Ist dieses Gefühl meins? …
 **Bei vielen Menschen sinkt die Grundlast damit innerhalb von zwei
 Wochen spürbar.**" Der Satz steht fest, bei beiden Profilen und beiden
@@ -1545,7 +1548,7 @@ Wirkung mit Frist, Quote oder Häufigkeit behauptet;
 Abschnitt 6e) — geprüft an der Form „Handgriff + behauptete Wirkung",
 nicht am Wort „meistens", das in der Bibliothek zu Recht oft vorkommt.
 
-### 127 · Die Bibliothek bietet einen Treffer an, den die eingestellte Stufe ausblendet
+### 134 · Die Bibliothek bietet einen Treffer an, den die eingestellte Stufe ausblendet
 Gefunden im Prüfdurchgang vom 18.12. als Die Andersgebaute (Befund
 18.12-2). Die Suche in `wissen.html` nach „ADHS", „Autismus",
 „neurodivergent" oder „AuDHS" meldet drei Treffer; der dritte heißt
