@@ -1252,3 +1252,231 @@ gehalten (`REGELN.md` Abschnitt 6e), weil dieser Satz nur erscheint, wenn
 eine Facette weit genug abfällt: Beim Raum Zugehörigkeit kam er heute bei
 beiden Profilen nicht vor, und eine Prüfung, die dort grün ist, hat
 nichts geprüft.
+
+---
+
+### 2026-12-18 · Die Andersgebaute
+
+Achter Durchgang. Zuletzt war die Begleitete dran, also die Nächste aus
+`PRODUKT.md` Abschnitt 2: neurodivergent, an einem schlechten Tag. Wenig
+Kapazität, bricht schnell ab, und mit einer Lebenserfahrung aus
+Erklärungen, die nicht gepasst haben. Zusätzlich gemessen an den Grenzen
+aus Abschnitt 5.
+
+**Zur Lage dieses Durchgangs:** `astro-charlie-333.github.io` war aus der
+Umgebung dieses Durchgangs zum achten Mal nicht erreichbar — der
+Netzübergang hat die Adresse abgelehnt (403 auf CONNECT, als
+Richtlinienablehnung vermerkt). Nicht umgangen. Geprüft wurde deshalb
+wieder der ausgelieferte Stand aus `main` (`80c1539`, 11.12.), lokal
+ausgeliefert und im Browser durchgegangen — dieselben Dateien, die GitHub
+Pages ausliefert, aber nicht die Adresse selbst. Kein Quelltext gelesen,
+nur der Bildschirm. Wer die Befunde nachstellt, nutzt die echte Adresse;
+weicht sie vom Stand aus `main` ab, gilt sie.
+
+Zwei Profile, beide erfunden: Jona (03.09.1994, 11:40, Kassel) für den
+Durchgang, Marit (21.01.1988, 05:15, Augsburg) zum Gegenprüfen jedes
+Befunds an einem zweiten Geburtsbild. Beide Breiten (390 und 1440), Stufe
+„Neu" von Hand gesetzt, **bevor** die erste Seite geladen wurde
+(`ac_niveau` steht auf `0`).
+
+Weg durch die Seite: `index.html` → `wissen.html` → Suche „ADHS" →
+`anders-verdrahtet.html` → `raum-anders-verdrahtet.html` →
+`methoden.html` → `organizer.html`. Das ist der Weg dieses Menschen: Er
+liest nicht, was heute am Himmel los ist, sondern tippt das eine Wort
+ein, zu dem er etwas über sich finden will.
+
+**Was ausdrücklich kein Befund ist,** weil es schon steht: die
+Stufe-0-Fachsprache in den zwölf Räumen (06.11., gilt unverändert —
+„Dein Jupiter im 1. Haus", „Uranus Konjunktion Neptun mit 1.9°" und
+„Dein Aszendent in Skorpion" stehen auf Stufe „Neu" offen da), „Wie viel
+geht heute?" am Fuß von `index.html` (Aufgabe 47), der Auslieferzustand
+„Mittel" (23.10.), der Satz „Dort liegt dein Thema nicht" in den Räumen
+(Aufgabe 125), die Planetennamen in den Überschriften von „Jetzt"
+(Aufgabe 106) und der Begrüßungssatz (Aufgabe 107).
+
+**Und drei Sachen, die gut sind und genannt gehören.** Erstens: Der
+erste Befund vom 06.11. ist weitgehend eingelöst. Die Suche nach „ADHS",
+„Autismus", „neurodivergent" und „AuDHS" findet heute drei Treffer, und
+keiner davon spricht mich als Coachin an; „Deine Nische" und „Dein
+Herzstück" tauchen in keiner der beiden Ansichten mehr auf. Zweitens:
+`organizer.html` (2.445 Pixel) und `methoden.html` (3.544 Pixel) sind das
+Beste, was ich auf dieser Plattform gesehen habe. „Nichts wird rot, nichts
+läuft ab, nichts zählt rückwärts", „Eine Pause kostet nichts, weil sie
+nichts kosten sollte", und zwei Knöpfe ganz oben, die ohne Lesen sofort
+etwas starten — nachgestellt, die Erdung läuft nach einem Tipp. Drittens:
+Der Hyperfokus-Finder endet mit „gewinnt trotzdem der Hyperfokus: Er ist
+gelebte Erfahrung, das Geburtsbild nur eine Rechnung." Genau so herum.
+
+Der Rest dieses Durchgangs hängt an einer einzigen Seite — und zwar an
+der, die aus der Zusammenlegung der vier alten Nischenseiten entstanden
+ist. Die Zusammenlegung war richtig. Was dabei entstanden ist, ist die
+längste Seite der Plattform.
+
+---
+
+### `anders-verdrahtet.html` und `raum-anders-verdrahtet.html` · zwei Handgriffe sagen voraus, was dabei herauskommt
+
+**Rolle:** Die Andersgebaute, Telefon (390) und Rechner (1440), Stufe
+„Neu", von Hand gesetzt, bevor die erste Seite geladen wurde.
+**Gesehen:** Im Abschnitt „Anders verdrahtet leben", Bereich
+„Emotionen", steht unter „EINE SACHE": „Frag dich einmal täglich: Ist
+dieses Gefühl meins? Nicht analysieren, nur zuordnen. **Bei vielen
+Menschen sinkt die Grundlast damit innerhalb von zwei Wochen spürbar.**"
+Der Satz steht fest auf der Seite, bei beiden Profilen und beiden
+Breiten. Dasselbe Muster im Themenraum, Facette 2 „Anders sein unter
+Menschen", unter „WAS DU DIESE WOCHE TUN KANNST": „Sei diese Woche in
+einer sicheren Situation zehn Minuten lang ohne die Anpassungsschicht …
+Schau, was tatsächlich passiert. **Meistens weniger als befürchtet.**"
+Dieser erscheint, wenn die Facette oben landet — bei Jona ja, bei Marit
+nicht. Beide Seiten haben einen Abschnitt „Was das taugt, und was nicht",
+und beide Abschnitte reden ausschließlich über die Zuordnung von
+Stellungen zu Erleben („Überlieferung und Erfahrung aus der Praxis, nicht
+überprüft"). Über die Übungen und darüber, was sie bewirken, steht auf
+keiner der beiden Seiten etwas.
+**Gestolpert:** Der Handgriff sagt mir nicht nur, was ich tun soll,
+sondern auch, was dabei herauskommt — mit Frist beim einen und mit
+Quote beim anderen.
+**Was es kostet:** Das ist die Fehlerklasse, auf die diese Rolle
+geeicht ist, und sie trifft genau da, wo die Seite sonst alles richtig
+macht. Ich bin der Mensch, der sein Leben lang Erklärungen bekommen hat,
+die nicht gepasst haben. Wenn ich zwei Wochen lang täglich frage „Ist
+dieses Gefühl meins?" und die Grundlast sinkt nicht, dann hat die Seite
+mir vorher gesagt, dass sie bei vielen sinkt — und ich stehe wieder
+außerhalb der vielen, mit einer Übung, an der ich gescheitert bin. Beim
+zweiten Satz ist es teurer, weil er das Verhalten anderer Menschen
+vorhersagt: Ich soll in einer sozialen Situation die Anpassungsschicht
+weglassen, und die Seite sagt mir, dass meistens weniger passiert, als
+ich befürchte. Wenn doch etwas passiert, war es eine Rechnung, die mich
+dazu gebracht hat. `PRODUKT.md` Abschnitt 5 ist dazu wörtlich: „Keine
+Vorhersage und kein Versprechen über die Zukunft", `REGELN.md`
+Abschnitt 4 ebenso („Nichts verkaufen. Keine Versprechen über die
+Zukunft"). Und Abschnitt 2 von `PRODUKT.md` nennt für diese Zielgruppe
+ausdrücklich: „Kein Ratschlag, der Überforderung zum Charakterfehler
+macht." Ein Handgriff mit Erfolgsquote macht genau das, nur freundlich
+formuliert. Dass es nur zwei Sätze sind, spricht nicht dagegen — es
+heißt, dass die Regel fehlt und nicht die Sorgfalt.
+**Vorschlag:** Der Handgriff sagt, was zu tun ist, und hört da auf.
+Statt „Bei vielen Menschen sinkt die Grundlast damit innerhalb von zwei
+Wochen spürbar" etwas, das nichts verspricht: „Es geht ums Zuordnen,
+nicht ums Lösen." Statt „Meistens weniger als befürchtet": „Schau, was
+tatsächlich passiert — und zwar bei dir." Geprüft wird die Klasse und
+nicht der Fall, nach der goldenen Regel aus `REGELN.md` Abschnitt 5:
+`pruefwerk.pruefe_handgriffe` gibt es schon (Aufgabe 41); sie bekommt
+eine Regel dazu, die am gezeichneten Text abbricht, sobald ein Handgriff
+eine Wirkung mit Frist oder Häufigkeit behauptet — gegen feste Beispiele
+gehalten (`REGELN.md` Abschnitt 6e), weil die Form und nicht das Wort
+gemeint ist: „innerhalb von zwei Wochen", „meistens", „bei vielen", „in
+der Regel" stehen woanders zu Recht, und eine Prüfung, die nur nach
+„meistens" sucht, trifft die Hälfte der Bibliothek.
+
+---
+
+### Bibliothek → Treffer „Anders verdrahtet im Geburtsbild" · auf Stufe 0 lande ich am Anfang einer Seite, auf der er nicht steht
+
+**Rolle:** Die Andersgebaute, Telefon (390) und Rechner (1440), Stufe
+„Neu", Ansicht „Für mich".
+**Gesehen:** Die Suche in `wissen.html` nach „ADHS" (ebenso „Autismus",
+„neurodivergent", „AuDHS") meldet „3 Treffer" und listet sie unter
+„Anders verdrahtete Köpfe": „ADHS, Autismus und beides", „Der Weg zur
+Abklärung", „Anders verdrahtet im Geburtsbild". Die drei führen auf
+dieselbe Seite, `anders-verdrahtet.html`, an drei Marken: `#verstehen`,
+`#abklaerung`, `#chart`. Nachgemessen bei Stufe „Neu", beide Breiten,
+beide Profile:
+
+| Treffer | wohin es springt |
+|---|---|
+| ADHS, Autismus und beides | 1.024 Pixel — richtig |
+| Der Weg zur Abklärung | 6.084 Pixel — richtig |
+| **Anders verdrahtet im Geburtsbild** | **0 Pixel — Anfang der Seite** |
+
+Der Abschnitt `#chart` liegt auf Stufe „Neu" unsichtbar im Dokument; die
+Reiterzeile oben zeigt dann drei Reiter („Verstehen · Der Weg zur
+Abklärung · Anders verdrahtet leben"), auf Stufe „Wenig" und höher vier
+(dazu „Im Geburtsbild"), und dort springt derselbe Treffer sauber auf
+17.431 Pixel. Auf dem Bildschirm, auf dem ich nach dem Klick lande, steht
+der Titel der Seite, der Einleitungssatz, der Grenzkasten und die
+Reiterzeile. Nichts davon sagt „Geburtsbild", und nichts sagt, dass es
+den Abschnitt gibt. Die Seite ist an dieser Stelle 18.631 Pixel hoch.
+Ausgeliefert wird ohne gesetzte Stufe „Mittel" — dort tritt das nicht
+auf. Es trifft genau den Menschen, der die Stufe auf „Neu" gestellt hat.
+**Gestolpert:** Ich tippe das eine Wort ein, bekomme drei Treffer, wähle
+den, der nach mir und meinem Bild klingt — und lande oben auf einer
+Seite, auf der das, was ich angetippt habe, nicht vorkommt.
+**Was es kostet:** Abbruch, und zwar beim ersten Klick, den diese Rolle
+überhaupt macht. Zwei Wege, beide teuer. Entweder ich halte es für einen
+Fehler meines Telefons und scrolle los — dann habe ich 18.631 Pixel vor
+mir und suche etwas, von dem ich nicht weiß, ob es da ist. Oder ich
+halte es für meinen Fehler, und das ist der wahrscheinlichere: Ich bin
+der Mensch, bei dem Dinge seltener funktionieren, und ich habe gelernt,
+das bei mir zu suchen. An einem schlechten Tag ist das die Stelle, an
+der ich das Telefon weglege. Dass der Treffer in der Liste bleibt,
+obwohl sein Ziel auf dieser Stufe ausgeblendet ist, findet keine
+Prüfung auf tote Verweise: Die Marke steht im Dokument, der Verweis geht
+ins Leere und nicht ins Nichts. `PRODUKT.md` Abschnitt 3 sagt: „Wer mehr
+wissen will, dreht hoch." Hier führt die Bibliothek mich an etwas heran,
+das ich nicht sehen kann, und sagt mir weder das eine noch das andere.
+**Vorschlag:** Drei Wege, der mittlere ist der billigste. (a) Die
+Bibliothek zeigt in der Ansicht einer Stufe keinen Treffer, dessen Ziel
+auf dieser Stufe ausgeblendet ist. (b) Der Treffer nimmt die Stufe mit:
+Wer ihn antippt, landet am Abschnitt, und oben steht eine Zeile, die
+sagt, dass dafür die Stufe auf „Wenig" steht und wie man zurückkommt —
+das ist dasselbe, was der Knopf „Auf ‚Wenig' stellen" auf der Seite
+schon tut, nur ohne stillschweigend. (c) Der Abschnitt bleibt auf
+Stufe 0 sichtbar und erklärt die Namen, die er braucht — das ist die
+Erlaubnis aus `REGELN.md` Abschnitt 2a und die teuerste der drei.
+Geprüft wird die Klasse: Der Bau bricht ab, sobald ein Verweis aus der
+Bibliothek auf eine Marke zeigt, die auf derselben Stufe nicht gezeichnet
+wird — für alle Regale und alle fünf Stufen, nicht nur für diesen einen.
+
+---
+
+### `anders-verdrahtet.html` · die eine Seite, die für mich gebaut ist, ist die längste der Plattform
+
+**Rolle:** Die Andersgebaute, Telefon (390) und Rechner (1440), Stufe
+„Neu".
+**Gesehen:** 18.631 Pixel am Telefon, 11.057 am Rechner — rund 22
+Bildschirme beziehungsweise 12. Darin genau **ein** Klappabschnitt („Für
+die Arbeit mit anderen", ganz am Ende), und der ist für die Coachin.
+Alles andere steht offen untereinander: „ADHS, Autismus und beides" ab
+1.036 Pixeln, „Der Weg zur Abklärung" ab 6.096, „Anders verdrahtet
+leben" ab 11.899, „Was das taugt, und was nicht" bei 17.824. Die drei
+Reiter oben sehen aus wie eine Auswahl, sind aber Sprungmarken in
+dieselbe Seite, und die Zeile ist nicht klebend (`position: static`,
+oben bei 702 Pixeln) — sobald ich im Text bin, ist sie weg, und ich
+komme nur durch Zurückscrollen an die anderen beiden Teile. Zum
+Vergleich, auf derselben Plattform und für dieselbe Rolle:
+`raum-anders-verdrahtet.html` ist 5.767 Pixel hoch, hat 14
+Klappabschnitte, von denen 2 offen ausgeliefert werden, und sagt
+ausdrücklich: „Nicht alles auf einmal. Nimm die oberste Facette, mach
+die Übung, und komm in ein paar Tagen zur Rückfrage zurück. Ein Raum ist
+kein Text zum Durchlesen, sondern eine Woche Arbeit." `organizer.html`
+ist 2.445 Pixel hoch, `methoden.html` 3.544. Der Schalter „Wie viel geht
+heute?", den `index.html` und `organizer.html` haben, gibt es hier nicht.
+**Gestolpert:** Ich lese drei Teile hintereinander, von denen ich heute
+einen wollte, und nach dem ersten weiß ich nicht mehr, wie weit es noch
+ist.
+**Was es kostet:** Abbruch, und zwar nach vier Minuten — so weit kam
+dieser Durchgang, und das ist der Befund. Nach vier Minuten bin ich bei
+rund 5.000 Pixeln, mitten im Teil über die Abklärung, den ich heute
+nicht wollte; der Teil, den ich wollte („Anders verdrahtet leben", mit
+dem, was mein Bild dazu sagt), fängt bei 11.899 an, und nichts auf dem
+Bildschirm sagt mir das. Das Bittere daran ist, dass der Inhalt gut
+ist — die Grenze steht ganz oben und nicht in einer Klappe, die
+Wartezeiten stehen ehrlich da, „Wenn es zäh wird, liegt das am System und
+nicht an dir", und ganz unten die Nummern für den Fall, dass es nicht bis
+zum Termin reicht. Das ist der beste Text der Plattform für diese Rolle
+und der, den sie am wenigsten zu Ende liest. Die Plattform kann es
+nachweislich besser: Der Themenraum nebenan trifft jede Entscheidung
+richtig, die diese Seite anders trifft. Dass die Seite so lang wurde,
+ist eine Folge davon, dass Aufgabe 46 richtig gelöst wurde — vier Seiten
+sind eine geworden. Der Zusammenschluss war nötig, der Umgang mit der
+Länge fehlt noch.
+**Vorschlag:** Kein Vorschlag zur Aufteilung — das entscheidet, wer die
+Seite geschrieben hat. Was aus meiner Sicht gelten muss: Von den drei
+Teilen ist nur einer offen, und zwar der, dessen Reiter gewählt ist;
+oder die Reiterzeile klebt oben, damit ich jederzeit wechseln kann. Was
+hier fehlt, ist nicht Text, sondern eine Wahl.
+
+**Keine Aufgabe zu diesem Befund.** Zwei sind die Obergrenze, und die
+beiden darüber kosten mehr und sind kleiner zu machen. Dieser hier steht
+gemeldet und wartet.

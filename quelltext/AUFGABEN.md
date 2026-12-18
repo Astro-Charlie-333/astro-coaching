@@ -1521,6 +1521,55 @@ nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
+### 126 · Zwei Handgriffe sagen voraus, was dabei herauskommt
+Gefunden im Prüfdurchgang vom 18.12. als Die Andersgebaute (Befund
+18.12-1). Auf `anders-verdrahtet.html`, Bereich „Emotionen", steht unter
+„EINE SACHE": „Frag dich einmal täglich: Ist dieses Gefühl meins? …
+**Bei vielen Menschen sinkt die Grundlast damit innerhalb von zwei
+Wochen spürbar.**" Der Satz steht fest, bei beiden Profilen und beiden
+Breiten. Auf `raum-anders-verdrahtet.html`, Facette „Anders sein unter
+Menschen", steht unter „WAS DU DIESE WOCHE TUN KANNST": „Schau, was
+tatsächlich passiert. **Meistens weniger als befürchtet.**" — eine
+Vorhersage darüber, wie andere Menschen reagieren. `PRODUKT.md`
+Abschnitt 5 verlangt „Keine Vorhersage und kein Versprechen über die
+Zukunft", `REGELN.md` Abschnitt 4 ebenso. Die Abschnitte „Was das taugt,
+und was nicht" beider Seiten reden nur über die Zuordnung von Stellungen
+zu Erleben, nicht über die Übungen. Betroffen ist die Rolle, für die
+diese Seiten gebaut sind: Ein Handgriff mit Frist oder Quote macht aus
+„hat bei mir nicht gewirkt" ein „ich gehöre nicht zu den vielen".
+**Fertig, wenn:** kein Handgriff auf einer rechnenden Seite mehr eine
+Wirkung mit Frist, Quote oder Häufigkeit behauptet;
+`pruefwerk.pruefe_handgriffe` eine Regel dafür trägt, die am
+**gezeichneten** Text jedes Baus abbricht, der sie ruft; und feste
+`assert`-Beispiele in beide Richtungen darunterstehen (`REGELN.md`
+Abschnitt 6e) — geprüft an der Form „Handgriff + behauptete Wirkung",
+nicht am Wort „meistens", das in der Bibliothek zu Recht oft vorkommt.
+
+### 127 · Die Bibliothek bietet einen Treffer an, den die eingestellte Stufe ausblendet
+Gefunden im Prüfdurchgang vom 18.12. als Die Andersgebaute (Befund
+18.12-2). Die Suche in `wissen.html` nach „ADHS", „Autismus",
+„neurodivergent" oder „AuDHS" meldet drei Treffer; der dritte heißt
+„Anders verdrahtet im Geburtsbild" und zeigt auf
+`anders-verdrahtet.html#chart`. Auf Stufe „Neu" ist dieser Abschnitt
+nicht gezeichnet: Der Klick landet bei Pixel 0 einer 18.631 Pixel hohen
+Seite, die Reiterzeile zeigt drei statt vier Reiter, und nichts auf dem
+ersten Bildschirm erwähnt ein Geburtsbild. Die anderen beiden Treffer
+springen korrekt (1.024 und 6.084 Pixel); ab Stufe „Wenig" springt auch
+der dritte korrekt (17.431 Pixel). Ausgeliefert wird ohne gesetzte Stufe
+„Mittel", dort tritt es nicht auf — es trifft nur den Menschen, der
+Stufe 0 eingestellt hat, also genau die Besucherin aus `PRODUKT.md`
+Abschnitt 3 („Niemand muss erst eine Sprache lernen"). Eine Prüfung auf
+tote Verweise findet das nicht: Die Marke steht im Dokument.
+**Fertig, wenn:** auf jeder der fünf Stufen jeder Treffer der Bibliothek
+sichtbar an seinem Ziel landet — entweder weil die Trefferliste nur
+zeigt, was auf dieser Stufe gezeichnet wird, oder weil der Treffer die
+Stufe mitnimmt und die Seite oben sagt, dass sie dafür hochgedreht
+wurde; und der Bau abbricht, sobald ein Verweis aus einem Regal oder
+einer Trefferliste auf eine Marke zeigt, die auf derselben Stufe nicht
+gezeichnet ist — nachgemessen am gezeichneten Ergebnis für alle fünf
+Stufen, nicht nur für diesen einen Verweis.
+
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
