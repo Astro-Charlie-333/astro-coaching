@@ -1521,45 +1521,48 @@ nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
-### 126 · Die Chipleiste versteckt auf dem Telefon die Hälfte ihrer Knöpfe
-Aus dem Gestaltungsdurchgang vom 2026-12-18 (Befund 18.12-2) zu
-`zauber.html`. Die Leiste `.chips` ist ein waagerechter Schieber, dessen
-Bildlaufleiste in `rituale/zauber-stil.css` Zeile 8 und 9 ausdrücklich
-abgeschaltet ist (`overflow-x:auto;scrollbar-width:none` und
-`.chips::-webkit-scrollbar{display:none}`). Bei 390 Pixeln gemessen:
-`#zutfilter` und `#steinfilter` haben `scrollWidth` 706 bei `clientWidth`
-338 und zeigen `alle · ☉ Sonne · ☽ Mond · ☿ Merkur`; Venus beginnt 6
-Pixel hinter der Kante, Mars 98, Jupiter 183, Saturn 281. Die
-Merkur-Kachel endet bei Pixel 363, die Kante liegt bei 364 — es ragt kein
-halber Knopf heraus, und `mask-image` ist `none`. Die Leiste sieht
-vollständig aus. Dieselbe Leiste trägt die fünf Ziele (`#zielwahl`,
-`scrollWidth` 475): von „Glück und Schutz" sind 7 Pixel zu sehen.
+### 132 · Der persönliche Kasten der Zielkarten druckt zwei Sätze fünfmal
+Aus dem Gestaltungsdurchgang vom 2026-12-18 (Befund 18.12-1) zu
+`zauber.html`. *Nummer 132, weil 126 bis 131 in den offenen Pull Requests
+#142 bis #150 vergeben sind — 126 allein sechsmal. Siehe den Vorspann
+dieses Durchgangs in `GESTALTERIN.md` und Aufgabe 127 in #142.*
 
-Die beiden gefilterten Abschnitte sind zusammen 10.702 von 19.835 Pixeln,
-also 54 Prozent der Seite. Zwei Bildschirme darüber nennt die Karte „Dein
-eigener Draht" den Chartherrscher dieses Menschen beim Namen („Dein
-Planet ist Jupiter", `DEINE ZUTATEN`, `DEINE STEINE`) — die Kachel, mit
-der man daraufhin filtern würde, ist die, die 183 Pixel hinter der Kante
-liegt. Bei 1.280 Pixeln fällt nichts davon auf.
+In „Wofür du gerade arbeitest" trägt jede der fünf Zielkarten einen
+Kasten `.z-dein`, 427 Pixel hoch, 14,6 Pixel Schrift. Er ist das Einzige
+im Abschnitt, das aus dem Geburtsbild kommt. Über alle fünf Ziele
+gemessen stehen acht Sätze mit sechs Wörtern oder mehr in mehr als einer
+Karte, zwei davon in allen fünf: „Dorthin gehört das Thema im Moment,
+auch wenn du eigentlich an etwas anderes gedacht hast." und „Das ist der
+Faden, an dem dieses Thema bei dir hängt." Geld und Liebe hängen beide an
+Venus, also druckt `zDein` für beide dieselben zwei ersten Absätze Wort
+für Wort — von drei Zeilen ändert sich eine. „bei dir" steht fünfmal in
+einem Kasten, siebzehnmal über die fünf.
 
-**Fertig, wenn:** `.chips` bei 390 Pixeln umbricht statt wegzurutschen
-(`display:flex;flex-wrap:wrap;gap:7px;` ohne `overflow-x` und ohne die
-abgeschaltete Bildlaufleiste, dieselben `.chip`-Knöpfe, keine neue Farbe
-und keine neue Schrift); im gezeichneten `zauber.html` bei 390 Pixeln
-alle acht Filterknöpfe und alle fünf Ziele vollständig im Sichtbereich
-liegen; bei 1.280 Pixeln keine Leiste umbricht; und `rituale/pruefwerk.py`
-nach der goldenen Regel aus `REGELN.md` Abschnitt 5 in der Rauchprobe
-abbricht, sobald auf irgendeiner gebauten Seite bei 390 Pixeln Breite ein
-Element mit der Klasse `chips` ein größeres `scrollWidth` als
-`clientWidth` hat — gemessen am gezeichneten Ergebnis, nicht am
-Quelltext, und nach Abschnitt 6e gegen feste Beispiele gehalten, weil die
-Zahl der Knöpfe je Seite verschieden ist.
+Dazu der Inhalt: „Venus läuft durch Skorpion, dein 9. Haus — Sinn, Ferne
+und Überzeugung. Dorthin gehört das Thema" ist eine Ortsangabe, die
+`REGELN.md` Abschnitt 6d wörtlich verbietet; verlangt sind eine Handlung
+und eine Folge. 120 Pixel tiefer machen es die drei Rituale derselben
+Karte richtig („…über die Schwelle in die Wohnung pusten — hinein, nicht
+hinaus"), in 20 statt 14,6 Pixeln. Der generische Satz `.z-wann` hat 14,8
+Pixel und ist damit größer als der persönliche Kasten.
 
-*Der teuerste Befund des Durchgangs ist der andere (18.12-1: der
-persönliche Kasten der Zielkarten druckt zwei Sätze fünfmal wörtlich und
-nennt einen Ort statt eines Handgriffs). Er steht in `GESTALTERIN.md` und
-ist hier noch keine Aufgabe, weil er zwölf geschriebene Sätze braucht und
-damit an die Stelle gehört, an der jemand schreibt.*
+**Fertig, wenn:** die beiden festen Schlusssätze einmal in der
+Abschnittseinleitung stehen statt fünfmal in den Karten; `zFaden` — das
+Einzige, was sich je Ziel wirklich unterscheidet — am Anfang des Kastens
+steht und einen Handgriff trägt, je Haus ein Satz mit Handlung und Folge
+nach Abschnitt 6d; die Transitzeile aus `zDein` im `#jetztbox` oben steht,
+wo sie einmal statt in zwei Karten doppelt erscheint (Abschnitt 6f: der
+Satz hängt am Herrscher, die Karte am Ziel, ein Riegel auf dem Herrscher
+allein reicht nicht); und `rituale/pruefwerk.py` am gezeichneten Text
+aller fünf Zielkarten abbricht, sobald ein Satz mit sechs Wörtern oder
+mehr in mehr als einer Karte steht oder eine Karte „bei dir" mehr als
+einmal enthält — gemessen am gezeichneten Ergebnis, nicht am Quelltext,
+und nach Abschnitt 6e gegen feste erfundene Profile gehalten, weil die
+Eingabe vom Himmel des Tages abhängt.
+
+*Der Durchgang hat nur diesen einen Befund. Die zweite Stelle, die ihm
+auffiel — vier von acht Filterknöpfen liegen bei 390 Pixeln außerhalb der
+Chipreihe —, ist Befund 15.12-2 aus #150 und dort bereits Aufgabe 131.*
 
 
 ## Was nicht gemacht wird

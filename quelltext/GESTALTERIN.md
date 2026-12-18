@@ -1776,61 +1776,63 @@ an seiner Stelle in der Reihenfolge etwas geändert werden muss.
 
 ### 18.12.2026 · `zauber.html` — Zimt, Rosen, Steine
 
+> **Vorweg, und wichtiger als alles darunter:** Das ist der **vierte**
+> Durchgang zu `zauber.html` hintereinander. #143 (08.12.), #146 (11.12.)
+> und #150 (15.12.) sind dieselbe Seite und stehen alle drei offen. Der
+> Zeiger auf die nächste Seite steht in dieser Datei und rückt nur beim
+> Zusammenführen weiter; diese Datei endet auf `main` noch am 04.12. bei
+> `rituale.html`, also wählt jeder Durchgang wieder die Zwölf.
+>
+> Ursache: `.github/workflows/selbstuebernahme.yml` bricht seit dem
+> 2026-12-03 bei **jedem** Lauf mit `startup_failure` ab, bevor ein
+> Schritt läuft — fünfzehn Läufe, fünfzehnmal dasselbe, zuletzt heute um
+> 08:40 Uhr für diesen Zweig hier. Damit wird kein Aufgabenzweig mehr
+> übernommen. Heute früh standen **zehn** Pull Requests offen, der
+> älteste vom 08.12., und sechs davon vergeben dieselbe Aufgabennummer
+> 126. Beschrieben ist das als Aufgabe 127 in #142 — die in einem Zweig
+> feststeckt, den dieselbe Automatik nicht zusammenführt.
+>
+> `REGELN.md` Abschnitt 6c sagt: „Sind beide Antworten nein, ist der Pull
+> Request kein Pull Request, sondern ein Zettel." Seit zwei Wochen
+> entstehen hier Zettel. Solange das so bleibt, ist jede weitere
+> Gestaltungsarbeit an dieser Seite teurer als ihr Ertrag, und dieser
+> Durchgang hält sich deshalb kurz.
+
 Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
 erfundenen Profil (09.03.1996, 06:42, Leipzig). Seitenhöhe bei 390:
-19.835 Pixel, also gut dreiundzwanzig Bildschirme — die längste Seite,
-die in dieser Reihe bisher drankam. Bei 1.280: 10.086. Keine Fehler in
-der Konsole, nichts läuft über den Seitenrand.
+19.835 Pixel, bei 1.280: 10.086. Keine Fehler in der Konsole, nichts
+läuft über den Seitenrand. Kein `#nivleiste`, null `ac-tech`, null
+`data-ab`; Stufe 0 und Stufe 2 ergeben dieselbe Datei, Byte für Byte —
+dasselbe Bild, das die Durchgänge vom 08., 11. und 15.12. beschreiben,
+und als Aufgabe 87 längst notiert.
 
-Die Einschränkung der letzten sechs Durchgänge gilt hier **nicht**: Die
-Schriften liegen als `woff2` in `schriften/` und werden lokal geladen,
-das Schriftbild ist echt und war mitzubeurteilen. Dabei fiel auf, dass
-Abschnitt 4 dieser Datei veraltet ist: `--serif` steht an 131 Stellen im
-Paket auf `'Jost',system-ui,sans-serif`, und das Wort „Fraunces" kommt
-im ganzen Projekt nicht mehr vor. Die Anzeigeschrift ist Jost. Das ist
-kein Befund, sondern eine Zeile, die beim nächsten Anfassen dieser Datei
-nachzuziehen ist.
+Was trägt, steht in den drei Durchgängen davor und wird hier nicht noch
+einmal aufgeschrieben. Eine Ergänzung zu Abschnitt 4 dieser Datei, die
+in keinem der drei steht: Die Schriften liegen als `woff2` in
+`schriften/` und werden lokal geladen — die Einschränkung „in dieser
+Umgebung sind die Schriften von Google gesperrt", die seit dem 06.11. in
+jedem Durchgang mitläuft, gilt hier nicht. Dabei fiel auf, dass
+`--serif` an 131 Stellen im Paket auf `'Jost',system-ui,sans-serif` steht
+und das Wort „Fraunces" im ganzen Projekt nicht mehr vorkommt. Abschnitt
+4 nennt es noch als Markenschrift. Das ist kein Befund, sondern eine
+Zeile, die beim nächsten Anfassen dieser Datei nachzuziehen ist.
 
-Was trägt: Der erste Bildschirm. „Zimt, Rosen, *Steine.*" ist ein Titel,
-den man nicht erraten muss, und 240 Pixel darunter steht die dunkle
-Karte: `JETZT GERADE`, „Stunde des Merkur", „Diese Stunde läuft noch bis
-**09:30**, dann übernimmt Mond", und darunter drei Felder mit Mond,
-Sonnenauf- und -untergang für Leipzig. Bei 390 ist davon die Hälfte im
-ersten Bildschirm. Nach drei Sekunden weiß jemand: Planetenstunden, für
-meinen Ort, gerade jetzt. Der Drei-Sekunden-Test ist bestanden, und
-zwar deutlicher als auf jeder Seite dieser Reihe außer `rituale.html`.
-
-Das zweite, was trägt, ist die Tafel „Die Stunden heute": 24 Kacheln mit
-Nummer, Uhrzeit, Glyph und Planetenname, die laufende Stunde in Messing
-umrandet, die zwölf Nachtstunden blau hinterlegt. Sie passt bei 390 in
-anderthalb Bildschirme, sie steht allein, und sie sagt etwas, das die
-beiden Apps auf dem Telefon nicht haben. Der beste Screenshot der Seite.
-
-Das dritte sind die Beipackzettel in „Die Zutaten" und „Die Steine": die
-Marken `kein Wasser` und `bleicht in der Sonne` an jeder Steinkarte,
-„Nie ins Wasser — Pyrit rostet und zerfällt dabei", „Selenit löst sich
-tatsächlich auf", und bei Muskatnuss „**Nicht in größeren Mengen essen**
-— Muskat ist in Mengen ab etwa zwei ganzen Nüssen giftig." Dazu der
-Kasten ganz unten: „Das hier ersetzt keine Behandlung. […] Ein Ritual
-arbeitet an deiner Aufmerksamkeit, nicht an deinem Gewebe", und der
-Absatz darunter, der sagt, dass auf dieser Seite nichts steht, was auf
-einen anderen Menschen zielt, „nicht aus Zimperlichkeit, sondern weil
-sie dich an jemanden binden, von dem du gerade loskommen willst." Das
-ist `PRODUKT.md` Abschnitt 3 und Abschnitt 5 in einem Kasten.
-
-Eine Beobachtung, die der Prüferin gehört und hier keinen Befund ergibt:
-Die Seite hat kein `#nivleiste`, null Elemente mit `ac-tech` und null mit
-`data-ab`. Stufe 0 und Stufe 2 ergeben dieselbe Datei, Byte für Byte,
-bei beiden Breiten. Sichtbar ist auf Stufe 0 unter anderem „Venus läuft
-durch Skorpion, dein 9. Haus", „Dein Aszendent steht in Fische",
-„Chartherrscher" und „Herrscher ist Mars". Das ist `REGELN.md`
-Abschnitt 2 und steht schon als Aufgabe 87 in `AUFGABEN.md`.
-
-Die beiden Befunde handeln von den zwei Stellen, an denen diese Seite
-behauptet, von diesem einen Menschen zu sprechen — und beide Male kommt
-man nicht dorthin.
+**Ein Befund, nicht zwei.** Die zweite Stelle, die diesem Durchgang
+aufgefallen ist — bei 390 Pixeln liegen ♀ Venus, ♂ Mars, ♃ Jupiter und
+♄ Saturn außerhalb der Chipreihe, ohne Verlauf, Pfeil oder
+Bildlaufleiste — ist Befund **15.12-2** aus #150 und dort schon Aufgabe
+131. Gemessen wurde sie hier noch einmal und sie steht unverändert:
+`#zutfilter` und `#steinfilter` haben `scrollWidth` 706 bei `clientWidth`
+338, die Merkur-Kachel endet bei Pixel 363 und die Kante liegt bei 364,
+`mask-image` ist `none`, und `zauber-stil.css` Zeile 9 schaltet die
+Bildlaufleiste ausdrücklich ab. Sie hier ein zweites Mal aufzuschreiben
+hieße, den Stau noch einmal abzuschreiben. Was fehlt, ist nicht der
+Befund, sondern das Zusammenführen.
 
 #### 18.12-1 · Der einzige Absatz über diesen Menschen sagt fünfmal dasselbe und nennt einen Ort statt eines Handgriffs
+
+In den drei Durchgängen davor kommt diese Stelle nicht vor: #143 und
+#146 handeln vom Steinabschnitt, #150 vom Startwert der beiden Filter.
 
 **Zitat:** In „Wofür du gerade arbeitest" wählt man eines von fünf
 Zielen. Jedes bekommt eine Karte, und in jeder Karte steht ein blau
@@ -1846,11 +1848,11 @@ fünf:
 > **„Das ist der Faden, an dem dieses Thema bei dir hängt."** — fünfmal,
 > wörtlich.
 
-Dazu kommt eine Dopplung, die nicht an der Vorlage hängt, sondern an
-einem fehlenden Riegel: **Geld und Liebe** werden beide von Venus
-regiert, also druckt `zDein` für beide denselben Satz. Wer von „Geld" auf
-„Liebe" tippt — der naheliegendste der vier erreichbaren Tipps —
-bekommt im Kasten *dieselben zwei ersten Absätze*, Wort für Wort:
+Dazu eine Dopplung, die nicht an der Vorlage hängt, sondern an einem
+fehlenden Riegel: **Geld und Liebe** werden beide von Venus regiert, also
+druckt `zDein` für beide denselben Satz. Wer von „Geld" auf „Liebe"
+tippt — der naheliegendste der vier erreichbaren Tipps — bekommt im
+Kasten *dieselben zwei ersten Absätze*, Wort für Wort:
 
 > „Bei dir gerade: Venus läuft durch Skorpion, dein 9. Haus — Sinn,
 > Ferne und Überzeugung. […] Und wie es bei dir klingen muss: Über den
@@ -1920,71 +1922,3 @@ Karte.
    Ergebnis, nicht am Quelltext, weil beide Abdrucke aus derselben
    Zeichenkette entstehen — und nach Abschnitt 6e gegen feste erfundene
    Profile gehalten, weil die Eingabe vom Himmel des Tages abhängt.
-
-#### 18.12-2 · Auf dem Telefon hat der Zutatenfilter vier Planeten, und ihrer ist nicht dabei
-
-**Zitat:** „Die Zutaten" und „Die Steine" sind zusammen 10.702 von 19.835
-Pixeln, also **54 Prozent der Seite**. Beide beginnen mit einer
-Filterleiste aus acht Knöpfen: `alle`, Sonne, Mond, Merkur, Venus, Mars,
-Jupiter, Saturn. Gemessen bei 390 Pixeln:
-
-> `#zutfilter` und `#steinfilter`: `scrollWidth` 706, `clientWidth` 338.
-> Sichtbar: **alle · ☉ Sonne · ☽ Mond · ☿ Merkur**.
-> Nicht sichtbar: ♀ Venus (beginnt 6 Pixel hinter der Kante), ♂ Mars
-> (+98), ♃ Jupiter (+183), ♄ Saturn (+281).
-
-Vier von acht. Und es gibt keinen Hinweis darauf, dass es mehr sind. Die
-Merkur-Kachel endet bei Pixel 363, die Kante liegt bei 364 — es ragt
-kein halber Knopf heraus, der zum Wischen einlädt. Ein Schatten oder ein
-Verlauf an der Kante ist nicht da (`mask-image: none`), und die Bildlauf­
-leiste ist in `zauber-stil.css` Zeile 8 und 9 ausdrücklich abgeschaltet:
-
-> `.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;}`
-> `.chips::-webkit-scrollbar{display:none;}`
-
-Die Leiste sieht bei 390 Pixeln vollständig aus. Dieselbe Leiste trägt
-auch die fünf Ziele aus Befund 18.12-1 (`#zielwahl`, `scrollWidth` 475):
-Von „Glück und Schutz" sind 7 Pixel zu sehen.
-
-**Kosten:** Der Kauf-Test, und zwar an der Stelle, an der die Seite ihn
-selbst vorbereitet hat. Bei Pixel 4.363 steht die Karte „Dein eigener
-Draht": **„Dein Planet ist Jupiter"**, mit `DEINE ZUTATEN` —
-„Muskatnuss, Nelke, Salbei, Basilikum, Eichel und Eichenblatt" — und
-`DEINE STEINE` — „Amethyst, Lapislazuli, Aventurin". Das ist der
-Moment, in dem jemand wissen will, was noch zu Jupiter gehört. Zweitausend
-Pixel weiter kommt genau dieser Filter, und die Jupiter-Kachel liegt
-183 Pixel hinter der rechten Kante einer Leiste, die aussieht, als habe
-sie vier Einträge. Die einzige Bewegung, auf die die Seite hinarbeitet,
-ist auf dem Telefon nicht zu finden.
-
-Wer stattdessen scrollt, hat 5.860 Pixel Zutaten und 4.842 Pixel Steine
-vor sich — sieben Bildschirme, in denen die Jupiter-Karten verstreut
-liegen. Bei 1.280 Pixeln fällt davon nichts auf, weil die Leiste dort in
-eine Zeile passt. Der Verlust ist ein reiner Telefon-Verlust, also der,
-der zählt.
-
-**Vorschlag:** Eine Zeile in `rituale/zauber-stil.css`. Aus
-
-> `.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;}`
-
-wird
-
-> `.chips{display:flex;flex-wrap:wrap;gap:7px;}`
-
-und `.chips::-webkit-scrollbar` fällt weg. Bei 390 Pixeln brechen die
-acht Planetenknöpfe (706 Pixel Inhalt in 338 Pixeln Breite) in drei
-Zeilen um, die fünf Ziele in zwei. Das kostet rund 90 Pixel bei den
-Filtern und 45 bei den Zielen — zusammen 0,6 Prozent einer Seite von
-19.835 Pixeln — und bringt vier Planeten und ein Ziel zurück, die vorher
-nicht da waren. Keine neue Farbe, keine neue Schrift, kein neuer
-Baustein: dieselben `.chip`-Knöpfe, nur umbrechend statt wegrutschend.
-Bei 1.280 ändert sich nichts, weil dort nichts umbricht.
-
-Dazu, nach der goldenen Regel aus `REGELN.md` Abschnitt 5, eine Prüfung
-in `rituale/pruefwerk.py`, die bei der Rauchprobe greift und die Klasse
-schließt statt des Falls: Bei 390 Pixeln Breite darf auf keiner gebauten
-Seite ein Element mit der Klasse `chips` ein `scrollWidth` haben, das
-größer ist als sein `clientWidth`. Damit ist eine Auswahl, die auf dem
-Telefon zur Hälfte unsichtbar ist, nicht mehr Sorgfalt, sondern
-unmöglich — auf jeder Seite, die diese Leiste benutzt, nicht nur auf
-dieser.
