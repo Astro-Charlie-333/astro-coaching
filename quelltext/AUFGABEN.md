@@ -1521,6 +1521,47 @@ nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
+### 126 · Die Chipleiste versteckt auf dem Telefon die Hälfte ihrer Knöpfe
+Aus dem Gestaltungsdurchgang vom 2026-12-18 (Befund 18.12-2) zu
+`zauber.html`. Die Leiste `.chips` ist ein waagerechter Schieber, dessen
+Bildlaufleiste in `rituale/zauber-stil.css` Zeile 8 und 9 ausdrücklich
+abgeschaltet ist (`overflow-x:auto;scrollbar-width:none` und
+`.chips::-webkit-scrollbar{display:none}`). Bei 390 Pixeln gemessen:
+`#zutfilter` und `#steinfilter` haben `scrollWidth` 706 bei `clientWidth`
+338 und zeigen `alle · ☉ Sonne · ☽ Mond · ☿ Merkur`; Venus beginnt 6
+Pixel hinter der Kante, Mars 98, Jupiter 183, Saturn 281. Die
+Merkur-Kachel endet bei Pixel 363, die Kante liegt bei 364 — es ragt kein
+halber Knopf heraus, und `mask-image` ist `none`. Die Leiste sieht
+vollständig aus. Dieselbe Leiste trägt die fünf Ziele (`#zielwahl`,
+`scrollWidth` 475): von „Glück und Schutz" sind 7 Pixel zu sehen.
+
+Die beiden gefilterten Abschnitte sind zusammen 10.702 von 19.835 Pixeln,
+also 54 Prozent der Seite. Zwei Bildschirme darüber nennt die Karte „Dein
+eigener Draht" den Chartherrscher dieses Menschen beim Namen („Dein
+Planet ist Jupiter", `DEINE ZUTATEN`, `DEINE STEINE`) — die Kachel, mit
+der man daraufhin filtern würde, ist die, die 183 Pixel hinter der Kante
+liegt. Bei 1.280 Pixeln fällt nichts davon auf.
+
+**Fertig, wenn:** `.chips` bei 390 Pixeln umbricht statt wegzurutschen
+(`display:flex;flex-wrap:wrap;gap:7px;` ohne `overflow-x` und ohne die
+abgeschaltete Bildlaufleiste, dieselben `.chip`-Knöpfe, keine neue Farbe
+und keine neue Schrift); im gezeichneten `zauber.html` bei 390 Pixeln
+alle acht Filterknöpfe und alle fünf Ziele vollständig im Sichtbereich
+liegen; bei 1.280 Pixeln keine Leiste umbricht; und `rituale/pruefwerk.py`
+nach der goldenen Regel aus `REGELN.md` Abschnitt 5 in der Rauchprobe
+abbricht, sobald auf irgendeiner gebauten Seite bei 390 Pixeln Breite ein
+Element mit der Klasse `chips` ein größeres `scrollWidth` als
+`clientWidth` hat — gemessen am gezeichneten Ergebnis, nicht am
+Quelltext, und nach Abschnitt 6e gegen feste Beispiele gehalten, weil die
+Zahl der Knöpfe je Seite verschieden ist.
+
+*Der teuerste Befund des Durchgangs ist der andere (18.12-1: der
+persönliche Kasten der Zielkarten druckt zwei Sätze fünfmal wörtlich und
+nennt einen Ort statt eines Handgriffs). Er steht in `GESTALTERIN.md` und
+ist hier noch keine Aufgabe, weil er zwölf geschriebene Sätze braucht und
+damit an die Stelle gehört, an der jemand schreibt.*
+
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich
