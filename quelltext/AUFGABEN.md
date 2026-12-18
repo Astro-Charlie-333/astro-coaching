@@ -1521,6 +1521,50 @@ nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
+### 132 · Der persönliche Kasten der Zielkarten druckt zwei Sätze fünfmal
+Aus dem Gestaltungsdurchgang vom 2026-12-18 (Befund 18.12-1) zu
+`zauber.html`. *Nummer 132, weil 126 bis 131 in den offenen Pull Requests
+#142 bis #150 vergeben sind — 126 allein sechsmal. Siehe den Vorspann
+dieses Durchgangs in `GESTALTERIN.md` und Aufgabe 127 in #142.*
+
+In „Wofür du gerade arbeitest" trägt jede der fünf Zielkarten einen
+Kasten `.z-dein`, 427 Pixel hoch, 14,6 Pixel Schrift. Er ist das Einzige
+im Abschnitt, das aus dem Geburtsbild kommt. Über alle fünf Ziele
+gemessen stehen acht Sätze mit sechs Wörtern oder mehr in mehr als einer
+Karte, zwei davon in allen fünf: „Dorthin gehört das Thema im Moment,
+auch wenn du eigentlich an etwas anderes gedacht hast." und „Das ist der
+Faden, an dem dieses Thema bei dir hängt." Geld und Liebe hängen beide an
+Venus, also druckt `zDein` für beide dieselben zwei ersten Absätze Wort
+für Wort — von drei Zeilen ändert sich eine. „bei dir" steht fünfmal in
+einem Kasten, siebzehnmal über die fünf.
+
+Dazu der Inhalt: „Venus läuft durch Skorpion, dein 9. Haus — Sinn, Ferne
+und Überzeugung. Dorthin gehört das Thema" ist eine Ortsangabe, die
+`REGELN.md` Abschnitt 6d wörtlich verbietet; verlangt sind eine Handlung
+und eine Folge. 120 Pixel tiefer machen es die drei Rituale derselben
+Karte richtig („…über die Schwelle in die Wohnung pusten — hinein, nicht
+hinaus"), in 20 statt 14,6 Pixeln. Der generische Satz `.z-wann` hat 14,8
+Pixel und ist damit größer als der persönliche Kasten.
+
+**Fertig, wenn:** die beiden festen Schlusssätze einmal in der
+Abschnittseinleitung stehen statt fünfmal in den Karten; `zFaden` — das
+Einzige, was sich je Ziel wirklich unterscheidet — am Anfang des Kastens
+steht und einen Handgriff trägt, je Haus ein Satz mit Handlung und Folge
+nach Abschnitt 6d; die Transitzeile aus `zDein` im `#jetztbox` oben steht,
+wo sie einmal statt in zwei Karten doppelt erscheint (Abschnitt 6f: der
+Satz hängt am Herrscher, die Karte am Ziel, ein Riegel auf dem Herrscher
+allein reicht nicht); und `rituale/pruefwerk.py` am gezeichneten Text
+aller fünf Zielkarten abbricht, sobald ein Satz mit sechs Wörtern oder
+mehr in mehr als einer Karte steht oder eine Karte „bei dir" mehr als
+einmal enthält — gemessen am gezeichneten Ergebnis, nicht am Quelltext,
+und nach Abschnitt 6e gegen feste erfundene Profile gehalten, weil die
+Eingabe vom Himmel des Tages abhängt.
+
+*Der Durchgang hat nur diesen einen Befund. Die zweite Stelle, die ihm
+auffiel — vier von acht Filterknöpfen liegen bei 390 Pixeln außerhalb der
+Chipreihe —, ist Befund 15.12-2 aus #150 und dort bereits Aufgabe 131.*
+
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich

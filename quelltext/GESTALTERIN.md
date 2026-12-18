@@ -1772,3 +1772,153 @@ Ritual nicht kann" — die andere Hälfte steht jetzt oben, wo der Titel
 sie versprochen hat. Und wenn Befund 04.12-1 erledigt ist, rückt
 „Material" um die Höhe nach vorn, die der Kalender verliert, ohne dass
 an seiner Stelle in der Reihenfolge etwas geändert werden muss.
+
+
+### 18.12.2026 · `zauber.html` — Zimt, Rosen, Steine
+
+> **Vorweg, und wichtiger als alles darunter:** Das ist der **vierte**
+> Durchgang zu `zauber.html` hintereinander. #143 (08.12.), #146 (11.12.)
+> und #150 (15.12.) sind dieselbe Seite und stehen alle drei offen. Der
+> Zeiger auf die nächste Seite steht in dieser Datei und rückt nur beim
+> Zusammenführen weiter; diese Datei endet auf `main` noch am 04.12. bei
+> `rituale.html`, also wählt jeder Durchgang wieder die Zwölf.
+>
+> Ursache: `.github/workflows/selbstuebernahme.yml` bricht seit dem
+> 2026-12-03 bei **jedem** Lauf mit `startup_failure` ab, bevor ein
+> Schritt läuft — fünfzehn Läufe, fünfzehnmal dasselbe, zuletzt heute um
+> 08:40 Uhr für diesen Zweig hier. Damit wird kein Aufgabenzweig mehr
+> übernommen. Heute früh standen **zehn** Pull Requests offen, der
+> älteste vom 08.12., und sechs davon vergeben dieselbe Aufgabennummer
+> 126. Beschrieben ist das als Aufgabe 127 in #142 — die in einem Zweig
+> feststeckt, den dieselbe Automatik nicht zusammenführt.
+>
+> `REGELN.md` Abschnitt 6c sagt: „Sind beide Antworten nein, ist der Pull
+> Request kein Pull Request, sondern ein Zettel." Seit zwei Wochen
+> entstehen hier Zettel. Solange das so bleibt, ist jede weitere
+> Gestaltungsarbeit an dieser Seite teurer als ihr Ertrag, und dieser
+> Durchgang hält sich deshalb kurz.
+
+Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
+erfundenen Profil (09.03.1996, 06:42, Leipzig). Seitenhöhe bei 390:
+19.835 Pixel, bei 1.280: 10.086. Keine Fehler in der Konsole, nichts
+läuft über den Seitenrand. Kein `#nivleiste`, null `ac-tech`, null
+`data-ab`; Stufe 0 und Stufe 2 ergeben dieselbe Datei, Byte für Byte —
+dasselbe Bild, das die Durchgänge vom 08., 11. und 15.12. beschreiben,
+und als Aufgabe 87 längst notiert.
+
+Was trägt, steht in den drei Durchgängen davor und wird hier nicht noch
+einmal aufgeschrieben. Eine Ergänzung zu Abschnitt 4 dieser Datei, die
+in keinem der drei steht: Die Schriften liegen als `woff2` in
+`schriften/` und werden lokal geladen — die Einschränkung „in dieser
+Umgebung sind die Schriften von Google gesperrt", die seit dem 06.11. in
+jedem Durchgang mitläuft, gilt hier nicht. Dabei fiel auf, dass
+`--serif` an 131 Stellen im Paket auf `'Jost',system-ui,sans-serif` steht
+und das Wort „Fraunces" im ganzen Projekt nicht mehr vorkommt. Abschnitt
+4 nennt es noch als Markenschrift. Das ist kein Befund, sondern eine
+Zeile, die beim nächsten Anfassen dieser Datei nachzuziehen ist.
+
+**Ein Befund, nicht zwei.** Die zweite Stelle, die diesem Durchgang
+aufgefallen ist — bei 390 Pixeln liegen ♀ Venus, ♂ Mars, ♃ Jupiter und
+♄ Saturn außerhalb der Chipreihe, ohne Verlauf, Pfeil oder
+Bildlaufleiste — ist Befund **15.12-2** aus #150 und dort schon Aufgabe
+131. Gemessen wurde sie hier noch einmal und sie steht unverändert:
+`#zutfilter` und `#steinfilter` haben `scrollWidth` 706 bei `clientWidth`
+338, die Merkur-Kachel endet bei Pixel 363 und die Kante liegt bei 364,
+`mask-image` ist `none`, und `zauber-stil.css` Zeile 9 schaltet die
+Bildlaufleiste ausdrücklich ab. Sie hier ein zweites Mal aufzuschreiben
+hieße, den Stau noch einmal abzuschreiben. Was fehlt, ist nicht der
+Befund, sondern das Zusammenführen.
+
+#### 18.12-1 · Der einzige Absatz über diesen Menschen sagt fünfmal dasselbe und nennt einen Ort statt eines Handgriffs
+
+In den drei Durchgängen davor kommt diese Stelle nicht vor: #143 und
+#146 handeln vom Steinabschnitt, #150 vom Startwert der beiden Filter.
+
+**Zitat:** In „Wofür du gerade arbeitest" wählt man eines von fünf
+Zielen. Jedes bekommt eine Karte, und in jeder Karte steht ein blau
+hinterlegter Kasten, `.z-dein`, 427 Pixel hoch, Schriftgröße 14,6 Pixel.
+Er ist das Einzige in diesem Abschnitt, das aus dem Geburtsbild kommt.
+Klickt man alle fünf Ziele durch, stehen von den Sätzen mit sechs
+Wörtern oder mehr **acht in mehr als einem Ziel**, zwei davon in allen
+fünf:
+
+> **„Dorthin gehört das Thema im Moment, auch wenn du eigentlich an
+> etwas anderes gedacht hast."** — fünfmal, wörtlich.
+>
+> **„Das ist der Faden, an dem dieses Thema bei dir hängt."** — fünfmal,
+> wörtlich.
+
+Dazu eine Dopplung, die nicht an der Vorlage hängt, sondern an einem
+fehlenden Riegel: **Geld und Liebe** werden beide von Venus regiert, also
+druckt `zDein` für beide denselben Satz. Wer von „Geld" auf „Liebe"
+tippt — der naheliegendste der vier erreichbaren Tipps — bekommt im
+Kasten *dieselben zwei ersten Absätze*, Wort für Wort:
+
+> „Bei dir gerade: Venus läuft durch Skorpion, dein 9. Haus — Sinn,
+> Ferne und Überzeugung. […] Und wie es bei dir klingen muss: Über den
+> Körper und über Genuss. Das Bad, der Duft, das gute Essen — bei dir
+> ist das kein Beiwerk, sondern der Hauptteil."
+
+Verändert hat sich eine von drei Zeilen. Und in diesen 427 Pixeln steht
+„bei dir" **fünfmal** (Geld, Liebe, Gesundheit; viermal bei Erfolg und
+bei Glück und Schutz) — siebzehnmal über die fünf Karten.
+
+Der Inhalt des Satzes ist das Zweite. „Venus läuft durch Skorpion, dein
+9. Haus — Sinn, Ferne und Überzeugung. Dorthin gehört das Thema" ist eine
+**Ortsangabe**. `REGELN.md` Abschnitt 6d verbietet sie wörtlich: keine
+Ortsangabe, eine Handlung, und ein Satz, der mit einer Folge endet statt
+mit zwei Zuständen. Unter „Geld" sagt der Kasten damit, dass das Thema
+gerade im neunten Haus liegt, also ausdrücklich nicht beim Geld — und
+hört danach auf.
+
+Daneben, 120 Pixel tiefer, stehen die drei Rituale desselben Ziels:
+„Eine Prise gemahlener Zimt in die hohle Hand. An der Wohnungstür
+stehen, nach innen gewandt, und über die Schwelle in die Wohnung pusten
+— **hinein, nicht hinaus**." Dieselbe Seite, derselbe Abschnitt, 20
+Pixel statt 14,6 — und ein Handgriff statt eines Ortes.
+
+**Kosten:** Der Stimmen-Test und der Kauf-Test, an derselben Stelle. Die
+Chipleiste lädt zu genau fünf Tipps ein, und jeder Tipp ist eine Probe
+darauf, ob die Seite diesen Menschen wirklich kennt. Beim zweiten Tipp
+steht derselbe Absatz noch einmal da. Von da an liest sich der ganze Rest
+— 12.000 Pixel Zutaten und Steine, alle gut geschrieben — als
+Nachschlagewerk mit einem Namen darübergestreut. Das ist die Umkehrung
+von `PRODUKT.md` Abschnitt 3: Beschreiben können es andere auch, der
+Vorsprung liegt im Handgriff. Die Handgriffe stehen auf dieser Seite —
+fünfzehn Stück, und sie sind das Beste daran. Nur der eine Absatz, der
+sie mit diesem Menschen verbinden soll, beschreibt.
+
+Dazu die Größe: `.z-wann` („Wann: Freitag oder Donnerstag …", für jede
+Besucherin gleich) hat 14,8 Pixel, der Kasten über dieses eine
+Geburtsbild 14,6. Der persönliche Teil ist der kleinste Fließtext der
+Karte.
+
+**Vorschlag:** Vier Änderungen, alle in `rituale/zauber-texte.js` und
+`rituale/zauber-app.js`, keine neue Fläche und keine neue Farbe.
+
+1. Die beiden festen Schlusssätze verlassen `zDein` und `zFaden` und
+   wandern einmal in die Einleitung des Abschnitts, wo heute „Fünf Ziele,
+   jedes mit seinen Planeten, seiner Zeit, seinen Zutaten und drei
+   Ritualen" steht. Dort gelten sie für alle fünf Karten und werden
+   einmal gelesen statt fünfmal. Das allein nimmt zehn gedruckte Sätze
+   und zwei von fünf „bei dir" je Karte weg.
+2. `zFaden` — das Einzige, was sich zwischen allen fünf Zielen wirklich
+   unterscheidet, weil jedes Ziel ein anderes Haus hat — rückt an den
+   Anfang des Kastens und bekommt einen Handgriff. Die Hausliste in
+   `zauber-texte.js` bekommt dafür ein zweites Feld neben dem Feldnamen:
+   zwölf Sätze, einer je Haus, geschrieben wie die Ritualtexte
+   geschrieben sind — eine Handlung und ihre Folge, nach Abschnitt 6d.
+3. Die Transitzeile aus `zDein` verlässt die Zielkarte und zieht in den
+   `#jetztbox` ganz oben, wo die Seite ohnehin schon sagt, was gerade
+   läuft. Dort steht sie einmal statt in zwei Karten wörtlich doppelt.
+   Das ist `REGELN.md` Abschnitt 6f: Der Satz hängt am Herrscher, die
+   Karte hängt am Ziel, und ein Riegel auf dem Herrscher allein reicht
+   nicht. Nebenbei wird die beste Karte der Seite um eine Zeile besser.
+4. Nach der goldenen Regel aus Abschnitt 5 eine Prüfung in
+   `rituale/pruefwerk.py`, die die Klasse schließt statt des Falls: Über
+   den gezeichneten Text aller fünf Zielkarten darf kein Satz mit sechs
+   Wörtern oder mehr in mehr als einer Karte stehen, und keine Karte darf
+   „bei dir" mehr als einmal enthalten. Gemessen am gezeichneten
+   Ergebnis, nicht am Quelltext, weil beide Abdrucke aus derselben
+   Zeichenkette entstehen — und nach Abschnitt 6e gegen feste erfundene
+   Profile gehalten, weil die Eingabe vom Himmel des Tages abhängt.
