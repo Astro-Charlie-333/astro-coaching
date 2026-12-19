@@ -295,8 +295,11 @@ body[data-modus="kurz"] #tiefgang{display:none;}
 body[data-modus="kurz"] #breiter{display:none;}
 @media(max-width:560px){
  .bk-leiste::before{left:5px;}
- .bk-e{grid-template-columns:1fr;gap:2px;padding:8px 0 8px 22px;}
+ .bk-e{grid-template-columns:1fr;gap:2px;padding:6px 0 6px 22px;}
  .bk-e::before{left:0;top:12px;}
  .bk-dat{text-align:left;font-size:13px;color:#5E584D;}
  .bk-mon{padding-left:22px;}
 }
+/* 19.12.: am Handy etwas dichter, damit die Seite an Tagen mit vielen
+   Mondterminen unter der Höhengrenze bleibt — ohne Inhalt wegzulassen. */
+@media(max-width:560px){.b-fac{padding:10px 0 0;}.b-fac p{line-height:1.6;}}

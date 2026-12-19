@@ -755,6 +755,25 @@ body.sk-schwerkraft-bindung{--akz:#1B1B1B;--akz-text:#fff;--akz-hell:#E7E1D6;}
   .sk-vier{grid-template-columns:1fr;}
   .sk-fragen li{font-size:17px;}
 }
+
+/* ═══ 19.12.: Bindung ausgebaut: erkennen und daran arbeiten ═══ */
+.sk-zeigen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;}
+.sk-zeigt{background:#fff;border-radius:22px;border-left:8px solid var(--b);padding:4px 20px;}
+.sk-zeigt summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:14px 0;min-height:44px;}
+.sk-zeigt summary::-webkit-details-marker{display:none;}
+.sk-zeigt summary b{font-family:var(--serif);font-size:22px;font-weight:600;}
+.sk-zeigt summary span{font-size:14px;color:#5B564C;white-space:nowrap;}
+.sk-zeigt summary span::after{content:" +";font-weight:700;}
+.sk-zeigt[open] summary span::after{content:" \2013";}
+.sk-zeigt dl{margin:0 0 16px;display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:15px;line-height:1.5;}
+.sk-zeigt dt{font-weight:600;}
+.sk-zeigt dd{margin:0;}
+.sk-wege{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.sk-weg{background:#fff;border-radius:22px;padding:20px 22px;border-top:8px solid var(--b);}
+.sk-weg b{display:block;font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:8px;}
+.sk-weg ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.55;}
+.sk-weg li{margin:4px 0;}
+@media(max-width:699px){.sk-zeigen,.sk-wege{grid-template-columns:1fr;}.sk-zeigt dl{grid-template-columns:1fr;gap:2px;}.sk-zeigt dt{margin-top:8px;}}
 </style>
 </head><body class="sk-start">
 <a class="sk-sprung" href="#inhalt">Zum Inhalt springen</a>
