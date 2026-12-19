@@ -182,7 +182,8 @@ if fehlt:
 leer = ids - gesucht - {'stbestellen', 'stfuerwen', 'stmethode', 'stangebot', 'stabmachen', 'sttuer',
                         'stich', 'stnicht', 'stkontakt', 'stehrlich',
                         'stleiste', 'stburger', 'stmenue', 'stwohin', 'inhalt',
-                        'skbstile', 'skbtanz', 'skbchart', 'skbschatten', 'skbarbeit', 'skbs'}
+                        'skbstile', 'skbtanz', 'skbchart', 'skbschatten', 'skbarbeit', 'skbs',
+                        'skberkennen', 'skbsicher', 'skbalarm', 'skblesen'}
 if leer:
     hinweise.append('IDs ohne Inhalt: ' + ', '.join(sorted(leer)))
 
