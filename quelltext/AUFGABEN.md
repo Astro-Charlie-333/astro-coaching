@@ -1520,6 +1520,34 @@ gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
 nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
+### 126 · Die Steinpflege steht in 9,5 Pixeln statt in einem Bild
+Gefunden im Gestaltungs-Durchgang vom 08.12. zu `zauber.html`
+(Befund 08.12-1). Der Abschnitt „Die Steine" kündigt an: „der
+praktische Teil, der in den meisten Läden fehlt: welcher kein Wasser
+verträgt und welcher in der Sonne ausbleicht." Danach steht diese
+Angabe 52-mal als Pille in 9,5 Pixeln am Fuß von 26 Karten — der
+kleinsten Schrift der Seite —, bei 12 der 26 Steine zusätzlich im
+Fließtext derselben Karte, und vollständig erst bei Pixel 17.617 von
+19.861 als Absatz im Kasten „Reinigen". Die Frage „welcher von meinen
+darf nicht ins Wasser" lässt sich damit nur beantworten, indem man 26
+Karten liest oder bis 89 Prozent der Seite scrollt. Beides ist kein
+Bild, und ein Bild ist hier das Produkt: `PRODUKT.md` Abschnitt 2,
+Punkt 3 — was nicht allein stehen und verschickt werden kann, ist für
+diese Zielgruppe kaputt.
+
+Die Form dafür gibt es schon: „Auf einen Blick" auf `bereiche.html`
+— eine Zeile je Eintrag, Marke links, Wort rechts, in zwei Sekunden
+gelesen.
+**Fertig, wenn:** über den Steinkarten eine Übersicht steht, die alle
+26 Steine mit ihren zwei Pflegeangaben in je einer Zeile zeigt und
+bei 390 Pixeln in einen Bildschirm passt; die Pillen am Kartenfuß
+dafür entfallen; keine neue Farbe und keine neue Schrift dazukommt;
+und `bau-zauber.py` am gezeichneten Ergebnis abbricht, sobald ein
+Stein seine Wasser- oder Sonnenangabe zweimal trägt — gegen feste
+Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil beide Abdrucke
+aus derselben Zeile in `zauber-inhalt.js` entstehen und im Quelltext
+nur einmal stehen.
+
 
 ## Was nicht gemacht wird
 
