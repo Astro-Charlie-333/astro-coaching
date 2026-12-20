@@ -1252,3 +1252,260 @@ gehalten (`REGELN.md` Abschnitt 6e), weil dieser Satz nur erscheint, wenn
 eine Facette weit genug abfällt: Beim Raum Zugehörigkeit kam er heute bei
 beiden Profilen nicht vor, und eine Prüfung, die dort grün ist, hat
 nichts geprüft.
+
+---
+
+### 2026-12-11 · Die Andersgebaute
+
+Achter Durchgang. Zuletzt war die Begleitete dran, also die Nächste aus
+`PRODUKT.md` Abschnitt 2: neurodivergent, an einem schlechten Tag. Wenig
+Kapazität, bricht schnell ab, und mit einer Lebenserfahrung aus
+Erklärungen, die nicht gepasst haben. Zusätzlich gemessen an den Grenzen
+aus Abschnitt 5.
+
+**Zur Lage dieses Durchgangs:** `astro-charlie-333.github.io` war aus der
+Umgebung dieses Durchgangs zum achten Mal nicht erreichbar — der
+Netzübergang hat die Adresse abgelehnt (403 auf CONNECT, als
+Richtlinienablehnung vermerkt). Nicht umgangen. Geprüft wurde deshalb
+wieder der ausgelieferte Stand aus `main` (`699da9e`, 07.12.), lokal
+ausgeliefert und im Browser durchgegangen — dieselben Dateien, die GitHub
+Pages ausliefert, aber nicht die Adresse selbst. Kein Quelltext gelesen,
+nur der Bildschirm. Wer die Befunde nachstellt, nutzt die echte Adresse;
+weicht sie vom Stand aus `main` ab, gilt sie.
+
+Profile, alle erfunden: Nele (03.02.1996, 13:40, Augsburg) für den
+Durchgang, Juri (29.08.1991, 07:15, Bremen) zum Gegenprüfen. Für den
+ersten Befund kamen zehn weitere dazu, weil der geprüfte Kasten vom
+Himmel des Tages abhängt und ein einzelnes Bild dort nichts beweist.
+Beide Breiten (390 und 1440), Stufe „Neu" von Hand gesetzt, **bevor** die
+erste Seite geladen wurde (`ac_niveau` steht auf `0`).
+
+Weg durch die Seite: `index.html` → `wissen.html` (Suche „ADHS") →
+`audhs-verstehen.html` → `raeume.html` → `raum-anders-verdrahtet.html` →
+`weg.html`. Das ist der Weg dieses Menschen: Er sucht nicht „was ist
+heute", sondern das kleinste Stück, das heute noch geht.
+
+**Was ausdrücklich kein Befund ist,** weil es schon steht: der
+Leerzustand von „Jetzt" (23.10., Aufgabe 18 — unverändert), der
+Auslieferzustand „Mittel" der globalen Leiste (23.10.), die Lage von
+„Seite einstellen" am Fuß von „Jetzt" (06.11., bis heute ohne Aufgabe —
+gilt unverändert), der fehlende Abschnitt „Was das taugt — und was nicht"
+auf `index.html` (Aufgabe 17), die Planetennamen in den Überschriften von
+„Jetzt" (Aufgabe 106), der Begrüßungssatz (Aufgabe 107), die
+Stufe-0-Fachsprache in den zwölf Räumen (06.11. — „Uranus Sextil Pluto
+mit 1.5°" steht auf Stufe „Neu" unverändert offen da), die Grenzsätze in
+den Coachin-Klappen (Aufgabe 124) und der Satz, der einer Facette das
+Thema abspricht (Aufgabe 125).
+
+**Drei Sachen, die gut sind und genannt gehören.** Der Befund vom 06.11.
+zur Bibliothekssuche ist eingelöst: „ADHS" findet heute drei Treffer, und
+der erste ist „ADHS, Autismus und beides" — die Seite, die an mich
+geschrieben ist. `audhs-verstehen.html` setzt die Grenze in den ersten
+Absatz, offen und ohne Aufklappen („Fast alle finden sich in solchen
+Beschreibungen ein Stück weit wieder. … Ein Geburtsbild kann nichts davon
+feststellen."), und das ist die beste Fassung dieses Satzes auf der
+Plattform. Und: Auf `index.html`, `weg.html`, `raeume.html`,
+`bereiche.html` und in den Räumen blinkt, springt und wächst nichts —
+nachgemessen über fünf Sekunden, keine dauerhafte Bewegung, keine Höhe,
+die sich nachträglich ändert. Für diese Rolle ist das keine
+Selbstverständlichkeit, sondern der Grund, warum ich überhaupt
+weitergelesen habe.
+
+---
+
+### `weg.html`, „Heute beobachten" · die eine Karte, die mich ein Tippen kosten soll, sagt entweder nichts oder sich selbst widersprechendes
+
+**Rolle:** Die Andersgebaute, Telefon (390) und Rechner (1440), Stufe
+„Neu", von Hand gesetzt, bevor die erste Seite geladen wurde.
+**Gesehen:** `weg.html` ist die Seite, die für mich gebaut ist: „Fünf
+Stufen … du kannst nach jeder aufhören und hast trotzdem etwas. Es gibt
+keine Streaks und nichts, was kaputtgeht, wenn du eine Woche nicht da
+warst." Das Erste, was sie von mir will, steht im blauen Kasten „Heute
+beobachten": „Ein Tippen, fertig. Daraus entsteht mit der Zeit dein
+eigenes Muster." Was in diesem Kasten steht, bei Nele:
+
+> Neptun Trigon Mond · Orbis 0.12° · sehr eng
+> **Was du brauchst trifft auf deine Durchlässigkeit.** Du spürst
+> Stimmungen, bevor sie ausgesprochen sind. **Das ist eine echte Gabe.**
+
+Bei Juri:
+
+> Mars Konjunktion Sonne · Orbis 0.05° · sehr eng
+> **Wer du bist trifft auf deinen Antrieb.** Wille und Tat greifen
+> ineinander. Du setzt um, was du dir vornimmst, ohne dich zu
+> überwinden. Dein Wollen und dein Handeln geraten sich in die Quere. Du
+> machst dich müde am eigenen Widerstand oder überziehst.
+
+Bei zehn weiteren erfundenen Profilen, am selben Tag nachgestellt:
+Sechs von zwölf bekommen gar keinen Text, sondern eine Lücke —
+„Ein Transit berührt heute deinen ASC." (ebenso „deinen MC", „deinen
+Mond"), gefolgt von der Frage „Zeigt sich das heute bei dir?" mit den
+Knöpfen Ja, deutlich · Ein bisschen · Nein · Weiß nicht. Von den sechs
+mit Text tragen zwei den Bau von Juri — eine freundliche Hälfte und eine
+unfreundliche, aneinandergeklebt und ohne ein Wort dazwischen (Jon:
+„kannst zwischen beidem wechseln, ohne zu kippen" und zwei Sätze später
+„Sobald es eng wird, gehst du auf Distanz"). Zwei weitere tragen
+wortgleich denselben Text, obwohl der Winkel ein anderer ist: „Sonne
+Trigon Merkur" und „Sonne Quadrat Merkur" ergeben beide „Denken und
+Wesen sind eins. Du sagst, was du meinst, und meinst, was du sagst."
+Alle zwölf tragen in der Zeile darüber „Orbis", einen Gradwert mit
+Dezimalpunkt und das Wort, mit dem der Winkel heißt. Am Rechner steht
+das Versprechen der Stufenleiste bei 395 Pixeln und die Orbis-Zeile bei
+812 — im selben Bild. Am Telefon bei 587 und 1.164.
+**Gestolpert:** Ich soll einmal tippen, und was ich bestätigen soll, ist
+entweder ein Satz ohne Inhalt, oder ein Kompliment, oder zwei Sätze, von
+denen einer das Gegenteil des anderen sagt.
+**Was es kostet:** Das Teuerste, was diese Seite bei mir falsch machen
+kann, und gleich dreifach. **Erstens die Grenze aus `PRODUKT.md`
+Abschnitt 5:** „Das ist eine echte Gabe" ist Schmeichelei, und sie
+steht an dem Tag, an dem ich hier bin, weil nichts geht — ein Werkzeug,
+das mir sagt, mein Dünnhäutigsein sei ein Geschenk, redet mir nach dem
+Mund und erklärt mir nichts. **Zweitens:** Ich bin der Mensch, der sein
+Leben lang Erklärungen bekommen hat, die nicht gepasst haben. Hier
+bekomme ich eine, die sich in vier Sätzen selbst widerspricht. Ich kann
+nicht herausfinden, welche Hälfte gemeint ist, und wenn ich es könnte,
+wäre die Antwort auf „Zeigt sich das heute bei dir?" trotzdem beides.
+Das ist die Fehlerklasse aus `REGELN.md` Abschnitt 6d, zu der Mandy am
+28.10. „was soll ein satz bitte bedeuten" geschrieben hat — nur hier
+nicht als Nebensatzpaar, sondern als Lob und Tadel hintereinander, und
+mit einer Frage dahinter, die eine Antwort verlangt. **Drittens:** In
+der Hälfte der Fälle steht dort gar kein Satz, sondern die Lücke
+„Ein Transit berührt heute deinen ASC." Das ist die einzige Stelle der
+ganzen Plattform, an der mich etwas einen einzigen Tipp kostet — und
+genau sie fragt mich, ob sich etwas zeigt, ohne zu sagen, was. Dazu
+kommt, dass alles davon auf Stufe „Neu" steht, wo die Leiste zwei
+Bildschirmzeilen höher „keine Fachbegriffe, keine Grade, keine
+Planetennamen" zusagt; „Orbis" steht in `REGELN.md` Abschnitt 2a in der
+Spalte Mechanik mit dem Vermerk **nie**, und „0.12°" trägt obendrein den
+Punkt statt des Kommas aus Abschnitt 4. Was am Ende kaputtgeht, ist
+nicht ein Kasten, sondern die Zählung darunter: „Deine Trefferquote …
+Nach etwa zehn Beobachtungen wird es aussagekräftig." Zehn Antworten auf
+eine Frage, die ich nicht verstanden habe, sind keine Daten über mich.
+**Vorschlag:** Die Lücke zuerst: Wo kein Text für einen Winkel da ist,
+wird der Kasten nicht gezeigt. Eine Beobachtung, die niemand beantworten
+kann, ist schlechter als keine — und `AC_FUELL` in `kern/fuellen.js`
+(Aufgabe 94) ist der Ort, an dem eine Lücke schon heute abbricht, statt
+leer zu werden. Zweitens trägt jede Karte eine Aussage und nicht zwei:
+Entweder die Vorlage nennt beide Seiten als Möglichkeiten („Mal greift
+beides ineinander, mal …"), oder sie nennt eine. Drittens fällt die
+Bewertung weg — „Das ist eine echte Gabe" beschreibt nichts, was ich an
+mir nachsehen könnte. Und die Kopfzeile sagt auf Stufe 0, was passiert,
+nicht woran man es abliest; Name, Winkel und Orbis warten in `ac-tech`.
+Geprüft wird die Klasse und nicht der Fall, nach der goldenen Regel aus
+`REGELN.md` Abschnitt 5: Der Bau von `weg.html` bricht ab, sobald im auf
+Stufe 0 gezeichneten Text des Beobachtungskastens ein Platzhaltersatz,
+ein Wertungswort („Gabe", „Geschenk", „Talent") oder ein Begriff aus der
+Spalte Mechanik steht — und gegen feste Beispiele gehalten
+(`REGELN.md` Abschnitt 6e), weil der Kasten den Winkel des Tages nimmt:
+Bei Nele war heute nichts davon zu sehen, bei Juri und sechs anderen
+schon, und eine Prüfung mit einem einzigen Profil hätte heute grün
+gemeldet.
+
+---
+
+### Von „Jetzt" aus · die zwölf Räume stehen in keiner Navigation und sind über die Suche nicht zu finden
+
+**Rolle:** Die Andersgebaute, Telefon (390) und Rechner (1440), Stufe
+„Neu".
+**Gesehen:** Die Kopfnavigation hat auf jeder Seite vier Einträge:
+Start · Dein Bild · Jetzt · Wissen. „Start" führt aus der Plattform
+heraus auf Mandys Angebotsseite. Die zwölf Themenräume kommen darin
+nicht vor. Nachgezählt über alle Verweise der drei Seiten, auf denen ich
+lande: `index.html` hat 36 Verweise, darunter keinen auf `raeume.html`
+oder einen Raum; `bereiche.html` ebenfalls keinen; `uebersicht.html`
+verweist auf 48 Seiten, darunter `weg.html`, aber nicht auf
+`raeume.html`. Der einzige Weg hinein ist ein Verweis im Fuß von
+`wissen.html`: „← Anders arbeiten · Die Themenräume". Er liegt am Telefon
+bei 7.935 von 8.294 Pixeln, am Rechner bei 4.521 von 4.773 — unter allen
+neun Regalen, auf dem letzten Bildschirm der Seite. Die Suche derselben
+Seite findet ihn nicht: „anders verdrahtet" gibt vier Treffer, keiner
+davon der Raum mit genau diesem Namen; „Themenraum" null; „Raum" null;
+„überlastet" null; „Erschöpfung" null. Die Bibliothek sagt über sich
+selbst „89 Seiten, in Regale sortiert" — die zwölf Räume sind darin
+nicht enthalten.
+**Gestolpert:** Das Einzige auf dieser Plattform, das für mich gebaut
+ist, steht an keiner Stelle, an der ich bin, und es findet mich auch
+nicht, wenn ich seinen Namen eintippe.
+**Was es kostet:** Abbruch, bevor ich das Gute überhaupt gesehen habe —
+und zwar genau bei mir. Ich lande auf „Jetzt": am Telefon 9.595 Pixel,
+rund elf Bildschirme Chartkarten, von denen die Hälfte Planetennamen in
+der Überschrift trägt. Was ich stattdessen bräuchte, liegt in den
+Räumen und ist dort sauber gebaut: „Kurz / Ausführlich / Visuell",
+„Fang oben an. Die unteren kannst du später aufklappen", „Nicht alles auf
+einmal. Nimm die oberste Facette, mach die Übung". An einem schlechten
+Tag scrolle ich neuneinhalb Bildschirme einer Bibliothek nicht zu Ende,
+um zu sehen, ob im Fuß noch eine Tür ist. Und wenn ich es richtig
+anstelle und das Wort eintippe, unter dem der Raum läuft, sagt mir die
+Suche, es gebe ihn nicht. `PRODUKT.md` Abschnitt 2 sagt, jede Seite muss
+mindestens einem der fünf Menschen etwas bringen; die Räume bringen mir
+mehr als alles andere hier, und sie sind die einzigen Seiten ohne Tür.
+Verwandt mit dem Befund vom 06.11., aber nicht derselbe: Dort ging es um
+die Reihenfolge der Treffer, hier darum, dass die Räume in der Trefferliste
+überhaupt nicht vorkommen.
+**Was ausdrücklich nicht gemeint ist:** ein toter Verweis. Alle Verweise
+funktionieren, `pruefe-alles.py` hat hier nichts zu melden. Es fehlt
+keine Datei, es fehlt die Tür.
+**Vorschlag:** „Die Räume" wird ein fünfter Eintrag in der
+Kopfnavigation, neben „Wissen". Dazu nimmt die Bibliothekssuche die
+zwölf Räume mit auf — mit Titel, Leitfrage und den Namen der Facetten,
+damit „überlastet" den Raum „Anders verdrahtet" findet und nicht
+nichts. Geprüft wird die Klasse: Die Rauchprobe aus `REGELN.md`
+Abschnitt 5 zählt für jede gebaute Seite, über wie viele Verweise sie von
+`index.html` aus erreichbar ist, und bricht ab, sobald eine ausgelieferte
+Seite gar nicht erreichbar ist oder nur über einen einzigen Verweis.
+Dazu eine zweite Prüfung an der Suche selbst: Für jede gelistete Seite
+muss ihr eigener Titel sie als Treffer finden — gegen feste Beispiele
+gehalten (`REGELN.md` Abschnitt 6e), weil eine Suche, die heute grün
+ist, nur heißen kann, dass die geprüften Wörter zufällig im Index
+standen.
+
+---
+
+### Die Rückfragen der Räume · ich soll in ein paar Tagen wiederkommen, und dann sieht die Seite aus, als wäre ich nie da gewesen
+
+**Rolle:** Die Andersgebaute, Telefon (390) und Rechner (1440), Stufe
+„Neu".
+**Gesehen:** Jede Facette eines Raums endet mit einer Rückfrage und vier
+Knöpfen: „Hast du etwas abgeschlossen? · Ja · Ein bisschen · Nein ·
+Später". Ganz unten steht, wie der Raum gemeint ist: „Nicht alles auf
+einmal. Nimm die oberste Facette, mach die Übung, und komm in ein paar
+Tagen zur Rückfrage zurück. Ein Raum ist kein Text zum Durchlesen,
+sondern eine Woche Arbeit." Beim Antippen wird der Knopf schwarz. Nach
+dem Neuladen ist er wieder weiß, und nichts an der Facette zeigt, dass
+ich sie schon beantwortet hatte — nachgestellt auf
+`raum-anders-verdrahtet.html`, `raum-alltag.html` und
+`raum-koerper.html`, auf beiden Breiten, jedes Mal gleich. Gespeichert
+wird dabei durchaus etwas: `weg.html` zählte danach „3 Beobachtungen
+gesammelt". Jedes erneute Antippen derselben Frage legt einen weiteren
+Eintrag an; zweimal „Später" auf derselben Facette ergibt zwei
+Beobachtungen.
+**Gestolpert:** Die Seite sagt mir, ich soll in ein paar Tagen
+wiederkommen, und wenn ich wiederkomme, steht sie da wie beim ersten Mal.
+**Was es kostet:** Nicht sofort Abbruch, aber das Ende der Arbeitsweise,
+zu der der Raum einlädt — und das ist teuer, weil diese Arbeitsweise das
+Beste hier ist. Ich komme nach drei Tagen zurück und weiß nicht mehr,
+welche der sieben Facetten ich schon hatte. Entweder ich lese 5.500
+Pixel noch einmal, um die Stelle zu finden — genau das, was der Raum mir
+ersparen wollte —, oder ich nehme an, es sei nichts gespeichert worden,
+und höre auf. Beides passiert an einem Tag mit wenig Kapazität sofort.
+Dazu kommt, dass die Seite das Gegenteil zusagt: `weg.html` schreibt
+„Alles hier bleibt, wo es ist. Du kannst morgen weitermachen, nächste
+Woche oder nächsten Monat — nichts verfällt" und im Fuß „Keine Streaks,
+keine Strafen — nur Zähler, die wachsen können." Die Zähler wachsen
+wirklich, nur wachsen sie auch, wenn ich zweimal dasselbe antippe, und an
+der Stelle, an der ich stehe, wächst nichts Sichtbares. Das ist nicht die
+Fehlerklasse aus Aufgabe 124 oder 125 — dort geht es darum, was in den
+Räumen steht; hier darum, dass der Raum vergisst, was ich getan habe.
+**Vorschlag:** Die beantwortete Facette bleibt beim Wiederkommen
+erkennbar — der gewählte Knopf steht angetippt da, mit dem Datum
+daneben („zuletzt: Später, 11.12."), und die Facette trägt in der Liste
+oben eine Marke. Eine zweite Antwort auf dieselbe Frage ersetzt die
+erste, statt eine weitere Beobachtung anzulegen. Geprüft wird die Klasse
+nach `REGELN.md` Abschnitt 5: Die Rauchprobe jedes Raumbaus tippt eine
+Rückfrage an, lädt neu und bricht ab, wenn der gezeichnete Zustand des
+Knopfes danach ein anderer ist als davor — und sie bricht ebenso ab,
+wenn zweimaliges Antippen derselben Frage den Speicher um zwei Einträge
+wachsen lässt. Das gilt für jedes Bedienelement, das etwas speichert,
+und nicht nur für diese vier Knöpfe: `REGELN.md` Abschnitt 5, Punkt 8
+verlangt heute, dass die Bedienelemente „wirklich wirken" — dazu gehört,
+dass man sieht, dass sie gewirkt haben.
