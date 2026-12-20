@@ -1865,3 +1865,170 @@ for _t in ['Worauf dieser Mensch hinauswill',
 assert 'er' in pruefe_ohne_geschlecht('Was er braucht')[0]
 assert pruefe_ohne_geschlecht('Was dieser Mensch braucht') == []
 del _t, _w
+
+
+# ═══════════════════════════════════════════════════════════════
+#  Der gezeichnete Text einer Seite — an einer Stelle
+#
+#  Aufgabe 100. `pruefe_dezimalpunkte` gibt es seit dem 2026-11-26
+#  und sie fängt eine Fehlerklasse, die kein Blick in den Quelltext
+#  findet: Die Zahl mit dem Punkt entsteht erst beim Zeichnen. Nur
+#  acht von 28 Bauten haben sie bis zum 2026-12-03 gerufen, und der
+#  Grund stand im Weg: Wer seinen gezeichneten Text nicht an Python
+#  meldet, hat nichts zum Nachlesen — und das Melden war je Bau ein
+#  eigenes Stück Rauchprobe.
+#
+#  Zwanzig eigene Fassungen sind dieselbe Lage wie bei `AC_FUELL`,
+#  `AC_KOMMA` und `AC_GROSS`: Neunzehn davon sind veraltet, sobald
+#  eine klüger wird. Deshalb steht das Ablesen hier einmal. Ein Bau
+#  ruft eine Zeile, und was dabei geprüft wird, verschärft sich für
+#  alle Seiten auf einmal (REGELN.md Abschnitt 5).
+#
+#  Die Gegenprobe steht mit drin, nicht in jedem Bau: Ein Riegel, der
+#  heute grün ist, kann auch heißen, dass sein Fall heute nicht
+#  vorkam (REGELN.md 6e).
+
+# Erfundene Probedaten. Echte Geburtsdaten stehen in keinem
+# Quelltext (REGELN.md Abschnitt 6), und der Ort gehört zum Profil,
+# damit keine Prüfung mit einem Ort rechnet, den die Seite nicht hat
+# (Aufgabe 114).
+PROBE_PROFIL = {
+    'v': 1, 'eigen': 'p1', 'aktiv': 'p1', 'zeigeNamen': True,
+    'liste': [{'id': 'p1', 'name': 'Probe Person', 'alias': 'Probe',
+               'y': 1980, 'mo': 7, 'd': 15, 'h': 14, 'mi': 20, 'tz': 1,
+               'lat': 52.52, 'lon': 13.405, 'ort': 'Berlin',
+               'wlat': 52.52, 'wlon': 13.405, 'wort': 'Berlin',
+               'eigen': True, 'readings': []}]}
+
+_PROBE_JS = r"""
+const {chromium}=(function(){
+  const orte=[process.env.AC_PLAYWRIGHT,'playwright',
+              '/opt/npm-tools/node_modules/playwright'];
+  for(const o of orte){ if(!o) continue; try{ return require(o); }catch(e){} }
+  throw new Error('Playwright nicht gefunden. AC_PLAYWRIGHT setzen.');
+})();
+const ZIEL=process.argv[2], PROFIL=process.argv[3];
+const BREITE=+process.argv[4], WARTE=+process.argv[5];
+const STUFEN=JSON.parse(process.argv[6]);
+(async()=>{
+const b=await chromium.launch(); const f=[], texte=[];
+const p=await (await b.newContext({viewport:{width:BREITE,height:900}})).newPage();
+p.on('pageerror',e=>f.push('JS-Fehler: '+String(e.message).slice(0,150)));
+await p.addInitScript(d=>localStorage.setItem('ac_profile_v1',d), PROFIL);
+await p.goto('file://'+ZIEL); await p.waitForTimeout(WARTE);
+const hatNiv=await p.evaluate(()=>!!(window.AC_NIV&&window.AC_NIV.setzen));
+const lies=()=>p.evaluate(()=>document.body.innerText);
+if(!hatNiv){ texte.push(['ohne Stufenleiste', await lies()]); }
+else for(const s of STUFEN){
+  await p.evaluate(s=>window.AC_NIV.setzen(s), s);
+  await p.waitForTimeout(220);
+  texte.push(['Stufe '+s, await lies()]);
+}
+console.log(JSON.stringify({texte,hatNiv,fehler:[...new Set(f)]}));
+await b.close();})().catch(e=>{ console.error(String(e&&e.message||e)); process.exit(1); });
+"""
+
+
+def seitentexte(ziel, breite=390, warte=800, profil=None,
+                stufen=(0, 1, 2, 3, 4), zeit=240):
+    """Der sichtbare Text der gebauten Seite, je Wissensstufe eine
+    Lage: `[(lage, text), ...]`.
+
+    Zweiter Rückgabewert sind die Fehler des Laufs selbst — eine
+    Seite, die sich nicht zeichnen lässt, ist kein leerer Text,
+    sondern ein Abbruch."""
+    import pathlib
+    import subprocess
+    import tempfile
+    # Der Pfad wandert in den Browser und muss dort absolut sein.
+    ziel = pathlib.Path(ziel).resolve()
+    if not ziel.exists():
+        return [], ['die gebaute Seite %s gibt es nicht' % ziel.name]
+    ordner = tempfile.mkdtemp(prefix='ac-text-')
+    probe = pathlib.Path(ordner) / '_probe-text.js'
+    probe.write_text(_PROBE_JS, encoding='utf-8')
+    try:
+        r = subprocess.run(
+            ['node', str(probe), str(ziel),
+             json.dumps(profil or PROBE_PROFIL, ensure_ascii=False),
+             str(breite), str(warte), json.dumps(list(stufen))],
+            capture_output=True, text=True, timeout=zeit)
+        if r.returncode != 0 or not r.stdout.strip():
+            letzte = ((r.stderr or r.stdout).strip().splitlines() or ['?'])[-1]
+            return [], ['%s lässt sich nicht ablesen: %s'
+                        % (ziel.name, letzte[:200])]
+        pr = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception as e:                                # noqa: BLE001
+        return [], ['%s lässt sich nicht ablesen: %s' % (ziel.name, str(e)[:200])]
+    finally:
+        probe.unlink(missing_ok=True)
+        try:
+            pathlib.Path(ordner).rmdir()
+        except OSError:
+            pass
+    return [tuple(x) for x in pr['texte']], list(pr['fehler'])
+
+
+def tadel_am_text(texte, wo='der Seite', mindestens=400):
+    """Das Urteil über abgelesene Lagen — ohne Browser, damit es gegen
+    feste Beispiele zu halten ist (REGELN.md 6e).
+
+    `texte` ist `[(lage, text), ...]`. Drei Dinge schlagen an: keine
+    einzige Lage; eine Lage mit (fast) keinem Text, denn eine Regel
+    auf einem leeren Text prüft nichts; und eine Zahl mit Punkt."""
+    if not texte:
+        return ['%s hat keine einzige Lage abgelesen' % wo]
+    raus = []
+    for lage, text in texte:
+        if len(text.strip()) < mindestens:
+            raus.append('%s zeigt auf %s nur %d Zeichen Text — darauf prüft '
+                        'die Zahlenregel nichts (Aufgabe 100)'
+                        % (wo, lage, len(text.strip())))
+            continue
+        raus += pruefe_dezimalpunkte(text, '%s (%s)' % (wo, lage))
+    # Die Gegenprobe: Schlägt die Regel auf dem Text dieser Seite
+    # überhaupt noch an? Grün heißt sonst nur, dass heute zufällig
+    # keine krumme Zahl dastand (REGELN.md 6e).
+    if not pruefe_dezimalpunkte(texte[0][1] + '\nOrbis 3.00 Grad'):
+        raus.append('die Zahlenregel schlägt auf dem Text von %s nicht mehr '
+                    'an — dann hält sie nur, was heute zufällig nicht '
+                    'dasteht' % wo)
+    return raus
+
+
+# ── Die festen Beispiele (REGELN.md 6e) ────────────────────────
+# Der Eingang ist der Text einer gezeichneten Seite und ändert sich
+# mit jedem Chart. Diese Zeilen laufen beim Import, also bevor die
+# erste Seite gebaut wird.
+_SATT = 'Was heute los ist, und was du damit machen kannst. ' * 12
+# Was durchgehen muss: genug Text, keine krumme Zahl.
+assert tadel_am_text([('Stufe 0', _SATT)]) == []
+assert tadel_am_text([('Stufe 0', _SATT + ' 2,5 Grad'),
+                      ('Stufe 4', _SATT + ' rund 25.800 Jahre')]) == []
+# Ein Geburtsdatum in deutscher Schreibung ist ein Datum (Aufgabe 100).
+assert tadel_am_text([('Stufe 0', _SATT + ' geboren am 9.3.1975')]) == []
+# Was anschlagen muss: die Zahl mit Punkt — und zwar mit der Lage,
+# damit die Meldung sagt, wo man nachsieht.
+_z = tadel_am_text([('Stufe 0', _SATT), ('Stufe 3', _SATT + ' Orbis 1.6°')])
+assert len(_z) == 1 and 'Stufe 3' in _z[0] and '1.6' in _z[0], _z
+# Eine Seite, die nichts zeigt, ist kein grüner Riegel.
+assert 'nur 5 Zeichen' in tadel_am_text([('Stufe 0', 'leer.')])[0]
+assert tadel_am_text([]) == ['x hat keine einzige Lage abgelesen'
+                             .replace('x', 'der Seite')]
+# Und die Gegenprobe der Gegenprobe: Sie muss anschlagen können.
+assert tadel_am_text([('Stufe 0', _SATT)], mindestens=0) == []
+del _SATT, _z
+
+
+def pruefe_gezeichneten_text(ziel, woher=None, mindestens=400, **kw):
+    """Der eine Aufruf, den ein `bau-*.py` für Aufgabe 100 braucht:
+    Seite zeichnen, Text je Wissensstufe ablesen, Urteil fällen.
+
+    Eine Seite, die sich nicht zeichnen lässt, ist kein leerer Text,
+    sondern ein Abbruch."""
+    import pathlib
+    wo = woher or pathlib.Path(ziel).name
+    texte, raus = seitentexte(ziel, **kw)
+    if raus:
+        return ['%s: %s' % (wo, z) for z in raus]
+    return tadel_am_text(texte, wo, mindestens)

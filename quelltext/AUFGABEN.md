@@ -37,6 +37,47 @@ Adresse weiterleitet.
 Netlify-Konto und die Adressumstellung, also etwas außerhalb des
 Repositoriums. Die Anleitung dazu liegt in `NETLIFY-ANLEITUNG.md`.*
 
+### 127 · Die Selbstübernahme startet seit dem 2026-12-03 nicht mehr
+Gefunden beim Abliefern von Aufgabe 100 am 2026-12-08. Die Prüfung
+von Pull Request #142 war grün, der Zweig sauber, der Stand aktuell —
+und nichts passierte. `auto_merge` war leer.
+
+Der Grund: Der Ablauf `Selbstübernahme` endet bei **jedem** Lauf mit
+`startup_failure`, und zwar ohne einen einzigen Job. Er ist nie
+gestartet. Das ist kein Einzelfall und kein Zufall des Tages:
+
+    2026-12-02  success          taeglich/2026-12-02
+    2026-12-03  startup_failure  taeglich/2026-12-03
+    …           startup_failure  (11 weitere, sechs Zweigarten)
+    2026-12-08  startup_failure  taeglich/2026-12-08
+
+81 Läufe sind vorher durchgegangen, 13 in Folge nicht. Die Datei
+selbst ist seit dem 2026-11-18 unverändert und ihr YAML ist gültig,
+der Grund liegt also nicht im Repositorium. `startup_failure` ohne
+Job und ohne Anmerkung heißt bei GitHub fast immer: eine Einstellung
+außerhalb der Dateien — Actions eingeschränkt, ein Ausgabelimit
+erreicht, oder `pull_request_target` durch eine Richtlinie gesperrt.
+Diese Einstellungen sind aus der täglichen Arbeit nicht lesbar
+(HTTP 403) und gehören Mandy.
+
+Was das heißt, solange es so ist: **Jeder Pull Request der Agentinnen
+bleibt liegen, auch wenn alles grün ist.** Er wartet auf einen Klick.
+
+Und die Lehre dazu ist die aus `REGELN.md` 6c, nur eine Ebene höher.
+Dort steht, warum die Selbstübernahme eine Automatik ist und keine
+Anweisung: „Was verlässlich sein soll, gehört in die Maschine." Diese
+Maschine war sechs Tage lang aus, und gemerkt hat es niemand — weil
+niemand nachsieht, ob ein Ablauf, der existiert, auch startet. Das
+ist dieselbe Falle wie bei Aufgabe 100: Ein grüner Haken sagt nichts
+darüber, ob etwas gelaufen ist.
+**Fertig, wenn:** die Ursache bei GitHub behoben ist und ein Lauf der
+Selbstübernahme wieder `success` zeigt; und etwas Dauerhaftes merkt,
+wenn ein Ablauf nicht startet — nicht ein Mensch, der nachsieht.
+Denkbar ist ein Schritt am Ende der Prüfung, der den letzten Lauf der
+Selbstübernahme abfragt und rot wird, sobald er nicht gestartet ist;
+dann meldet sich der Ausfall am Pull Request selbst, so wie es der
+Ablauf für eine rote Prüfung schon tut.
+
 ### 99 · `niveau.js` schreibt den Satzanfang selbst groß
 *Hieß bis zum 2026-12-02 „Elf Dateien …". Es ist noch eine.*
 
@@ -150,6 +191,39 @@ restlichen 20 Bauten melden ihren gezeichneten Text nicht an Python.
 Ohne diese Meldung gibt es nichts nachzulesen, und sie ist je Bau
 ein paar Zeilen in der Rauchprobe — keine Zeile, die man nebenbei
 mitnimmt.
+
+*Stand vom 2026-12-08:* Der letzte Satz war die eigentliche Aufgabe,
+und er stimmt nicht mehr. Dass das Ablesen je Bau ein eigenes Stück
+Rauchprobe war, ist derselbe Fehler wie elf Fassungen von `gross()`:
+Zwanzig Meldewege heißt, dass neunzehn veralten, sobald einer klüger
+wird. Deshalb steht das Ablesen jetzt an einer Stelle —
+`pruefwerk.seitentexte` zeichnet eine gebaute Seite, schaltet
+`AC_NIV` durch alle fünf Stufen und gibt den sichtbaren Text je Stufe
+zurück. Darüber liegt `pruefwerk.pruefe_gezeichneten_text(ziel)`: eine
+Zeile, die ein `bau-*.py` ruft.
+
+Damit sind an einem Tag **17** Bauten dazugekommen, `PUNKT_DURCH`
+führt **25 von 27** Bauten mit eigener Seite. Was dabei auffiel und
+in die Buchführung gehört: `schriften/bau-schriften.py` legt
+Schriftdateien ab und zeichnet keine Seite. Es stand seit dem
+2026-11-27 auf `PUNKT_OFFEN` und hätte dort für immer gestanden —
+jetzt steht es mit Begründung unter `PUNKT_OHNE_SEITE`, und die
+Begründung bricht, sobald der Bau doch nachliest.
+
+Das Urteil über die abgelesenen Lagen ist von der Rauchprobe
+getrennt (`pruefwerk.tadel_am_text`) und steht gegen feste Beispiele
+in beide Richtungen (`REGELN.md` 6e) — sonst wäre es eine Prüfung,
+die nur mit einem Browser zu prüfen ist. Es schlägt auch an, wenn
+eine Lage (fast) keinen Text zeigt: Eine Zahlenregel auf einem
+leeren Text ist grün und prüft nichts.
+
+Und der erste Aufruf hat wieder etwas gefunden, diesmal auf **allen
+13 Raumseiten** und auf jeder Stufe: „♆ ♇ 1.4°", „♇ ♀ 1.6°",
+„♄ ♆ 2.1°" im Kasten „Zum Nachprüfen". Das ist Aufgabe 126.
+
+Offen bleiben genau zwei Bauten, und bei beiden liegt der Grund auf
+der Seite und nicht im Aufruf: `raeume/bau-raeume.py` (Aufgabe 126)
+und `rituale/bau-zauber.py` (Aufgabe 120, das Datum ohne Jahr).
 
 ### 101 · Die Stufe-0-Wortliste steht in acht Bauten einzeln
 Gefunden beim Erledigen von Aufgabe 65 am 2026-11-27. `REGELN.md`
@@ -1519,6 +1593,40 @@ Facette oder einem Bereich etwas abspricht oder der Abschnitt fehlt —
 gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
 nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
+
+
+### 126 · Die 13 Raumseiten zeigen den Orbis mit Punkt
+Gefunden beim Erledigen von Aufgabe 100 am 2026-12-08, und zwar auf
+der Seite: Im Kasten „Zum Nachprüfen" steht auf jeder der zwölf
+Themenräume und auf jeder der fünf Wissensstufen „♆ ♇ 1.4°",
+„♇ ♀ 1.6°", „♄ ♆ 2.1°". `REGELN.md` Abschnitt 4 verlangt das Komma
+seit Monaten, und keine Quelltextregel hat es gefunden — die Dateien
+standen nie auf `KOMMA_OFFEN`, weil sie keine eigene Kommafassung
+haben. Sie schreiben den Punkt einfach hin, genau wie `heute-app.js`
+vor dem 2026-12-03.
+
+Es sind **63** Stellen: `raum-daten.js` 60 mal `toFixed(1)`,
+`raum-motor.js` 3 mal. Der sichtbare Kasten kommt aus
+`raum-motor.js`; die 60 in `raum-daten.js` stehen in Textkörpern
+(„<b>Mars Quadrat Saturn</b> mit 2.3°") und erscheinen nur, wenn ihr
+Aspekt im Chart wirklich steht — bei den Probedaten vom 2026-12-08
+also nicht. Wer nur den Kasten repariert, lässt 60 Fälle liegen, die
+beim nächsten Chart dastehen (`REGELN.md` 6e).
+
+Der Weg führt über `AC_KOMMA`, und davor liegt ein Schritt:
+`kern/fuellen.js` liegt auf den Raumseiten **nicht** mit, es gibt
+dort also kein `AC_KOMMA` zu rufen. Dasselbe Hindernis wie bei
+Aufgabe 117 und bei Aufgabe 99 — erst liegt die gemeinsame Stelle
+auf der Seite, dann wandern die Aufrufe. Zu bedenken ist dabei, dass
+`AC_KOMMA` bei einem fehlenden Wert abbricht statt lautlos leer zu
+werden: Aus einem „undefined°" wird dann ein Seitenfehler, und das
+ist gewollt, muss aber auf allen zwölf Räumen durchgerechnet sein,
+nicht nur auf einem.
+**Fertig, wenn:** `kern/fuellen.js` auf den Raumseiten mitliegt, keine
+der 63 Stellen eine Zahl selbst zu Text macht, `raeume/bau-raeume.py`
+die Zahlenregel über `pruefwerk.pruefe_gezeichneten_text` an **jeder**
+der 13 gebauten Seiten ruft und unter `PUNKT_DURCH` steht, und ein
+absichtlich eingesetztes „1.6°" den Bau abbricht.
 
 
 ## Was nicht gemacht wird

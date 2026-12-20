@@ -202,6 +202,20 @@ unterscheiden; eine Lücke ohne Wert bricht ab, statt leer zu werden,
 und die Funktion dafür steht an einer Stelle (`AC_FUELL` in
 `kern/fuellen.js`, Aufgabe 94).
 
+Manche Fehler stehen nur im **gezeichneten** Text und in keiner
+Quelldatei — eine Zahl, die erst beim Rendern entsteht, ist das
+Musterbeispiel. Dafür gibt es seit dem 8.12. eine Zeile, die jedes
+`bau-*.py` ruft:
+
+```python
+fehler += pruefwerk.pruefe_gezeichneten_text(ziel)
+```
+
+Sie zeichnet die gebaute Seite, schaltet alle fünf Wissensstufen
+durch und liest je Stufe den sichtbaren Text ab. Wer eine Regel am
+Text einer Seite braucht, hängt sie dort ein und hat sie damit auf
+allen Seiten — nicht in zwanzig Rauchproben einzeln.
+
 ---
 
 ## 6 · Was privat bleibt

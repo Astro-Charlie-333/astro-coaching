@@ -414,6 +414,15 @@ if pr:
     print('    Formen je Thema: %s' % pr['formZahl'])
     print('    davon wirksam (verschiedene Befunde): %s' % pr['formWirkt'])
 
+# ── Der gezeichnete Text hält die Zahlenregel (Aufgabe 100) ─────
+#     Die Zahl mit dem Punkt entsteht erst beim Zeichnen — kein Blick
+#     in den Quelltext findet sie. Abgelesen wird der sichtbare Text
+#     auf jeder Wissensstufe, und zwar an **einer** Stelle für alle
+#     Bauten (`pruefwerk.seitentexte`). Die Gegenprobe steht dort mit
+#     drin: Ein Riegel, der heute nichts findet, sagt nichts darüber,
+#     ob er morgen noch etwas fände (REGELN.md 6e).
+fehler += pruefwerk.pruefe_gezeichneten_text(ziel)
+
 print(f'analyse.html  {ziel.stat().st_size:,} Bytes  →  {ziel}')
 print(f'  {n_regeln} Regeln')
 for h in hinweise:
