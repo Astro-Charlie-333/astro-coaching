@@ -247,6 +247,77 @@ in `wiki/profil.js` bei Aufgabe 99: die Regel richtig befolgt und
 das Ergebnis falsch. Was die Klasse stattdessen hält, ist der Zähler
 in beide Richtungen plus die Gegenprobe je Bau.
 
+*Stand vom 2026-12-09:* `STUFE0_DURCH` führt **11 von 28**, dazu
+`haeuser` und `begleitung`. Beide trugen eigene Listen, und beide
+waren kürzer als die gemeinsame: `bau-haeuser.py` führte sie
+**dreimal** in einer Datei — `MECHANIK`, `ZEICHEN` und `PLAN`, 34
+Wörter zusammen —, `bau-begleitung.py` zweimal, einmal in Python mit
+13 Wörtern über den Fragen und einmal in JavaScript mit 7 in der
+Rauchprobe. Gefehlt haben in beiden „Sonne", „Mond", „Lilith",
+„Stellium", „Aspekt", „Opposition", „rückläufig", die Knoten und
+„Herrscher". Auf `haeuser.html` stand nichts davon — die Lücke war
+also keine Nachlässigkeit der Seite, sondern eine der Liste.
+
+Dabei war in `bau-begleitung.py` auch die Grenze falsch: Geprüft
+wurde mit `\b`, und das sieht „äöüß" nicht als Buchstaben. „Häuser"
+wäre damit durchgegangen, obwohl „Haus" auf der Liste stand
+(`REGELN.md` 6e, Punkt 1).
+
+*Und der Befund des Tages, der größer ist als die Umstellung:* Ein
+Riegel, der auf Text von **Stufe 2** läuft, findet dort
+richtigerweise nichts und ist trotzdem grün. Das ist dieselbe Lehre
+wie der Nachsatz zu `REGELN.md` 6c, nur eine Stufe tiefer: Es reicht
+nicht, dass die Regel gerufen wird — der Text, den sie liest, muss
+von Stufe 0 stammen. Voreingestellt ist er das nicht:
+`niveau/niveau.js` gibt ohne Wahl **Mittel**, also 2.
+
+`pruefwerk.pruefe_stufe0_gelesen` hält das jetzt fest. Es nimmt, was
+die Seite selbst gemeldet hat (`AC_NIV.stufe()`), und bricht ab, wenn
+das nicht 0 ist, wenn die Rauchprobe es nicht berichtet, oder wenn zu
+wenig Text gelesen wurde. `haeuser` und `begleitung` rufen es; auf
+Stufe 2 gestellt bricht beides nachweislich ab.
+
+Geprüft wird dabei nicht, ob im Bau „setzen(0)" steht. Die Bauten,
+die heute auf Stufe 0 stellen, tun es auf drei Wegen —
+`AC_NIV.setzen(0)`, ein Klick auf `#rdstufe button[data-s="0"]`, und
+`bau-app.py` liest überhaupt keine Seite, sondern den Quelltext der
+Ohne-Netz-Seite. Eine Suche nach dem Wort wäre genau der Fehler aus
+`REGELN.md` 6e, Punkt 1: ein `in` auf einem Allerweltswort.
+
+*Was noch offen ist:* 17 Bauten. Gemessen wurde am 2026-12-09, wie
+viele Wörter der gemeinsamen Liste auf ihren Seiten auf Stufe 0
+wirklich stehen — **ohne** Profil, also als Untergrenze:
+
+| Seite | Wörter auf Stufe 0 |
+|---|---|
+| `planeten-in-haeusern.html` | 35 |
+| `haeuser-karte.html` | 29 |
+| `ophiuchus.html` | 20 |
+| `zauber.html` | 17 |
+| `zahlen.html` | 14 |
+| `analyse.html` | 10 |
+| `geistfuehrung.html` | 8 |
+| `dossier.html`, `baukasten.html` | je 5 |
+| `zeiten.html` | 4 |
+| `praxis.html` | 3, alle drei aus der Profilkarte |
+| `mond.html` | 2 („Mond", „Sonne") |
+| `raeume.html`, `index.html` | 0 |
+
+Das sind keine 17 vergessenen Aufrufe, sondern 17 Entscheidungen.
+Drei Fälle liegen darin, und sie sind verschieden:
+
+* **Der Name ist das Thema.** `mond.html` nennt „Mond" und „Sonne",
+  `planeten.html` nennt zehn Kräfte je auf ihrer eigenen Karte mit
+  Erklärung davor. Das ist `REGELN.md` 2a und erlaubt — die Regel
+  braucht dort die Zonen, die `bau-planeten.py` schon trennt, nicht
+  die gemeinsame Liste ohne die Namen.
+* **Die Mechanik ist das Werkzeug.** `haeuser-karte.html` und
+  `planeten-in-haeusern.html` sind Nachschlagewerkzeuge mit 120
+  Kombinationen. Ob Stufe 0 dort überhaupt etwas anzeigen soll, ist
+  eine Produktfrage und keine Prüfungsfrage.
+* **Es ist einfach durchgefallen.** `zauber.html`, `zahlen.html`,
+  `zeiten.html`, `geistfuehrung.html`, `dossier.html`.
+
 ### 102 · Der globale Wissensstand schreibt auf einer Seite mit, die ihn nicht benutzt
 Gefunden beim Erledigen von Aufgabe 65 am 2026-11-27, beim ersten
 Blick auf die Seite. `reading.html` trägt `data-niv-keine` und hat
@@ -1519,6 +1590,122 @@ Facette oder einem Bereich etwas abspricht oder der Abschnitt fehlt —
 gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
 nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
+
+### 126 · Die Steinpflege steht in 9,5 Pixeln statt in einem Bild
+Gefunden im Gestaltungs-Durchgang vom 08.12. zu `zauber.html`
+(Befund 08.12-1). Der Abschnitt „Die Steine" kündigt an: „der
+praktische Teil, der in den meisten Läden fehlt: welcher kein Wasser
+verträgt und welcher in der Sonne ausbleicht." Danach steht diese
+Angabe 52-mal als Pille in 9,5 Pixeln am Fuß von 26 Karten — der
+kleinsten Schrift der Seite —, bei 12 der 26 Steine zusätzlich im
+Fließtext derselben Karte, und vollständig erst bei Pixel 17.617 von
+19.861 als Absatz im Kasten „Reinigen". Die Frage „welcher von meinen
+darf nicht ins Wasser" lässt sich damit nur beantworten, indem man 26
+Karten liest oder bis 89 Prozent der Seite scrollt. Beides ist kein
+Bild, und ein Bild ist hier das Produkt: `PRODUKT.md` Abschnitt 2,
+Punkt 3 — was nicht allein stehen und verschickt werden kann, ist für
+diese Zielgruppe kaputt.
+
+Die Form dafür gibt es schon: „Auf einen Blick" auf `bereiche.html`
+— eine Zeile je Eintrag, Marke links, Wort rechts, in zwei Sekunden
+gelesen.
+**Fertig, wenn:** über den Steinkarten eine Übersicht steht, die alle
+26 Steine mit ihren zwei Pflegeangaben in je einer Zeile zeigt und
+bei 390 Pixeln in einen Bildschirm passt; die Pillen am Kartenfuß
+dafür entfallen; keine neue Farbe und keine neue Schrift dazukommt;
+und `bau-zauber.py` am gezeichneten Ergebnis abbricht, sobald ein
+Stein seine Wasser- oder Sonnenangabe zweimal trägt — gegen feste
+Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil beide Abdrucke
+aus derselben Zeile in `zauber-inhalt.js` entstehen und im Quelltext
+nur einmal stehen.
+
+### 128 · Die zwölf Themenräume zeigen auf Stufe 0 bis zu 17 Fachwörter
+Gefunden am 2026-12-09 beim Umstellen der Bauten auf die gemeinsame
+Wortliste (Aufgabe 101), und zwar auf der Seite — mit einem Profil
+geladen und auf Stufe 0 gestellt:
+
+```
+raum-selbstwert         17  Aszendent, Haus, Jupiter, Krebs, Lilith,
+                            Neptun, Opposition, Planeten, Pluto, Quadrat,
+                            Saturn, Schütze, Sextil, Sonne, Trigon,
+                            Uranus, Venus
+raum-berufung           16     raum-herkunft          16
+raum-versorgung         16     raum-wunder-punkt      16
+raum-unerlaubte         15     raum-zugehoerigkeit    15
+raum-alltag             13     raum-koerper           13
+raum-sicherheit         12     raum-naehe             11
+raum-anders-verdrahtet  10
+```
+
+Keiner der zwölf Räume bleibt unter zehn. „Aszendent", „Haus",
+„Planeten" und „Sextil" stehen in allen zwölf. Das ist die
+Grundregel der Plattform (`REGELN.md` Abschnitt 2) und das
+Versprechen aus `PRODUKT.md` Abschnitt 3 — „Auf Stufe 0 kein
+Fachwort, und trotzdem Tiefe" —, und es gilt für genau die Seiten,
+auf denen die Besucherin ihr eigenes Thema liest.
+
+Warum es niemandem aufgefallen ist, sind zwei Gründe übereinander,
+und beide sind die Fehlerklasse und nicht der Fall:
+
+1. `raeume/bau-raeume.py` hat **keinen** Stufe-0-Riegel. Kein
+   `pruefwerk`-Aufruf, keine eigene Wortliste, nichts.
+2. Seine Rauchprobe liest die Seite bei der **voreingestellten**
+   Stufe, und die ist 2. Selbst mit Riegel hätte sie nichts gefunden.
+
+Der zweite Grund ist seit heute nicht wiederholbar:
+`pruefwerk.pruefe_stufe0_gelesen` bricht ab, wenn der gelesene Text
+nicht von Stufe 0 kommt. Der erste ist diese Aufgabe.
+
+Zu tun ist dabei nicht, die Wörter zu streichen. Was ein Raum auf
+Stufe 0 sagen soll, steht in `REGELN.md` Abschnitt 2: was passiert,
+nicht woran man es abliest. Die Mechanik wandert in `ac-tech` mit
+`data-ab="2"` — sie wird nicht versteckt, sie wartet.
+**Fertig, wenn:** jeder der zwölf Räume mit Profil auf Stufe 0 kein
+Wort der gemeinsamen Liste zeigt, `bau-raeume.py` je Raum
+`pruefwerk.pruefe_stufe0` **und** `pruefe_stufe0_gelesen` ruft, der
+Bau an einem einzigen Fachwort in einem einzigen Raum abbricht, und
+`raeume/bau-raeume.py` unter `STUFE0_DURCH` steht.
+
+### 129 · Die Profilkarte nennt auf Stufe 0 Aszendent, Zeichen und Alter
+Gefunden am 2026-12-09 auf `praxis.html`, mit Profil und auf Stufe 0.
+Unter dem Namen steht:
+
+```
+AC Skorpion · ☉ Krebs · ☽ Jungfrau · 46
+```
+
+Drei Fachwörter, zwei Glyphen und ein Kürzel, das niemand ohne
+Vorkenntnis auflöst. Es sind die einzigen drei Fachwörter, die auf
+`praxis.html` auf Stufe 0 überhaupt stehen — die Seite selbst hält
+die Regel, die Karte nicht.
+
+Die Karte ist kein Teil der Praxisseite, sondern die gemeinsame
+Profilanzeige, und „Mein Profil" steht laut `pruefe-alles.py` auf
+jeder Seite an derselben Stelle. Der Fund ist also keiner von einer
+Seite, sondern einer von allen, die die Karte tragen — wie viele das
+sind, ist noch nicht gezählt.
+**Fertig, wenn:** die Karte auf Stufe 0 ohne Zeichen, Glyphe und
+Kürzel auskommt und trotzdem sagt, wessen Profil aktiv ist; die
+Fachfassung ab Stufe 2 in `ac-tech` steht; und der zuständige Bau das
+am gezeichneten Ergebnis festhält, gegen feste Beispiele gehalten
+(`REGELN.md` 6e), weil die Zeile aus dem Profil gerechnet wird und
+nicht im Quelltext steht.
+
+### 130 · `bau-begleitung.py` trägt eine Fluchtfolge, die Python bald ablehnt
+Gefunden am 2026-12-09 beim Arbeiten an derselben Datei. Die
+Rauchprobe steht in einem gewöhnlichen Textblock und enthält
+`/notiz-\d+/`. `\d` ist keine Fluchtfolge, die Python kennt, also
+warnt es — `SyntaxWarning: invalid escape sequence '\d'` — und setzt
+die beiden Zeichen vorerst durch. In einer kommenden Python-Fassung
+ist das ein Fehler, und dann baut die Seite nicht mehr.
+
+Es steht hier und wurde nicht mit erledigt, weil der Textblock ein
+`r` davor braucht und damit jede andere Fluchtfolge darin ihre
+Bedeutung verliert. Das ist nachzusehen und keine Beiläufigkeit.
+**Fertig, wenn:** `python3 -W error::SyntaxWarning` jeden `bau-*.py`
+einlesen kann und `pruefe-alles.py` das nachhält, damit die nächste
+nicht wieder hineinkommt.
+
 
 
 ## Was nicht gemacht wird

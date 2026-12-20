@@ -211,12 +211,23 @@ else:
                       + ohne_feld[0][:60])
     # Kein Fachwort in den Fragen: Sie werden einem Menschen vorgelesen,
     # der von Astrologie nichts weiß und auch nichts wissen muss.
-    for w in ('Haus', 'Aszendent', 'Konjunktion', 'Quadrat', 'Trigon', 'Orbis',
-              'Transit', 'Saturn', 'Pluto', 'Merkur', 'Neptun', 'Uranus', 'Jupiter'):
-        schlecht = [f for f in fragen if re.search(r'\b' + w + r'\b', f)]
-        if schlecht:
-            fehler.append(f'Fachwort „{w}" in einer Frage, die vorgelesen wird: '
-                          + schlecht[0][:60])
+    # Die Wortliste dazu stand hier von Hand und führte 13 Wörter
+    # (Aufgabe 101). Sie kommt jetzt aus `rituale/pruefwerk.py` und
+    # führt 73 — gefehlt haben hier unter anderem „Sonne", „Mond",
+    # „Venus", „Mars", „Lilith", alle zwölf Tierkreiszeichen und die
+    # Knoten. Dazu war `\b` die falsche Grenze: Sie sieht „äöü" nicht
+    # als Buchstaben, weshalb „Hausaufgabe" zwar durchging, „Häuser"
+    # aber auch (REGELN.md 6e, Punkt 1).
+    for f in fragen:
+        _tr = pruefwerk.fachwoerter_auf_stufe0(f)
+        if _tr:
+            fehler.append('Fachwort „%s" in einer Frage, die vorgelesen wird: %s'
+                          % (', '.join(_tr), f[:60]))
+    # Gegenprobe (REGELN.md 6e): Ein grüner Riegel kann auch heißen,
+    # dass heute keine Frage ein Fachwort trug.
+    if not pruefwerk.pruefe_stufe0('Wo steht dein Aszendent?'):
+        fehler.append('die Stufe-0-Regel schlägt auf einer Frage mit Fachwort '
+                       'nicht mehr an')
 
     # Jede Anlage braucht beide Fassungen: „thema" ist Mandys
     # Überschrift in dritter Person, „du" wird vorgelesen. Am 29.10.
@@ -473,9 +484,10 @@ else:
 # ── Rauchprobe ───────────────────────────────────────────────
 pr = None
 probe = hier / '_probe-begleitung.js'
-probe.write_text("""
+_probe_js = ("""
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const f=[];
+/*STUFE0*/
 const ctx=await b.newContext({viewport:{width:390,height:900}});
 const p=await ctx.newPage();
 p.on('pageerror',e=>f.push(String(e.message).slice(0,140)));
@@ -584,12 +596,14 @@ await sitzung(2);
 const nachher=await p.evaluate(()=>(document.getElementById('bgnotiz')||{}).value||'');
 /* Auf Stufe 0 darf in den Fragen kein Fachwort stehen. */
 await p.evaluate(()=>{ if(window.AC_NIV) AC_NIV.setzen(0); }); await p.waitForTimeout(350);
-const JARG=['Konjunktion','Quadrat','Trigon','Sextil','Orbis','Aszendent','Haus'];
-const j0=await p.evaluate(J=>{
-  const t=[...document.querySelectorAll('.cf li, .vf li, .jz-q')]
-    .map(x=>x.textContent).join(' ');
-  return J.filter(w=>new RegExp('(?<![A-Za-zÄÖÜäöüß])'+w+'(?![A-Za-zÄÖÜäöüß])').test(t));
-}, JARG);
+const jtext=await p.evaluate(()=>[...document.querySelectorAll('.cf li, .vf li, .jz-q')]
+  .map(x=>x.textContent).join(' '));
+const j0=AC_STUFE0(jtext);
+/* Von welcher Stufe der Fragetext kommt und wie viel davon — Python
+   entscheidet (REGELN.md 6e). Ohne diese Angabe könnte der Riegel auf
+   Text von Stufe 2 laufen und wäre dort richtigerweise still. */
+const jstufe=await p.evaluate(()=>window.AC_NIV?AC_NIV.stufe():null);
+const jlaenge=jtext.length;
 /* Der Spickzettel: eine Bildschirmhoehe, sonst taugt er nichts. */
 await p.evaluate(()=>{ const b=document.getElementById('bgspickan'); if(b) b.click(); });
 await p.waitForTimeout(400);
@@ -636,9 +650,18 @@ for(const w of [320,360,390,768]){
   const bw=await p.evaluate(()=>document.body.scrollWidth);
   if(bw>w+1) eng.push(w+'px wird zu '+bw+'px');
 }
-console.log(JSON.stringify({v,eigenHinweis,vorher,s2,nachher,notizSchluessel,j0,spick,spick1,linsen,eng,fehler:[...new Set(f)]}));
+console.log(JSON.stringify({v,eigenHinweis,vorher,s2,nachher,notizSchluessel,j0,jstufe,jlaenge,spick,spick1,linsen,eng,fehler:[...new Set(f)]}));
 await b.close();})();
-""".replace('ZIEL', str(ziel)), encoding='utf-8')
+""")
+# Dieselbe Wortliste wie oben, als JavaScript — aus derselben Stelle
+# und nicht von Hand (Aufgabe 101). Von Hand führte die Rauchprobe
+# sieben Wörter, also eine **zweite**, noch kürzere Fassung derselben
+# Regel. Die Gegenprobe reist mit `stufe0_js` mit und bricht die Probe
+# ab, bevor die erste Seite geladen ist (REGELN.md 6e).
+_probe_js = _probe_js.replace('/*STUFE0*/', pruefwerk.stufe0_js())
+if 'AC_STUFE0' not in _probe_js or 'Aszendenten' not in _probe_js:
+    raise SystemExit('die Stufe-0-Liste ist nicht in die Rauchprobe gekommen')
+probe.write_text(_probe_js.replace('ZIEL', str(ziel)), encoding='utf-8')
 try:
     r = subprocess.run(['node', str(probe)], capture_output=True, text=True, timeout=180)
     pr = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else None
@@ -714,6 +737,11 @@ if pr:
                       'Sitzung getrennt: ' + str(pr['notizSchluessel']))
     if pr['j0']:
         fehler.append('Fachsprache in den Fragen auf Stufe 0: ' + ', '.join(pr['j0']))
+    # Der Riegel war still — jetzt die Frage, ob er überhaupt Fragetext
+    # zu lesen hatte und ob der von Stufe 0 kam (Aufgabe 101).
+    fehler += pruefwerk.pruefe_stufe0_gelesen(
+        pr.get('jstufe'), ' ' * (pr.get('jlaenge') or 0),
+        'den Fragen von begleitung.html', mindestens=200)
 
     sp = pr['spick']
     if not sp:
