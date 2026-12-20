@@ -1326,3 +1326,191 @@ Recherchedokument und in keiner Aufgabenliste. Genau so verschwinden
 Kleinigkeiten. Wer das für zu wichtig hält, um es dem Zufall zu
 überlassen, macht doch eine Aufgabe daraus — dann aber statt einer der
 beiden oben, nicht zusätzlich.
+
+### 2026-12-09 · Spur B · Beim Marktführer ist aufgefallen, dass sich der Text über die Tage kaum bewegt — bei uns kann das niemand messen
+
+**Gesehen:** Eine Lesart von Co-Star außerhalb der Branche: Jeffrey Moro,
+Assistant Clinical Professor für Digital Humanities an der University of
+Maryland, in einem Beitrag für `ASAP/Review` vom 21.10.2025
+(`asapreview.org/node/as-above-so-below-astrological-data-in-the-age-of-co-star/`).
+Das ist die erste meiner Marktquellen, die nicht selbst eine Anwendung
+verkauft — der Einwand aus dem Fund vom 18.11., dass die
+Besprechungsschicht dieses Marktes überwiegend Werbung ist, greift hier
+nicht.
+
+Moro stellt die Tageshoroskope zweier Tage nebeneinander, des 2. und des
+4. September 2024, und berichtet, dass sich nur einzelne Sätze
+unterscheiden; seinen Schluss, die Texte seien vorlagenhaft und vage
+genug, um für jede zu passen, zieht er daraus und aus zwei Jahren
+Mitlesen. Das ist eine Lesart, keine Messung: zwei Tage, ein Bild, kein
+Zählverfahren. Der Beitrag argumentiert geisteswissenschaftlich und will
+nichts beziffern. Daneben nennt er Nachprüfbares: Co-Star führt seine
+Himmelsdaten auf das Jet Propulsion Laboratory zurück; die bezahlte
+Frage-Funktion gibt laut Moro eine Ja-oder-Nein-Antwort und verwirft
+Fragen, die sich nicht in diese Form bringen lassen.
+
+Entscheidend ist nicht, ob Moro recht hat, sondern dass jemand von außen
+diesen Verdacht mit zwei Bildschirmfotos prüfen konnte und wir ihn gegen
+unsere eigene Hauptseite nicht prüfen können. Nachgelesen im Repo, Stand
+dieses Commits:
+
+* `kern/bau-ich.py` zeichnet fünf erfundene Geburtsbilder und bricht ab,
+  wenn im Schnitt mehr als `GLEICH_HOECHSTENS = 25` Prozent der
+  Kernaussagen wortgleich sind. Gemessen wird über **Menschen**, an einem
+  Tag — dem Tag des Baus.
+* `kern/bau-heute.py` setzt `index.html` zusammen, die Seite „Heute". In
+  der ganzen Datei steht keine einzige Datumsangabe der Form
+  `'JJJJ-MM-TT'`; die Rauchprobe ruft `p.goto('file://ZIEL')` ein einziges
+  Mal und liest, was da ist.
+* `kern/heute-app.js` holt den Tag in `jetztJD()` aus `new Date()`. Einen
+  Weg, der Seite einen anderen Tag zu geben, gibt es nicht —
+  `bereiche.html` und `zeiten.html` haben einen (`bau-bereiche.py` und
+  `bau-zeit.py` fahren ihre Seite mit zwei bzw. drei festen Stichtagen und
+  prüfen, dass der Stichtag die Anzeige wirklich ändert).
+
+Zwei Dinge gehören der Genauigkeit wegen dazu. Erstens hält
+`bau-heute.py` seine **Regeln** sehr wohl gegen feste Beispiele, wie
+`REGELN.md` Abschnitt 6e es verlangt: `_datum_ohne_jahr` gegen zehn
+Beispiele, `_doppelter_volltext` gegen acht, darunter den Fall vom
+10.11.2026. Was gegen keinen festen Tag gehalten wird, ist die
+**gezeichnete Seite**. Zweitens liegt das Werkzeug dafür schon
+bereit: Aufgabe 115 verlangt, dass jede Rauchprobe ihre Uhr stillstellt,
+und `bau-zauber.py` tut es seit dem 1.12. mit `clock.setFixedTime`. Eine
+stillgestellte Uhr auf einen *gewählten* Tag zu stellen statt auf den
+Augenblick des Laufs ist derselbe Handgriff.
+
+**Heißt für uns:** Der vierte Vorsprung aus `PRODUKT.md` Abschnitt 3 —
+gerechnet, nicht behauptet — ist auf der Hauptseite heute nur für den Tag
+des Baus gerechnet. Niemand kann sagen, ob „Heute" am 2. und am 4.
+September dasselbe gesagt hätte, und niemand würde es merken, wenn es so
+wäre. Die goldene Regel aus `REGELN.md` Abschnitt 5 verlangt, dass eine
+Fehlerklasse unmöglich gemacht wird; die Klasse heißt hier „der Text
+bewegt sich nicht, obwohl der Himmel sich bewegt hat", und sie ist auf der
+Achse über die Tage ungedeckt, während die Achse über die Menschen auf
+`uebersicht.html` gedeckt ist. Der Markt hat gerade vorgeführt, dass von außen
+auf dieser Achse geprüft wird.
+
+**Vorschlag:** „Heute" bekommt einen wählbaren Tag und wird beim Bauen für
+mehrere feste Tage gezeichnet. Siehe Aufgabe 126. In einem Zug mit
+Aufgabe 115, weil es dieselbe Zeile anfasst.
+
+**Dagegen spricht:** Erstens kann Gleichheit über zwei Tage richtig sein,
+und zwar meistens. Ein Saturndurchgang läuft Monate; eine Seite, die
+jeden Morgen etwas Neues sagt, lügt über den Himmel. Eine Schwelle wie die
+25 Prozent von `bau-ich.py` ist über die Menschen begründbar — zwei
+verschiedene Bilder *sollen* Verschiedenes ergeben —, über die Tage nicht,
+und wer sie zu scharf stellt, erzeugt genau die künstliche Dringlichkeit,
+die `PRODUKT.md` Abschnitt 5 ausschließt. Die Aufgabe muss deshalb mit
+einer gemessenen Grundlinie arbeiten statt mit einer geratenen Zahl, und
+das ist Arbeit, die der Vorschlag nicht kleiner macht.
+
+Zweitens ist der Marktbefund weich. Moro zählt nicht, er liest, und was
+er liest, ist nicht unsere Seite, sondern eine fremde mit anderem Aufbau.
+Dass bei uns dasselbe passiert, ist mein Verdacht, kein Befund — ich kann
+ihn nicht prüfen, und das ist gerade der Punkt, aber es heißt eben auch,
+dass dieser Fund keinen Fehler zeigt, sondern eine blinde Stelle.
+
+Drittens könnte die Aufgabe falsch zugeschnitten sein. Aufgabe 115 fasst
+dieselben siebenundzwanzig Rauchproben an, Aufgabe 21 verlangt für „Heute"
+die fünf Probebilder von `bau-ich.py`, und Aufgabe 17 und 18 betreffen
+ebenfalls `index.html`. Vier Einträge auf einer Seite, und wer sie
+einzeln abarbeitet, zeichnet dieselbe Seite viermal neu. Es ist gut
+denkbar, dass der richtige Schritt kein neuer Eintrag ist, sondern ein
+Satz in Aufgabe 115 — ich habe mich für den eigenen Eintrag entschieden,
+weil der gewählte Tag etwas anderes verlangt als die stillgestellte Uhr,
+aber das ist eine Ermessensfrage und kein Befund.
+
+Und viertens: Das ist Maschinenraum. An der Prüffrage aus `PRODUKT.md`
+Abschnitt 6 gemessen ändert die Aufgabe für die Besucherin am Tag ihrer
+Erledigung nichts. Sie zahlt sich erst aus, wenn sie etwas findet.
+
+### 2026-12-09 · Spur B · Der zweite der vier Vorsprungspunkte steht so nicht mehr — und die Quelle lag schon im Haus
+
+**Gesehen:** `PRODUKT.md` Abschnitt 3 sagt beim ersten Vorsprung, was bei
+The Pattern und Co-Star **nicht** steht, in vier Punkten: ein Handgriff
+statt einer Einsicht; wie lange es läuft, mit Datum; was die Methode nicht
+weiß; wie jemand damit arbeitet, der beruflich mit Menschen zu tun hat.
+
+Der zweite Punkt trifft nicht zu. Bustle beschreibt The Pattern am
+15.05.2024 (Carolyn Steber) mit einem Bereich „Timing", dem Sinn nach als
+Übersicht über die Daten und Bedeutungen der Planetenzyklen, die jetzt und
+in der Zukunft wirken, dazu „Time Travel", wo man ein genaues Datum
+eingibt und sieht, welche Durchgänge dann laufen, und „World Timing" für
+das Gemeinsame
+(`bustle.com/life/pattern-app-review-features-price`). Apples
+Verzeichniseintrag der App beschreibt ebenfalls persönliche und
+gemeinsame Zyklen mit Zeitangabe; Anbieterin ist Pattern Home, Inc.
+(`apps.apple.com/us/app/the-pattern/id1071085727`, abgerufen am
+08.12.2026). Zeitangaben mit Datum sind dort also nicht das Fehlende,
+sondern ein beworbener Bereich und zum Teil hinter Bezahlung — „Go
+Deeper+" kostet dort monatlich 14,99, im Quartal 29,99 und im Jahr 83,99
+Dollar.
+
+Das Unangenehme daran: Dieselbe Bustle-Besprechung steht seit dem
+21.10. in diesem Dokument. Sie war die Quelle für die Korrektur des
+ersten Vorsprungssatzes — und der Satz, der aus dieser Korrektur
+entstanden ist, enthält den nächsten Punkt, den dieselbe Seite widerlegt.
+Zweimal gelesen, einmal zu wenig.
+
+Die anderen drei Punkte halten, soweit meine Quellen reichen. Bustle
+beschreibt die Ausgabe als überwiegend beschreibend; der einzige Rat, den
+die Besprechung nennt, ist, sich auf eine Qualität einzulassen — eine
+Einsicht, kein Handgriff. Grenzen der Methode nennt die Besprechung
+keine. Eine Sicht für jemanden, der beruflich mit Menschen arbeitet,
+kommt dort nicht vor. Das ist das Fehlen eines Befundes in einer
+Besprechung, nicht der Beweis, dass es die Sache nicht gibt.
+
+Ein Wort zur Reichweite des Satzes: Der Absatz, in dem die vier Punkte
+stehen, spricht von der Paarsicht („Was dort steht, ist eine
+Beschreibung: So seid ihr, so ist die Dynamik zwischen euch"). Streng in
+diesem Rahmen gelesen könnte der zweite Punkt stehen bleiben — über
+Datumsangaben in den Passungstexten sagt keine meiner Quellen etwas. Nur
+wird die Liste nicht so gelesen: `PRODUKT.md` führt sich selbst als
+Maßstab für jede Aufgabe und jeden Fund, `REGELN.md` Abschnitt 1 nennt die
+Einzelsicht den Normalfall, und an `index.html` oder `bereiche.html`
+gemessen stimmt der Punkt nicht. Ein Maßstab, der nur in seinem Absatz
+gilt, aber überall angelegt wird, ist ein Maßstab, der in die Irre führt.
+
+**Heißt für uns:** Nicht die Datumsangabe ist der Vorsprung, sondern wo
+sie steht und was danebensteht. `REGELN.md` Abschnitt 4 verlangt Zeiträume
+mit Datum statt „bald", und `_datum_ohne_jahr` in `kern/bau-heute.py`
+bricht den Bau ab, wenn ein genanntes Datum die Jahreszahl nicht trägt —
+gegen zehn feste Beispiele gehalten. `PRODUKT.md` Abschnitt 2 Punkt 3
+verlangt dazu, dass jede Karte allein steht: Name, Zeitraum, was es
+heißt. Das ist der überprüfbare Rest: Datum mit Jahr, auf derselben Karte
+wie der Handgriff, erzwungen beim Bauen. Ob die Marktführer das auch
+tun, weiß ich nicht — meine Quellen zeigen einen eigenen Bereich für
+Zeitangaben, also gerade nicht die Angabe neben der Sache.
+
+**Vorschlag:** Den zweiten Punkt in `PRODUKT.md` Abschnitt 3 auf das
+nachschärfen, was überprüfbar bleibt, und die Reichweite der vier Punkte
+kenntlich machen. Siehe Aufgabe 127.
+
+**Dagegen spricht:** Erstens dasselbe wie am 21.10.: Ein umgeschriebener
+Satz in `PRODUKT.md` erzeugt keine Seite. Auf der Liste stehen über
+sechzig Einträge, von denen viele etwas betreffen, das eine Besucherin
+sieht. Wer die Stunde hier aufwendet, hat keinen davon weitergebracht.
+
+Zweitens ist die Belegkette dünner, als sie klingt. Eine Besprechung von
+Mai 2024 und ein Verzeichniseintrag der Anbieterin selbst — das erste ist
+ein einzelner Versuch einer einzelnen Autorin, das zweite ist Werbung.
+Ich habe die App nicht benutzt. Wie die Zeitangaben dort aussehen, ob sie
+Anfang und Ende tragen, ob die Jahreszahl dabeisteht, sagt keine meiner
+Quellen. Es ist möglich, dass der Punkt in der Sache näher an der
+Wahrheit ist als in der Form, und dass ich einen gut begründeten Satz
+gegen eine halbe Beschreibung eintausche.
+
+Drittens zieht die Korrektur an einem Faden, der weiterreicht, als die
+Aufgabe reicht. Wenn die Reichweite der vier Punkte kenntlich gemacht
+wird, steht danach die Frage im Raum, welche von ihnen für die
+Einzelsicht überhaupt je geprüft wurden — und das ist keine
+Dokumentenarbeit mehr, sondern eine Marktprüfung mit eigener Nutzung, die
+`PRODUKT.md` Abschnitt 3 im Kleingedruckten selbst empfiehlt und die
+niemand gemacht hat. Eine Aufgabe, die eine größere Aufgabe sichtbar
+macht, ohne sie zu lösen, kann die Liste eher belasten als entlasten.
+
+Und viertens, der Einwand gegen meine eigene Woche: Beide Funde von heute
+fassen keine Seite an. Der eine baut eine Prüfung, der andere schreibt
+einen Satz um. Wer das für zu wenig hält, hat recht, und dann ist der
+richtige Umgang damit, diese Woche keinen der beiden Einträge zu nehmen,
+sondern Aufgabe 125 oder 124 fertig zu machen.
