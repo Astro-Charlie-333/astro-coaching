@@ -1772,3 +1772,248 @@ Ritual nicht kann" — die andere Hälfte steht jetzt oben, wo der Titel
 sie versprochen hat. Und wenn Befund 04.12-1 erledigt ist, rückt
 „Material" um die Höhe nach vorn, die der Kalender verliert, ohne dass
 an seiner Stelle in der Reihenfolge etwas geändert werden muss.
+
+### 11.12.2026 · `zauber.html` — Zimt, Rosen, Steine
+
+Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
+erfundenen Profil (17.05.1996, 09:42, Köln, Wohnort Berlin). Seitenhöhe
+bei 390: 20.124 Pixel, also knapp vierundzwanzig Bildschirme — die
+längste Seite, die in dieser Reihe bisher drankam, 1.400 Pixel länger
+als `rituale.html`. Bei 1.280: 10.206. Keine Fehler in der Konsole,
+nichts läuft über den Rand.
+
+Die Einschränkung seit dem 06.11. gilt nicht mehr: Die Schriften liegen
+inzwischen in `schriften/` und werden lokal geladen. `document.fonts`
+meldet Jost, DM Sans und JetBrains Mono als geladen, keine Anfrage geht
+ins Netz. Das Schriftbild ist also das echte.
+
+Was trägt, und zwar zuerst: **Der erste Bildschirm besteht den
+Drei-Sekunden-Test** — der erste in dieser Reihe, der das ohne Nachhilfe
+tut. Bei 390 steht ab Pixel 158 „Zimt, Rosen, *Steine.*" in 32 Pixeln,
+und ab Pixel 403 beginnt die dunkle Karte: `JETZT GERADE`, „☽ Stunde des
+Mondes", „Diese Stunde läuft noch bis **10:04**, dann übernimmt Saturn."
+Ein Name, eine Uhrzeit, ein Ende. Nach drei Sekunden weiß sie, dass hier
+gerade etwas läuft und wann es aufhört — nicht, dass es um Astrologie
+geht.
+
+Das zweite, was trägt, sind die drei Ritualkarten im Zielabschnitt. „Die
+Zimtschwelle" mit dem Kicker `AM ERSTEN TAG DES MONATS, MORGENS VOR DEM
+ERSTEN GANG NACH DRAUSSEN`, dann: „Eine Prise gemahlener Zimt in die
+hohle Hand. An der Wohnungstür stehen, nach innen gewandt, und über die
+Schwelle in die Wohnung pusten — **hinein, nicht hinaus**." Und der Satz
+danach, der die Karte erst gut macht: „Das ist der ganze Ablauf, er
+dauert zwanzig Sekunden, und genau deshalb macht man ihn zwölfmal im
+Jahr statt einmal." Das ist der Handgriff aus `PRODUKT.md` Abschnitt 3,
+und er passt in einen Screenshot.
+
+Drittens, und das ist nach dem 04.12. zu erwähnen: **Kein Satz steht
+zweimal auf dieser Seite.** Gemessen am gezeichneten Text, alle Sätze mit
+sechs Wörtern oder mehr — null Dopplungen. Bei 20.124 Pixeln ist das
+keine Selbstverständlichkeit, sondern das Gegenteil von Befund 04.12-1.
+
+Zwei Beobachtungen, die hier keinen Befund ergeben, weil sie schon als
+Aufgabe stehen: Die Seite hat kein `#nivleiste`, null Elemente mit
+`ac-tech` und null mit `data-ab`; Stufe 0 und Stufe 2 ergeben Bild für
+Bild dieselbe Seite, mit „dein 7. Haus", „Venus läuft durch Skorpion,
+dein 5. Haus" und „Dein 2. Haus steht in Löwe, Herrscher ist Sonne"
+offen auf Stufe 0 (Aufgabe 87). Und 109 Textstellen stehen bei 9,5
+Pixeln, 59 bei 10, 24 bei 11 — die Marken an den Karten. Das ist dicht,
+aber es ist Beiwerk und kostet an keiner Stelle etwas.
+
+Die beiden Befunde handeln beide davon, dass die Seite etwas Richtiges
+sagt und das Bild daneben etwas anderes behauptet.
+
+#### 11.12-1 · Das Pflegewissen ist der beste Screenshot der Seite, steht bei 89 Prozent — und stimmt für sieben Steine nicht
+
+**Zitat:** Unter „Die Steine" steht bei Pixel 12.810, in 14 Pixeln grau,
+das Versprechen:
+
+> „Welcher wofür — und **der praktische Teil, der in den meisten Läden
+> fehlt**: welcher kein Wasser verträgt und welcher in der Sonne
+> ausbleicht."
+
+Eingelöst wird es zweimal. Einmal verteilt: 26 Steinkarten über 4.842
+Pixel, jede mit zwei Marken in 9,5 Pixeln — `kein Wasser` (8 Karten),
+`Wasser ja` (18), `bleicht in der Sonne` (12), `Sonne ja` (14). Und
+einmal am Stück, bei Pixel **17.998 von 20.124**, also bei **89,4
+Prozent** der Seite (bei 1.280: 9.155 von 10.206, 89,7 Prozent). Dort,
+als Fettanfang mitten im Fließtext, 14,2 Pixel:
+
+> „**Niemals ins Wasser:** Selenit (löst sich tatsächlich auf), Malachit
+> (gibt Kupfer ab), Pyrit und Hämatit (rosten), Bernstein, Türkis,
+> Lapislazuli und Smaragd (weich, porös oder behandelt). Diese trocken
+> reinigen: in Reis legen, ausbürsten, oder über Rauch halten."
+
+Und 324 Pixel darunter:
+
+> „**Sonne nur für Sonnensteine.** Amethyst, Rosenquarz, Citrin,
+> Aventurin und Fluorit **bleichen in direkter Sonne aus** — dauerhaft."
+
+Die Wasserliste nennt acht Steine, und `STEINE` in `zauber-inhalt.js`
+führt genau diese acht mit `wasser:false`. Die Sonnenliste nennt fünf.
+Mit `sonne:false` stehen dort **zwölf**. Es fehlen: **Labradorit,
+Lapislazuli, Malachit, Mondstein, Rauchquarz, Smaragd und Türkis** — und
+alle sieben tragen auf ihrer eigenen Karte die Marke `bleicht in der
+Sonne`. Mondstein zum Beispiel: Die Karte bei Pixel 13.852 warnt, der
+Absatz bei 18.322 nennt ihn nicht.
+
+**Kosten:** Der Screenshot-Test, der Kauf-Test, und diesmal auch etwas,
+das über Gestaltung hinausgeht.
+
+Der Screenshot zuerst. Von allem auf dieser Seite ist das hier das
+Stück, das eine 28-Jährige wirklich weiterschickt: Sie hat drei oder
+vier Steine zu Hause, sie weiß bei keinem, ob er ins Wasser darf, und im
+Laden hat es ihr niemand gesagt — die Seite sagt das selbst, in ihrer
+eigenen Unterzeile. Es ist das einzige Stück auf 20.124 Pixeln, das eine
+Freundin ungefragt gebrauchen kann, ohne das Chart dieser Person zu
+kennen. Co-Star und The Pattern haben es nicht, weil sie keine Steine
+führen. Und es existiert nur in zwei Formen, die beide nicht
+fotografierbar sind: als 26 Marken über sechs Bildschirme verstreut, und
+als Fließtextzeile hinter einundzwanzig Bildschirmen.
+
+Der Kauf-Test hängt daran: Der Moment „das wäre mir etwas wert" käme
+genau hier — und er kommt bei 89 Prozent oder gar nicht.
+
+Und dann die siebenfache Abweichung. Wer die Zusammenfassung liest statt
+26 Karten, legt ihren Mondstein ins Fensterbrett, weil er in der Liste
+der ausbleichenden Steine nicht vorkommt. Das ist kein
+Schönheitsfehler: Der Satz, der das Vertrauen dieser Seite trägt — wir
+sagen dir, was dir sonst niemand sagt —, ist an der Stelle falsch, an
+der er am lautesten auftritt. Und es ist dieselbe Ursache wie bei den
+Dopplungen auf `rituale.html`, nur andersherum: Dieselbe Tatsache steht
+zweimal auf der Seite, einmal in den Daten und einmal von Hand. Die
+Wasserliste stimmt noch, weil sie am selben Tag geschrieben wurde. Die
+Sonnenliste ist stehen geblieben, als sieben Steine dazukamen. Von den
+beiden Abschriften ist die veraltete die, die aussieht wie die Antwort.
+
+**Vorschlag:** Zwei Änderungen, beide in `rituale/`, keine neue Fläche
+und keine neue Farbe.
+
+1. **Die beiden Sätze werden gebaut, nicht geschrieben.** `STEINE` führt
+   `wasser` und `sonne` bereits je Stein. Die Begründungen in Klammern
+   („löst sich tatsächlich auf", „gibt Kupfer ab", „rosten") sind das
+   Beste an dem Absatz und gehören nicht weggeworfen — sie werden ein
+   optionales Feld `grund` am Stein. Der Satz entsteht dann aus
+   `STEINE.filter(s=>!s.wasser)` beziehungsweise `.filter(s=>!s.sonne)`,
+   jeder Name mit seinem `grund` dahinter, wo einer dasteht. Danach kann
+   die Liste nicht mehr hinter den Karten zurückbleiben, weil es sie
+   nicht mehr getrennt gibt.
+2. **Der Merkzettel steht am Kopf des Abschnitts, nicht am Fuß der
+   Seite.** Bei Pixel 12.896 sitzt bereits `#steinfilter`, die
+   Planetenreihe. Darüber kommt eine Karte in der Form, die der
+   Abschnitt 26-mal darunter verwendet — `.st-k`, Serifenkopf, Marken in
+   JetBrains Mono —, mit genau zwei Zeilen:
+
+   ```
+   NIE INS WASSER          Bernstein · Pyrit · Selenit · Smaragd ·
+                           Malachit · Türkis · Hämatit · Lapislazuli
+   BLEICHT IN DER SONNE    Citrin · Mondstein · Labradorit · Fluorit ·
+                           Rosenquarz · Smaragd · Malachit · Türkis ·
+                           Amethyst · Lapislazuli · Aventurin · Rauchquarz
+   ```
+
+   Zwanzig Namen, eine Karte, ein Bildschirm. Das ist der Screenshot.
+   Die ausführliche Fassung mit den Begründungen bleibt unten bei
+   „Reinigen" stehen, wo sie hingehört — nur ist sie dann dieselbe Liste
+   und nicht eine zweite.
+
+Dazu, nach der goldenen Regel aus `REGELN.md` Abschnitt 5, eine Prüfung
+in `rituale/pruefwerk.py`, die die Klasse schließt statt des Falls: **Ein
+Steinname, der im gezeichneten Text in einem Pflegesatz steht, muss die
+passende Marke auf seiner eigenen Karte tragen — und umgekehrt muss
+jeder Stein mit `wasser:false` oder `sonne:false` in dem Satz
+vorkommen, der seine Gruppe nennt.** Gemessen am Ergebnis, nicht am
+Quelltext, weil die Marken und der Satz nach Änderung 1 zwar aus
+derselben Liste kommen sollen, aber nur das Gezeichnete beweist, dass
+sie es tun. Darunter nach Abschnitt 6e feste `assert`-Beispiele in
+beide Richtungen: eine erfundene Dreierliste, die durchgehen muss, und
+dieselbe mit einem fehlenden und einem überzähligen Namen, die
+anschlagen müssen. Die Regel greift nicht nur für Steine — sie prüft die
+Form „eine Zusammenfassung nennt eine Teilmenge einer Datenliste", und
+diese Form steht auf dieser Seite noch ein zweites Mal, im Zielabschnitt
+(`ZUTATEN`, `STEINE` je Ziel).
+
+#### 11.12-2 · „Dunkel hinterlegt sind die Nachtstunden" — der Unterschied ist 1,25 : 1
+
+**Zitat:** Unter der Stundentafel steht bei Pixel 2.336, in 14 Pixeln
+grau, der letzte Satz der Fußzeile:
+
+> „Von Sonnenaufgang bis Sonnenaufgang. Die Stunden sind ungleich lang —
+> im Sommer dauert eine Tagstunde deutlich länger als eine Nachtstunde,
+> im Winter umgekehrt. **Dunkel hinterlegt sind die Nachtstunden.**"
+
+Gemessen an der gezeichneten Seite: Die Tafel hat 24 Zellen, 12 davon
+tragen `.tz.nacht`. Deren Hintergrund ist `var(--nacht-bg)`, also
+`#DCE6FB`, ein blasses Blau. Die Tagzellen sind `#FFFFFF`, die Seite ist
+`#F6F1E7`.
+
+| | Helligkeit | gegen die Tagzelle |
+|---|---|---|
+| Tagzelle `#FFFFFF` | 1,000 | — |
+| **Nachtzelle `#DCE6FB`** | **0,788** | **1,25 : 1** |
+| Seitengrund `#F6F1E7` | 0,883 | 1,05 : 1 |
+| `var(--nacht)` `#1B1B1B` | 0,011 | 17,2 : 1 |
+
+Die Nachtzelle ist gegen den Seitengrund 1,11 : 1. Sie ist nicht dunkel
+hinterlegt, sie ist anders hinterlegt — und zwar um so wenig, dass die
+Tafel beim Überfliegen eine Fläche aus 24 gleichen Kacheln ist.
+
+1.933 Pixel weiter oben, bei 403, zeichnet dieselbe Seite `.jz` in
+`var(--nacht)`: schwarze Karte, Text `#F4EFE6`, Kicker und Glyphe in
+Messing `#E8C97A`. Wie eine Nachtfläche auf dieser Plattform aussieht,
+steht also anderthalb Bildschirme über der Tafel, die behauptet, eine zu
+haben.
+
+**Kosten:** Der Jahreszahl-Test, an der Stelle, an der es am meisten
+wehtut. Die Stundentafel ist die Uhr dieser Seite — die Überschrift
+darüber heißt „Die Stunden heute", 2.230 Pixel hoch bei 390, das größte
+zusammenhängende Raster der Seite. Was man von einer Uhr zuerst will,
+ist eine Form: Wo bin ich, und ist davor oder danach Nacht. Die Tafel
+gibt diese Form nicht her; sie gibt 24 fast gleiche weiße Kacheln und
+reicht die Antwort als Nebensatz in 14 Pixeln nach. Wer über die Tafel
+scrollt, sieht ein Inhaltsverzeichnis, kein Bild.
+
+Das ist der Unterschied, den `GESTALTERIN.md` Abschnitt 2 unter
+„Rhythmus, Größensprünge, Dichte" meint: Ein Tag-Nacht-Raster, das
+oben hell und unten dunkel ist, liest man in einer halben Sekunde und
+fotografiert es. Dasselbe Raster in Weiß und Fast-Weiß liest man nicht.
+
+Und es kostet doppelt, weil die Marke an dieser Stelle etwas hergibt,
+das benutzt werden könnte und nicht benutzt wird. Creme, Nacht und
+Messing sind drei Farben; die Seite hat eine Fläche, die wörtlich
+„Nacht" heißt, und benutzt für die Nachtstunden stattdessen ein Blau.
+Nicht weil jemand Blau wollte — `--nacht-bg` heißt so, als wäre es die
+flächige Fassung von `--nacht`, ist aber `#DCE6FB`.
+
+**Vorschlag:** Eine Regel in `zauber-stil.css`. `.tz.nacht` bekommt die
+Palette, die `.jz` in derselben Datei bereits führt:
+
+```css
+.tz.nacht{background:var(--nacht);border-color:var(--nacht);}
+.tz.nacht .nm{color:#F4EFE6;}
+.tz.nacht .nr,.tz.nacht .zt,.tz.nacht .gl{color:#E8C97A;}
+```
+
+Keine neue Farbe, keine neue Schrift, kein neuer Rahmentyp — dieselben
+vier Werte, die 1.933 Pixel weiter oben schon auf der Seite stehen. Die
+Tafel wird dann oben hell und unten dunkel, der Umschlag sitzt bei
+Sonnenuntergang, und die Fußzeile sagt die Wahrheit.
+
+Zwei Dinge, die dabei stehen bleiben: `.tz.jetzt` steht in der Datei
+nach `.tz.nacht` und setzt `--messing-bg` samt Messingrahmen — die
+laufende Stunde bleibt also auch nachts der helle Punkt im dunklen Feld,
+und das ist richtig, denn sie ist die einzige Zelle, die herausspringen
+muss. Und `--nacht-bg` selbst wird nicht angefasst: Die Marke steht in
+`niveau/basis.css` und trägt auf anderen Seiten eine andere Aufgabe.
+Dieser Befund sagt nur, welche Farbe **diese** Tafel nimmt.
+
+Dazu, nach der goldenen Regel, eine Prüfung in `rituale/pruefwerk.py`,
+die die Klasse schließt: **Sagt eine Bildunterschrift, dass etwas
+hinterlegt ist, müssen sich die beiden Gruppen im gezeichneten Bild um
+mindestens 3 : 1 unterscheiden.** Gemessen wird am Ergebnis der
+Rauchprobe, mit den Hintergrundfarben zweier Beispielzellen, und
+geprüft wird die Form — ein Satz mit „hinterlegt" oder „unterlegt" und
+einer Klasse, die ihn tragen soll —, nicht das Wort „dunkel"
+(`REGELN.md` Abschnitt 6e, Punkt 1). Darunter feste `assert`-Zeilen mit
+den Paaren, die durchgehen müssen (`#1B1B1B` gegen `#FFFFFF`), und
+denen, die anschlagen müssen (`#DCE6FB` gegen `#FFFFFF`).
