@@ -1772,3 +1772,208 @@ Ritual nicht kann" — die andere Hälfte steht jetzt oben, wo der Titel
 sie versprochen hat. Und wenn Befund 04.12-1 erledigt ist, rückt
 „Material" um die Höhe nach vorn, die der Kalender verliert, ohne dass
 an seiner Stelle in der Reihenfolge etwas geändert werden muss.
+
+### 22.12.2026 · `zauber.html` — Zauber, zum fünften Mal
+
+Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
+erfundenen Profil (11.03.1995, 07:42, Leipzig). Seitenhöhe bei 390:
+19.991 Pixel, bei 1.280: 10.123. 2.846 Wörter. Keine Fehler in der
+Konsole, nichts läuft über den Rand. Alle Pixelangaben unten stammen aus
+einem Lauf am Vormittag; die dunkle Karte oben ändert ihre Länge mit der
+Stunde, also wandert darunter alles um bis zu hundert Pixel.
+
+**Der teuerste Befund dieses Durchgangs steht nicht auf der Seite.** Er
+steht darin, dass dieser Durchgang der fünfte zu `zauber.html` ist.
+
+Abschnitt 6 dieser Datei endet auf `main` beim 04.12. Daraus folgt die
+Regel aus Abschnitt 5: die nächste Seite ist `zauber.html`. Es gibt aber
+bereits vier Durchgänge zu dieser Seite — vom 08.12., 11.12., 15.12. und
+18.12. —, und alle vier liegen als offene Pull Requests (#143, #146,
+#150, #152). Die Selbstübernahme aus `REGELN.md` Abschnitt 6c schlägt
+seit dem 02.12. bei **jedem** Lauf mit `startup_failure` fehl, auf jedem
+Zweig. Offen sind dreizehn Pull Requests aus zwanzig Tagen: Gestaltung,
+Prüfung, Recherche, Beiträge und die tägliche Arbeit.
+
+Was das kostet, ist nicht Gestaltung, sondern die Arbeit selbst:
+
+* Vier Durchgänge haben acht Befunde zu dieser Seite geschrieben, und
+  keiner davon ist je auf der Seite angekommen. Die Seite, die ich heute
+  angesehen habe, ist die vom 04.12.
+* Der Zeiger wandert nicht weiter, weil er in der Datei steht, die nicht
+  zusammengeführt wird. `bereiche.html` bis `beziehung.html` kommen nie
+  dran, solange das so bleibt — die Reihe steht still.
+* Die Aufgabennummern kollidieren: 126 ist in #143 und in #146 vergeben,
+  für zwei verschiedene Sachen. Wer die Stapel später zusammenführt, hat
+  die Arbeit doppelt.
+* Und ich habe heute eine Stunde darauf verwendet, einen Befund neu zu
+  finden, den der Durchgang vom 15.12. schon hat (siehe unten).
+
+Das gehört nicht in `AUFGABEN.md`, weil es nicht am Quelltext liegt. Es
+braucht einen Blick von Mandy in die Protokolle von
+`.github/workflows/selbstuebernahme.yml`. Bis dahin ist jeder weitere
+Durchgang ein Zettel auf einem Stapel von Zetteln.
+
+#### Was heute kein neuer Befund ist
+
+**Der Katalog steht auf „alle".** Das ist Befund **15.12-1**, und er
+stimmt unverändert. Ich habe ihn unabhängig noch einmal gefunden und
+trage hier nur die Messung nach, die ihm fehlt, weil sie das Gewicht der
+Sache zeigt: Drückt man in beiden Filterleisten ♂ Mars — den Planeten,
+den die Seite bei Pixel 4.428 selbst als „den Planeten, durch den bei dir
+alles andere läuft" ausgerufen hat —, fällt die Seite von **19.991 auf
+10.726 Pixel**. Von 54 Katalogkarten bleiben 8 stehen, und es sind genau
+die acht, deren Namen 10.655 Pixel weiter oben schon stehen: „Karneol,
+Roter Jaspis, Granat, Hämatit" bei Pixel 4.999 und „Pfeffer und Chili,
+Ingwer, Knoblauch, Kaffee" bei 5.075. Die beiden Kataloge machen heute
+10.703 Pixel aus, 53,5 Prozent der Seite. Die Hälfte dieser Seite ist
+also einen einzigen Startwert von ihrer brauchbaren Fassung entfernt.
+Dazu: acht Verweise auf der ganzen Seite, null Sprungmarken — der Weg vom
+Namen zu seinem Satz ist zwölfeinhalb Bildschirme Scrollen. Das gehört zu
+Aufgabe **131** aus dem Durchgang vom 15.12., nicht in eine neue Aufgabe.
+
+**Die Filterleiste ist auf dem Telefon abgeschnitten** (Befund 15.12-2),
+**die Nachtstunden sind hellblau und heißen „dunkel hinterlegt"** (08.12-2
+und 11.12-2, zweimal derselbe Befund in zwei Durchgängen — auch das ein
+Ergebnis des Stillstands) und **das Pflegewissen steht bei 89 Prozent**
+(11.12-1): alle drei habe ich heute wieder vor mir gehabt. Sie stimmen
+alle noch. Sie stehen schon geschrieben.
+
+Was trägt, der Vollständigkeit halber und weil es in vier Durchgängen
+noch nicht festgehalten wurde: Der erste Bildschirm. „Zimt, Rosen,
+*Steine.*" in 32 Pixeln, darunter die dunkle Karte ab Pixel 430 —
+`JETZT GERADE`, „Stunde der Sonne", „Das Licht, in dem du stehst. Diese
+Stunde läuft noch bis **09:33**, dann übernimmt Venus.", dazu Tag,
+laufende Nummer, Dauer in Minuten, Mond, Sonnenauf- und -untergang. Diese
+Karte ist in einem Bildschirm zu Ende gelesen, sie stimmt ohne den Rest
+der Seite, und sie gilt in fünf Minuten nicht mehr. Drei-Sekunden-Test
+und Screenshot-Test in einem.
+
+Eine Beobachtung ohne Befund, aus demselben Grund wie am 04.12.: Stufe 0
+und Stufe 2 ergeben dieselbe Seite, Bild für Bild, gleiche Prüfsumme,
+gleiche Höhe. Sichtbar ist auf Stufe 0 unter anderem „dein 3. Haus",
+„♊ Zwillinge" und „Dein 2. Haus steht in Stier, Herrscher ist Venus".
+Das gehört der Prüferin.
+
+Ein Hinweis zu den Bedingungen: Die Einschränkung, die seit dem 06.11.
+über jedem Durchgang stand, gilt nicht mehr. Die Schriften liegen als
+`woff2` in `schriften/` und laden ohne Netz; Jost, DM Sans und JetBrains
+Mono standen zum ersten Mal so auf dem Schirm wie bei einer Besucherin.
+
+#### 22.12-1 · Einunddreißigmal steht da, welcher Planet — einmal, wofür er gut ist
+
+Der einzige neue Befund dieses Durchgangs. Er betrifft die Stundentafel,
+die am 08.12. und 11.12. schon einmal drankam — dort aber wegen ihrer
+Farben, nicht wegen ihres Inhalts.
+
+**Zitat:** Die Einleitung der Seite macht eine Zusage, in einem Satz mit
+zwei Hälften:
+
+> „Die alte Lehre ordnet jeder Pflanze, jedem Stein und jeder Stunde des
+> Tages einen Planeten zu. **Wer weiß, welcher gerade regiert, weiß,
+> womit er arbeitet.**"
+
+Die erste Hälfte löst die Seite ein. Die zweite steht genau einmal da.
+
+„Die Stunden heute" (Pixel 1.046) zeichnet **24 Karten**, von 1.251 bis
+2.060 — bei 390 Pixeln ein voller Bildschirm, bei 1.280 ein Raster von
+sieben Spalten. Jede Karte ist 166 × 62 Pixel groß und enthält vier
+Dinge:
+
+```
+4          10:12        ← Nummer 9,5 px · Uhrzeit 11 px
+☿ Merkur                ← Glyphe 15 px · Name 13,8 px
+```
+
+Das ist alles. Vierundzwanzigmal ein Name und eine Uhrzeit. Wofür die
+Merkurstunde taugt, steht in keiner der 24 Karten und auch nicht in den
+beiden Absätzen darüber und darunter — die erklären, warum die Stunden
+ungleich lang sind und dass die Reihenfolge chaldäisch ist.
+
+Die Antwort gibt es. Sie steht siebenmal in `zauber-inhalt.js`, je ein
+Halbsatz pro Planet, als Feld `kurz`: „Das Licht, in dem du stehst" ·
+„Was dich nährt und was dich hält" · „Alles, was über Worte läuft" · „Was
+du anziehst und was du dir wert bist" · „Die Kraft, etwas zu beenden oder
+durchzuziehen" · „Alles, was größer werden soll" · „Die Mauer und das
+Ende".
+
+Gedruckt wird davon **einer**: der des gerade herrschenden Planeten, in
+der dunklen Karte ganz oben. Die anderen sechs liegen hinter einer Falte.
+„Die sieben Planeten als Werkstoff" (Pixel 5.494) besteht aus sieben
+`details`, **alle sieben zugeklappt**, und zugeklappt zeigt jedes genau
+dies:
+
+> ☿ **Merkur** — Mittwoch · Quecksilber, ersatzweise Zinn oder Glas
+
+Erst aufgeklappt erscheint „Alles, was über Worte läuft. Reden,
+Schreiben, Verträge, Lernen, Reisen, Handel, Verhandlungen."
+
+Gezählt: Auf den ersten 6.500 Pixeln nennt die Seite **31-mal** einen
+Planeten beim Namen — 24 Stundenkarten und 7 Werkstoffzeilen — und sagt
+**einmal**, wofür einer davon gut ist.
+
+**Kosten:** Der Drei-Sekunden-Test und der Kauf-Test, an derselben
+Stelle. Die 24er-Tafel ist das Erste, was nach der dunklen Karte kommt,
+und das größte zusammenhängende Bild der ersten drei Bildschirme. Eine
+28-Jährige, die Co-Star auf dem Telefon hat, liest dort einen Fahrplan
+mit sieben Wörtern, die sich viermal wiederholen. Sie kann ablesen, dass
+um 10:12 Merkur dran ist. Was sie um 10:12 tun könnte, steht nicht da —
+also tut sie nichts, und die Tafel ist Zierde im Sinne von `PRODUKT.md`
+Abschnitt 6.
+
+Dazu der Screenshot-Test in seiner strengen Fassung: „Eine Karte, die nur
+im Zusammenhang der ganzen Seite stimmt, besteht diesen Test nicht."
+Genau das ist die Stundentafel. Sie ist das offensichtliche Bild dieser
+Seite — ein Tagesplan, die laufende Stunde orange hervorgehoben — und als
+Bild allein sagt sie nichts, weil die sieben Wörter darin ohne die Seite
+leer sind.
+
+Und `REGELN.md` Abschnitt 2 steht hier auf dem Kopf. Die Regel lautet:
+„Eine Überschrift sagt, was passiert, nicht nur, woran man es abliest."
+Die zugeklappte Werkstoffzeile sagt „Mittwoch · Quecksilber" — das ist,
+woran man es abliest. Was passiert, ist eingeklappt. Von den beiden
+Hälften, die eine Zeile tragen kann, zeigt die Seite die Mechanik und
+faltet den Inhalt weg.
+
+**Vorschlag:** Ein neues Element, kein neuer Text, keine neue Größe,
+keine neue Farbe.
+
+Zwischen das Stundenraster (endet bei 2.060) und den Fußsatz `tfFuss`
+kommt eine **Tafelerklärung**: sieben Zeilen, eine je Herrscher, in der
+Reihenfolge der chaldäischen Kette, damit die Reihenfolge der Zeilen die
+Reihenfolge im Raster ist. Je Zeile Glyphe (15 Pixel, die Größe, die
+`.gl` in den Karten schon hat), Name (13,8 Pixel, wie `.nm`) und der
+Halbsatz aus `kurz` (11 Pixel, im Grauton, den `.nr` schon benutzt):
+
+```
+☉ Sonne     Das Licht, in dem du stehst
+☽ Mond      Was dich nährt und was dich hält
+☿ Merkur    Alles, was über Worte läuft
+♀ Venus     Was du anziehst und was du dir wert bist
+♂ Mars      Die Kraft, etwas zu beenden oder durchzuziehen
+♃ Jupiter   Alles, was größer werden soll
+♄ Saturn    Die Mauer und das Ende
+```
+
+Rund 170 Pixel bei 390, nebenstehend bei 1.280. Damit sind alle 24 Karten
+lesbar, ohne dass ein Satz 24-mal gedruckt wird — die Dopplungsregel aus
+Befund 04.12-1 bleibt unberührt, weil jeder Halbsatz genau einmal steht.
+Die sieben `details` bleiben, wie sie sind: Ihr Satz steht dann 3.400
+Pixel weiter oben einmal auf der Seite, und hinter der Falte liegt, was
+dorthin gehört — Farben, Zutaten, Steine, Transit und Geburtsstand.
+
+Dazu, nach der goldenen Regel aus `REGELN.md` Abschnitt 5, eine Prüfung
+in `bau-zauber.py` am gezeichneten Ergebnis: Auf Stufe 0 muss zu jedem
+Planeten, dessen Name auf der Seite sichtbar steht, sein `kurz` ebenfalls
+sichtbar sein — nicht in einem zugeklappten `details`. Damit bricht der
+Bau nicht an dieser Tafel ab, sondern an der Klasse: Jede künftige Stelle,
+die einen Planeten nennt, muss sagen, wofür er gut ist, oder eine Stelle
+auf derselben Seite muss es für sie tun.
+
+#### Kein zweiter Befund
+
+Es gäbe Stoff für einen. Er stünde aber neben acht Befunden zu derselben
+Seite, die seit zwei Wochen auf dieselbe Zusammenführung warten. Ein
+neunter hilft niemandem, und `GESTALTERIN.md` Abschnitt 3 sagt, warum:
+Eine Prüferin, die jedes Mal etwas finden muss, erfindet irgendwann
+etwas. Heute ist das Nützlichste, was dieser Durchgang abliefern kann,
+der Hinweis ganz oben.
