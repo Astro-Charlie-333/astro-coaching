@@ -1520,6 +1520,35 @@ gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
 nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
+### 133 · Auf `zauber.html` steht 31-mal ein Planetenname und einmal, wofür er gut ist
+Aus dem Gestaltungsdurchgang vom 2026-12-22 (Befund 22.12-1) zu
+`zauber.html`. Die Nummer ist 133 und nicht 126, weil 126 bereits in zwei
+offenen, nicht zusammengeführten Durchgängen vergeben ist (#143 und #146)
+und 131/132 in #150 und #152 — siehe den Hinweis am Anfang des Durchgangs
+vom 22.12.
+
+Die Einleitung der Seite verspricht: „Wer weiß, welcher gerade regiert,
+weiß, womit er arbeitet." Die Stundentafel (Pixel 1.251 bis 2.060, bei 390
+ein voller Bildschirm) zeichnet 24 Karten à 166 × 62 Pixel, und jede
+enthält vier Dinge: Nummer (9,5 px), Uhrzeit (11 px), Glyphe (15 px),
+Planetenname (13,8 px). Wofür die Stunde taugt, steht in keiner. Die sieben
+Halbsätze dafür stehen als Feld `kurz` in `zauber-inhalt.js` („Alles, was
+über Worte läuft", „Die Mauer und das Ende"); gedruckt wird genau einer,
+der des gerade herrschenden Planeten in der dunklen Karte oben. Die
+übrigen sechs liegen hinter einer Falte: „Die sieben Planeten als
+Werkstoff" besteht aus sieben `details`, alle sieben zugeklappt, und
+zugeklappt zeigt jedes nur „Mittwoch · Quecksilber, ersatzweise Zinn oder
+Glas" — also das, woran man es abliest, während das, was passiert,
+eingeklappt ist (gegen `REGELN.md` Abschnitt 2).
+**Fertig, wenn:** zwischen Stundenraster und `tfFuss` eine Tafelerklärung
+steht — sieben Zeilen in chaldäischer Reihenfolge, je Glyphe (15 px, wie
+`.gl`), Name (13,8 px, wie `.nm`) und `kurz` (11 px, im Grauton von
+`.nr`), ohne neue Farbe und ohne neuen Text —, jeder Halbsatz auf der
+Seite genau einmal steht (Dopplungsregel aus Befund 04.12-1), und
+`bau-zauber.py` am gezeichneten Ergebnis abbricht, sobald auf Stufe 0 ein
+Planetenname sichtbar ist, dessen `kurz` nirgends sichtbar steht oder nur
+in einem zugeklappten `details`.
+
 
 ## Was nicht gemacht wird
 
