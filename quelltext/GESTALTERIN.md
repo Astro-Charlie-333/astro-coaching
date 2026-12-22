@@ -1808,10 +1808,19 @@ Was das kostet, ist nicht Gestaltung, sondern die Arbeit selbst:
 * Und ich habe heute eine Stunde darauf verwendet, einen Befund neu zu
   finden, den der Durchgang vom 15.12. schon hat (siehe unten).
 
-Das gehört nicht in `AUFGABEN.md`, weil es nicht am Quelltext liegt. Es
-braucht einen Blick von Mandy in die Protokolle von
-`.github/workflows/selbstuebernahme.yml`. Bis dahin ist jeder weitere
-Durchgang ein Zettel auf einem Stapel von Zetteln.
+Das gehört nicht in `AUFGABEN.md`, weil es nicht am Quelltext liegt.
+Soweit sich das von hier aus feststellen lässt, liegt es auch nicht an der
+Datei: `.github/workflows/selbstuebernahme.yml` ist seit dem 18.11.
+unverändert, ist gültiges YAML und steht auf `main`, wo
+`pull_request_target` sie sucht. Die fehlgeschlagenen Läufe haben **null
+Aufträge** — der Ablauf startet also gar nicht erst, statt in einem Schritt
+zu scheitern. Der zweite Ablauf, „Prüfung" (`pull_request`), läuft dabei
+normal weiter. Das deutet auf eine Einstellung am Repositorium für
+`pull_request_target` und nicht auf den Inhalt der Datei; die
+Einstellungsseite von Actions ist von hier aus nicht lesbar, also kann es
+nur Mandy nachsehen — unter Einstellungen → Actions, nicht in der Datei.
+Bis dahin ist jeder weitere Durchgang ein Zettel auf einem Stapel von
+Zetteln.
 
 #### Was heute kein neuer Befund ist
 
