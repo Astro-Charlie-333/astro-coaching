@@ -1520,6 +1520,44 @@ gegen feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil der Satz
 nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
+### 126 · Der zweite Vorsprungssatz misst an „fast niemand"
+`PRODUKT.md` Abschnitt 3 führt „Ehrlichkeit über die eigenen Grenzen" mit
+dem Satz, in diesem Feld tue das fast niemand. Dafür gibt es jetzt ein
+belegtes Gegenbeispiel in derselben Sprache, derselben Zielgruppe und
+derselben Preislage, das zwei der drei Bestandteile einlöst und beim
+Fehlen der Geburtszeit mehr tut als wir. Der dritte Bestandteil — wie
+häufig eine Aussage rechnerisch überhaupt ist — stand bei keinem Anbieter,
+den die Recherche gesehen hat. Siehe Recherche vom 2026-12-23, Spur B.
+Dieselbe Bewegung wie beim ersten Vorsprungssatz am 2026-10-22: nicht
+streichen, sondern auf den Teil verengen, der überprüfbar bleibt.
+**Fertig, wenn:** Abschnitt 3 beim zweiten Vorsprung den tragenden Teil
+benennt — die gezählte, im Repo nachrechenbare Häufigkeit — statt einer
+Aussage darüber, was die anderen tun; das Gegenbeispiel mit Quelle und
+Abrufdatum in `RECHERCHE.md` nachlesbar bleibt; und kein anderer Satz in
+`PRODUKT.md` oder `REGELN.md` der neuen Fassung widerspricht.
+
+### 127 · `chart-rechner.html` sagt, nichts werde gespeichert oder übertragen
+Im Fuß der Seite steht, die Berechnung sei eigen und im Browser, es werde
+nichts gespeichert oder übertragen. Beides stimmt nicht: Der Knopf
+„Deutung erzeugen" schickt Haussystem, bis zu 400 Zeichen freien Text aus
+dem Feld „Fokus", alle Positionen mit Haus und alle Aspekte mit Orbis an
+eine Adresse aus einem Eingabefeld, und die Ortssuche legt den gewählten
+Ort unter `ac_ort` in den `localStorage`. Zwei Zeilen über dem Fußsatz
+steht auf derselben Seite der Hinweis, ein offenlegender Satz gehöre
+„am besten direkt neben den Button" — neben dem Knopf steht keiner. Die
+ehrliche Form ist gebaut: `briefing.html` nennt, was geht und was nicht
+geht, sagt, dass es eine Verarbeitung durch einen Dritten ist, und klappt
+das vollständige Datenpaket vor dem Senden auf. Siehe Recherche vom
+2026-12-23, Spur B.
+**Fertig, wenn:** der Fußsatz von `chart-rechner.html` sagt, was stimmt;
+neben dem Knopf ein Satz steht, der benennt, was an welche Adresse geht
+und dass das eine Verarbeitung durch einen Dritten ist; und
+`pruefe-alles.py` abbricht, sobald eine ausgelieferte Seite etwas
+hinausschickt oder in den Speicher schreibt und zugleich behauptet, sie
+tue das nicht — gegen feste Beispiele für beide Richtungen gehalten
+(`REGELN.md` Abschnitt 6e), damit die Prüfung auch dann noch greift, wenn
+die nächste Seite mit einer Schnittstelle dazukommt.
+
 
 ## Was nicht gemacht wird
 

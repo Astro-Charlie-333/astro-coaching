@@ -1326,3 +1326,219 @@ Recherchedokument und in keiner Aufgabenliste. Genau so verschwinden
 Kleinigkeiten. Wer das für zu wichtig hält, um es dem Zufall zu
 überlassen, macht doch eine Aufgabe daraus — dann aber statt einer der
 beiden oben, nicht zusätzlich.
+
+### 2026-12-23 · Spur B · Die Ehrlichkeit gibt es jetzt auf Deutsch, im Abo, für 9,99 Euro
+
+**Gesehen:** Die bisherigen Marktfunde messen an englischsprachigen Apps.
+Die Zielgruppe aus `PRODUKT.md` Abschnitt 2 liest Deutsch. In dieser
+Sprache steht seit einiger Zeit ein Anbieter, der genau dort baut, wo
+Abschnitt 3 den zweiten Vorsprung führt: `kulmina.app`, betrieben von der
+mediapool mvp GmbH in Klagenfurt am Wörthersee, Österreich
+(`kulmina.app/datenschutz`, abgerufen am 2026-12-23).
+
+Was auf der Startseite steht (abgerufen am 2026-12-23, dem Sinn nach,
+nicht im Wortlaut): Der Anbieter nennt sich selbst ehrlich gemacht. Die
+Deutungen seien Perspektiven und keine wissenschaftlich belegten
+Vorhersagen; im Fuß steht Astrologie als Reflexion, keine Vorhersage. Die
+Planetenstände seien gerechnet und nicht geraten. Der KI-Chat sei als KI
+erkennbar, könne Fehler machen und ersetze keine medizinische,
+rechtliche, finanzielle oder psychologische Beratung; die Entscheidung
+bleibe bei der Nutzerin. Und, der Punkt, auf den es am meisten ankommt:
+Ohne Geburtszeit lasse die App die zeitabhängigen Teile weg und zeige
+nur, was sich aus den übrigen Angaben rechnen lässt. Preis: eine
+dauerhaft kostenlose Stufe, darüber 9,99 Euro im Monat oder 59,99 Euro im
+Jahr, sieben Tage Probe mit automatischer Verlängerung.
+
+Die Datenschutzerklärung desselben Anbieters geht weiter, als ich es im
+Markt bisher gesehen habe: Hosting in der EU, die Auftragsverarbeiter in
+den USA einzeln benannt, darunter Anthropic für die Textarbeit; die KI
+bekomme weder Mailadresse noch Nutzerkennung noch Geburtsdatum,
+-zeit, -ort oder Koordinaten; Tagebucheinträge verschlüsselt, Auszüge
+daraus nur nach gesonderter Einwilligung und begrenzt auf fünf Einträge
+zu höchstens 400 Zeichen aus den letzten dreißig Tagen; Rechtsgrundlagen
+nach Artikel 6 einzeln zugeordnet, und ausdrücklich der Satz, die Nutzung
+von Astrologie allein werde nicht als Einwilligung nach Artikel 9
+gewertet.
+
+Was **nicht** dort steht, habe ich auf der Startseite eigens gesucht:
+keine Häufigkeit, kein Prozentsatz, kein „von 100 Menschen". Die einzigen
+Zahlen sind Preise, Probetage und Lesedauern.
+
+Gegen `PRODUKT.md` Abschnitt 3 gehalten, wo der zweite Vorsprung aus drei
+Bestandteilen besteht:
+
+| | dort | bei uns |
+|---|---|---|
+| was die Methode nicht kann | ja | ja |
+| wie häufig eine Aussage rechnerisch ist | nicht gefunden | ja, abgezählt |
+| das eigene Erleben hat Vorrang | der Sache nach ja | ja |
+
+**Heißt für uns:** Der Satz „In diesem Feld tut das fast niemand" hat ein
+belegtes Gegenbeispiel, und zwar kein entferntes: dieselbe Sprache,
+dieselbe Zielgruppe, dieselbe Preislage, und in einem Punkt besser als
+wir. Zwei der drei Bestandteile sind dort eingelöst. Der dritte — die
+gezählte Häufigkeit — bei keinem Anbieter, den ich diese Woche gesehen
+habe. Der Vorsprung fällt also nicht, er verengt sich auf genau den Teil,
+den der Fund vom 2026-11-18 schon als den belegbaren ausgewiesen hat: fester
+Startwert, Abtaster im Repo, zwei Läufe ergeben dieselbe Zahl.
+
+Beim Fehlen der Geburtszeit ist es umgekehrt. Dort wird weggelassen, bei
+uns wird aus 12:00 weitergerechnet, und Aufgabe 29 steht dafür seit dem
+2026-10-28 auf der Liste. Daraus folgt **keine** neue Aufgabe. Es folgt ein
+Grund von außen für eine, die es schon gibt, und der gehört in die
+Abwägung, wenn jemand sie wieder nach oben zieht.
+
+**Vorschlag:** Den zweiten Vorsprungssatz nachschärfen, wie der erste am
+2026-10-22 nachgeschärft wurde (Aufgabe 16, aus der Recherche vom 21.10.).
+Siehe Aufgabe 126.
+
+**Dagegen spricht:** Erstens ist es **eine** App, und ich weiß nicht, ob
+sie jemand benutzt. Es gibt keine Nutzerzahl, keine Besprechung, keinen
+Pressehinweis — nichts, was die Größe belegt. Ein Vorsprung wird nicht
+von einer Netzseite bestritten, sondern von einem Produkt, das Menschen
+in der Hand haben. Gemessen an den 4,3 Millionen aus dem anderen Fund von
+heute ist das hier möglicherweise gar kein Wettbewerber, sondern ein
+Vorhaben.
+
+Zweitens stammt alles, was ich berichte, aus den eigenen Seiten des
+Anbieters. Eine Startseite und eine Datenschutzerklärung sagen, was
+jemand über sich behauptet. Ich habe die App nicht benutzt und nicht
+nachgesehen, ob ohne Geburtszeit wirklich Häuser fehlen. Dieselbe
+Einschränkung, die bei den Konkurrentinnen-Blogs der Funde vom 21.10.,
+11.11. und 18.11. notiert ist, gilt hier in der stärkeren Form: Dort war
+die Quelle wenigstens nicht die Beurteilte selbst.
+
+Drittens hält „fast niemand" wörtlich stand. Ein Gegenbeispiel widerlegt
+keine Aussage über die Mehrheit, und wer den Satz deswegen anfasst,
+korrigiert streng genommen nichts, sondern schärft nur die Lesart, die
+jemand daraus gemacht hat.
+
+Viertens erzeugt ein umgeschriebener Satz keine Seite. Dieser Einwand
+stand schon gegen den Fund vom 21.10., er wurde damals erhoben und die
+Aufgabe trotzdem am nächsten Tag erledigt. Ob das etwas besser gemacht
+hat, ist von hier aus nicht zu sehen — und das ist kein Argument dafür,
+es noch einmal zu tun.
+
+Und fünftens das Gegenteil davon: Ein Satz, der zu weit nachgeschärft
+wird, zeigt nicht mehr. Abschnitt 3 ist der Maßstab, an dem jede Aufgabe
+gemessen wird (`PRODUKT.md` Abschnitt 6). Wer ihn so vorsichtig
+formuliert, dass er gegen jeden Einwand hält, hat keinen Maßstab mehr,
+sondern eine Fußnote.
+
+### 2026-12-23 · Spur B · Eine Seite sagt, sie übertrage nichts, und überträgt
+
+**Gesehen:** Co-Star steht in `PRODUKT.md` Abschnitt 3 als Maßstab zur
+Einordnung. Dieser Maßstab hat den Besitzer gewechselt. Bloomberg Law
+berichtet am 24.07.2026, 14:30 UTC, das KI-Labor Midjourney habe Co-Star
+gekauft; der Kauf sei bereits im Frühjahr abgeschlossen und bis dahin
+unberichtet gewesen, die Bedingungen würden nicht offengelegt, und die
+App habe nach Daten von Sensor Tower etwa 4,3 Millionen monatlich aktive
+Nutzerinnen
+(`news.bloomberglaw.com/private-equity/ai-lab-midjourney-buys-astrology-startup-co-star-plans-new-apps`;
+hinter der Bezahlschranke nach den ersten Absätzen). TechCrunch
+berichtet am selben Tag unter Berufung auf Bloomberg dasselbe und
+ergänzt, etwa zwei Dutzend Beschäftigte seien mitgegangen
+(`techcrunch.com/2026/07/24/midjourney-acquired-the-astrology-app-co-star/`).
+
+Keine der beiden Quellen sagt ein Wort darüber, was mit den Geburtsdaten
+dieser 4,3 Millionen geschieht. Genau darin liegt der Befund: Es musste
+nichts dazu gesagt werden. Wer seine Daten einem Anbieter gibt, gibt sie
+dem jeweiligen Eigentümer, und der kann wechseln, ohne dass die Nutzerin
+etwas tut. Der andere Fund von heute zeigt die Gegenbewegung: Dort werden
+die Empfänger einzeln benannt und es steht dabei, was die KI **nicht**
+bekommt. Wohin die Daten gehen, ist in diesem Markt inzwischen etwas,
+worüber ausdrücklich geredet wird.
+
+Dagegen unsere Seiten, nachgezählt im Repo, Stand dieses Commits.
+
+Genau **zwei** ausgelieferte Seiten schicken etwas hinaus:
+
+* `briefing.html` macht es vorbildlich. Ein Kasten sagt, dass Grade,
+  Häuser und Orben im Browser gerechnet werden, dass an die Schnittstelle
+  nur die fertigen Positionen und die Notiz gehen, dass weder Name noch
+  Geburtsdatum noch Geburtsort mitgehen, und dass das trotzdem eine
+  Verarbeitung durch einen Dritten ist, für die es eine Einwilligung
+  braucht. Darunter klappt „Was genau übertragen wird" das vollständige
+  Datenpaket auf, **bevor** gesendet wird.
+* `chart-rechner.html` schickt Haussystem, bis zu 400 Zeichen freien Text
+  aus dem Feld „Fokus", alle Positionen mit Haus und alle Aspekte mit
+  Orbis an eine Adresse aus einem Eingabefeld. Im Fuß derselben Seite
+  steht, die Berechnung sei eigen und im Browser, es werde nichts
+  gespeichert oder übertragen.
+
+Auf derselben Seite steht zwei Zeilen darüber ein Hinweis an die, die
+daraus eine Klientinnen-Fassung baut: Geburtsdaten seien personenbezogen,
+und sobald sie zu einem Anbieter gehen, gehöre ein offenlegender Satz
+dazu, am besten direkt neben den Knopf. Neben dem Knopf steht keiner. Die
+Regel steht auf der Seite, die sie selbst nicht befolgt.
+
+Die Hälfte über das Speichern ist schon heute falsch, unabhängig von
+jeder Adresse: Die Ortssuche legt den gewählten Ort unter `ac_ort` in den
+`localStorage`.
+
+Die Hälfte über das Übertragen ist es der Form nach: Die voreingestellte
+Adresse `/api/deutung` gibt es im Repo nicht — unter
+`netlify/functions/` liegt allein `briefing.mjs`, und `netlify.toml`
+legt keine Umleitung an. Der Knopf trifft also ins Leere, solange niemand
+eine eigene Adresse einträgt. Wohin es geht, wenn er trifft, steht in
+`briefing.mjs`: an die Schnittstelle von Anthropic. Keine der beiden
+Seiten nennt den Empfänger.
+
+Neun Stellen in ausgelieferten Dateien behaupten, es werde nichts
+gespeichert oder übertragen — `tool.html`, `praxis.html`,
+`learning-seite.html` zweimal, `dating-muster.html`,
+`spannungskarte.html` zweimal, `profil.js` und `chart-rechner.html`.
+Acht davon sitzen auf Seiten, die nichts hinausschicken. Eine nicht.
+
+**Heißt für uns:** Der vierte Vorsprung heißt „Gerechnet, nicht
+behauptet", und `REGELN.md` Abschnitt 7 sagt, eine nicht belegbare
+Aussage stehe entweder nicht da oder mit dem Hinweis, dass sie nicht
+belegbar ist. Ein falscher Satz über Daten ist schlimmer als ein
+fehlender, und dieser steht im Fuß — also dort, wo eine sorgfältige
+Leserin genau danach sucht. Dazu `PRODUKT.md` Abschnitt 2 Punkt 3: Was
+abfotografiert wird, muss allein stehen können. Ein Fußsatz wandert mit
+dem Screenshot.
+
+Die ehrliche Form müssen wir nicht erfinden. Sie steht einen Ordner
+weiter auf `briefing.html` und ist dort bereits gebaut.
+
+**Vorschlag:** Der Fußsatz sagt, was stimmt; der Satz, den die Seite
+selbst verlangt, steht neben dem Knopf; und `pruefe-alles.py` bricht ab,
+sobald eine ausgelieferte Seite hinausschickt oder in den Speicher
+schreibt und zugleich behauptet, sie tue es nicht. Nicht der Fall,
+sondern die Klasse (`REGELN.md`, goldene Regel). Siehe Aufgabe 127.
+
+**Dagegen spricht:** Erstens ist die Übertragungshälfte heute gar nicht
+wirksam. Ohne eigene Adresse scheitert der Knopf, und wer eine einträgt,
+hat die Funktion selbst aufgesetzt und weiß, wohin es geht. Getäuscht
+wird allenfalls, wer den Fuß liest und sonst nichts — das ist mein
+Schluss, keine Beobachtung. Gemeldet hat es niemand.
+
+Zweitens ist die Speicherhälfte ein Ortsname und kein Geburtsdatum.
+`ac_ort` hält den gewählten Ort, und genau das macht die Ortssuche
+brauchbar. Daraus ein Datenproblem zu machen, ist weit hergeholt; der
+richtige Schluss daraus ist eine genauere Zeile, nicht weniger Speicher.
+
+Drittens ist `chart-rechner.html` Handarbeit ohne `bau-*.py`. Die Prüfung
+müsste also nach `pruefe-alles.py`, und diese Datei trägt schon sechs
+Querprüfungen und drei Listen, die nur schrumpfen dürfen (`HANDARBEIT`,
+`GROSS_OFFEN`, `PUNKT_OFFEN`); eine siebte Querprüfung, die der Fund vom
+21.10. vorgeschlagen hat, steht als Aufgabe zur Stufenleiste noch offen.
+Wer hier anbaut, arbeitet am Prüfwerk und nicht an der Seite — und unter
+„Als Nächstes" stehen 56 Einträge, viele davon an Stellen, die eine
+Besucherin sieht.
+
+Viertens trägt die Markthälfte den Schluss nur zum Teil. Keine meiner
+beiden Quellen sagt irgendetwas über Co-Stars Daten; dass nichts gesagt
+werden musste, ist meine Lesart. Und eine Übernahme sagt ohnehin nichts
+über eine statische Seite ohne Konten: Unser Risiko entsteht nicht
+daraus, gekauft zu werden, sondern aus einem Satz.
+
+Und fünftens hat eine Prüfung auf „schickt hinaus und behauptet das
+Gegenteil" heute genau zwei Seiten zu prüfen, von denen eine schon
+richtig ist. Eine Regel für zwei Fälle liegt nahe an der Reparatur des
+einen — und `REGELN.md` Abschnitt 6e warnt von der anderen Seite davor:
+Eine Prüfung, deren Fall kaum vorkommt, ist grün, ohne etwas zu belegen.
+Wer sie trotzdem will, will sie für die Seiten, die es noch nicht gibt.
+Das ist ein Argument, aber ein schwächeres als das für eine Seite, die
+heute etwas Falsches sagt.
