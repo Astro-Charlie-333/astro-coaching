@@ -1521,6 +1521,70 @@ nur erscheint, wenn eine Facette weit genug abfällt: Im Raum
 Zugehörigkeit kam er bei beiden Profilen nicht vor.
 
 
+### 126 · „Start" ist die erste Zeile der Navigation und führt aus dem Werkzeug heraus
+Siehe Prüfung vom 2026-12-25 als Die Andersgebaute, Befund 1. Auf allen
+acht geprüften Werkzeugseiten steht die Leiste bei 46 Pixeln und beginnt
+mit **Start**, und dieser Eintrag zeigt auf `start.html` — die
+Schwerkraft-Seite, nicht den Anfang des Werkzeugs. Sie hat eine eigene
+Kopfzeile („Schwerkraft", Knopf „Menü"), keine Stufenleiste, kein Profil,
+und auf beiden Breiten null von 28 Verweisen zurück auf `index.html`,
+`raeume.html`, `bereiche.html`, `wissen.html`, `uebersicht.html`,
+`profile.html` oder `weg.html`. Im aufgeklappten Menü ebenso wenig.
+Dasselbe auf allen fünf `schwerkraft-*.html`.
+
+Für die Besucherin, die fragt „wo fange ich an", ist der erste Eintrag
+der Leiste also der Ausgang, und zurück kommt sie nur über den
+Zurückknopf des Browsers. `PRODUKT.md` Abschnitt 2, Punkt 2: Diese
+Zielgruppe erkennt Verkauf — die Angebote dürfen dastehen, die Tür darf
+sich nicht hinter ihr schließen.
+**Fertig, wenn:** `start.html` und jede `schwerkraft-*.html` einen
+sichtbaren Verweis zurück auf eine Werkzeugseite tragen (die Leiste
+selbst oder eine Zeile im Fuß); der erste Eintrag der Werkzeugleiste
+entweder sagt, wohin er führt, oder nicht mehr an erster Stelle steht;
+und ein Bau am **gezeichneten** Ergebnis abbricht, sobald eine Seite, die
+aus der Navigation des Werkzeugs erreichbar ist, selbst keinen Verweis
+zurück auf eine Werkzeugseite trägt — gemessen an der Form und gegen
+feste Beispiele gehalten (`REGELN.md` Abschnitt 6e), weil die Leiste auf
+jeder Seite eingesetzt wird und eine Prüfung am Quelltext einer einzelnen
+Vorlage nichts davon sieht.
+
+### 127 · Die Seite, die für die Andersgebaute gebaut ist, heißt in der Bibliothek nur „Weg"
+Siehe Prüfung vom 2026-12-25 als Die Andersgebaute, Befund 2. `weg.html`
+beantwortet die vier Fragen dieses Menschen wörtlich („Jede ist für sich
+abgeschlossen — du kannst nach jeder aufhören", „Es gibt keine Streaks
+und nichts, was kaputtgeht", „Das reicht für heute", „Langsam heißt bei
+dir nicht falsch") und ist am Telefon 3.754 Pixel hoch. Ohne Aufklappen
+sichtbar ist auf der ganzen Plattform **ein** Verweis darauf: in
+`wissen.html` am Ende der Gruppe „Dein eigenes Chart" eine Karte, auf der
+nur das Wort „Weg" steht — ohne die Beschreibungszeile, die jede
+Nachbarkarte trägt —, bei 5.386 von 8.294 Pixeln (390) und 2.876 von
+4.773 (1440). Der zweite Verweis liegt auf `uebersicht.html` im letzten
+Element der Seite, zugeklappt hinter „Alles, was es zu dir gibt", und
+kommt im sichtbaren Text nicht vor. `index.html`, `raeume.html`,
+`bereiche.html`, `profile.html`, die zwölf Räume, `anders-verdrahtet.html`
+und `audhs-verstehen.html` verweisen gar nicht darauf, die
+Navigationsleiste auch nicht.
+
+Dass die Seite längst mitläuft, zeigt ihr eigener Zähler: Nach zwei
+Rückmeldungen in `raum-anders-verdrahtet.html` stand dort „2
+Beobachtungen gesammelt". Gesehen wird stattdessen `index.html` mit 8.573
+Pixeln und 1.300 Wörtern, deren Kürzung bei 8.957 Pixeln liegt
+(Aufgabe 47). `PRODUKT.md` Abschnitt 2: Jede Seite muss mindestens einem
+der fünf Menschen etwas bringen — diese bringt einem davon am meisten und
+erreicht ihn nicht.
+**Fertig, wenn:** die Karte in `wissen.html` einen Titel trägt, der sagt,
+was es ist, und eine Beschreibungszeile in der Sprache der Seite selbst;
+`index.html` am Kopf eine Zeile dorthin trägt („Lieber klein anfangen? →
+Dein Weg"); jede Facettenrückmeldung in den zwölf Räumen dorthin
+verweist, weil die Antwort ohnehin dort landet; der Verweis auf
+`uebersicht.html` aus der Klappe heraus ist; und der Bau eines
+Bibliotheksregals abbricht, sobald eine Karte keine Beschreibungszeile
+trägt — am gezeichneten Ergebnis gemessen und gegen feste Beispiele
+gehalten (`REGELN.md` Abschnitt 6e), weil die Regale gebaut werden und
+eine grüne Prüfung sonst nur heißt, dass heute keine Karte ohne Zeile
+dabei war.
+
+
 ## Was nicht gemacht wird
 
 * Keine neuen Rechenverfahren, solange die vorhandenen nicht verständlich

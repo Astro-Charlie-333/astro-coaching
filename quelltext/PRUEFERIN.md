@@ -1252,3 +1252,244 @@ gehalten (`REGELN.md` Abschnitt 6e), weil dieser Satz nur erscheint, wenn
 eine Facette weit genug abfällt: Beim Raum Zugehörigkeit kam er heute bei
 beiden Profilen nicht vor, und eine Prüfung, die dort grün ist, hat
 nichts geprüft.
+
+---
+
+### 2026-12-25 · Die Andersgebaute
+
+Achter Durchgang. Zuletzt war die Begleitete dran, also die Nächste aus
+`PRODUKT.md` Abschnitt 2: neurodivergent, an einem schlechten Tag. Wenig
+Kapazität, bricht schnell ab, und mit einer Lebenserfahrung aus
+Erklärungen, die nicht gepasst haben. Zusätzlich gemessen an den Grenzen
+aus Abschnitt 5.
+
+**Zur Lage dieses Durchgangs:** `astro-charlie-333.github.io` war aus der
+Umgebung dieses Durchgangs zum achten Mal nicht erreichbar — der
+Netzübergang hat die Adresse abgelehnt (403 auf CONNECT, als
+Richtlinienablehnung vermerkt). Nicht umgangen. Geprüft wurde deshalb
+wieder der ausgelieferte Stand aus `main` (`584327b`, 19.12.), lokal
+ausgeliefert und im Browser durchgegangen — dieselben Dateien, die GitHub
+Pages ausliefert, aber nicht die Adresse selbst. Kein Quelltext gelesen,
+nur der Bildschirm. Wer die Befunde nachstellt, nutzt die echte Adresse;
+weicht sie vom Stand aus `main` ab, gilt sie.
+
+**Nach dem Öffnen des Pull Requests bemerkt, und wichtiger als alles
+unten:** Dieser Durchgang hat eine Rolle zum dritten Mal in Folge
+geprüft, ohne es wissen zu können. `PRUEFERIN.md` auf `main` endet am
+04.12., weil seit dem 08.12. **nichts mehr übernommen wurde**: Der
+Ablauf `Selbstübernahme` scheitert beim Start — zwölf Läufe nachgesehen,
+jeder einzelne `startup_failure`, ohne eine einzige Aufgabe und damit
+ohne Protokoll, seit mindestens dem 18.12. Die Prüfung selbst läuft; nur
+das Scharfschalten kommt nie zustande. Offen liegen dadurch **16** Pull
+Requests, darunter `pruefung/2026-12-11` (#147) und `pruefung/2026-12-18`
+(#153) — beide ebenfalls als Die Andersgebaute. Befund 3 unten steht
+deshalb schon in #147, und zwar genauer; er bleibt hier stehen, weil er
+sich unabhängig bestätigt hat, zählt aber nicht als neu. Dazu kollidieren
+die Nummern: Aufgabe 126 wird von fünf offenen Zweigen beansprucht
+(#142, #144, #147, #157 und diesem), 127 von vier, 133 von zweien, und
+alle hängen ihre Zeilen ans selbe Dateiende. Das ist kein Befund der
+Seite und gehört nicht in die drei unten — aber solange es gilt, ist
+jeder weitere Durchgang eine Wiederholung, und die Rollenfolge aus
+`PRODUKT.md` Abschnitt 2 kann nicht weiterlaufen.
+
+Profil für den Durchgang: erfunden (Juli, 03.09.1995, 11:40, Kassel).
+Beide Breiten (390 und 1440), Stufe „Neu" von Hand gesetzt, **bevor** die
+erste Seite geladen wurde (`ac_niveau` steht auf `0`).
+
+Weg durch die Seite: `index.html` → Navigation → zurück → `raeume.html` →
+`raum-anders-verdrahtet.html` → `wissen.html` → `weg.html` →
+`anders-verdrahtet.html`. Das ist der Weg dieses Menschen: Sie sucht nicht
+„was ist heute", sondern den kleinsten Einstieg, den sie heute noch
+schafft.
+
+**Was ausdrücklich kein Befund ist,** weil es schon steht: der Leerzustand
+von „Jetzt" (Aufgabe 18), „Wie viel geht heute?" am Fuß der Seite, die es
+kürzen soll (Aufgabe 47 — unverändert, der Block liegt bei 8.957 Pixeln
+hinter der zugeklappten Zeile „Seite einstellen"), die Stufe-0-Fachsprache
+in den zwölf Räumen (06.11.), der Satz „Dort liegt dein Thema nicht"
+(Aufgabe 125 — steht auf `raum-anders-verdrahtet.html` unverändert über
+„Struktur, die trägt"), die Planetennamen in den Überschriften von „Jetzt"
+(Aufgabe 106), der Satz „bis 22:11 lohnt sich nichts, was ein Ergebnis
+haben soll" (Aufgabe 107) und die Dezimalpunkte (Aufgaben 37 und 100).
+
+**Und drei Sachen, die gut sind und genannt gehören.** Erstens: Auf keiner
+der vier Seiten, die ich lange offen hatte, blinkt, springt oder wächst
+etwas. Über zwölf Messungen in fünf Sekunden blieb jede Seitenhöhe auf den
+Pixel gleich, und es läuft keine einzige Dauerbewegung. Das ist für diesen
+Menschen mehr wert als jede Gestaltung und wird nirgends erwähnt.
+Zweitens: Der Grenzsatz oben auf `anders-verdrahtet.html` ist das Beste
+seiner Art auf der ganzen Plattform — er steht offen, vor allem anderen,
+und sagt in fünf Sätzen, dass fast alle sich wiedererkennen, worauf es
+wirklich ankommt, dass nur eine Fachperson das einschätzen kann und dass
+ein Geburtsbild nichts davon feststellen kann. Drittens: Meine Antworten
+in den Facetten werden wirklich behalten, und die Ansicht „Kurz" auch —
+nach dem Neuladen stand beides noch. Genau deshalb fällt Befund 2 unten so
+auf: Die Plattform kann das alles, sie zeigt es diesem Menschen nur nicht.
+
+---
+
+### Die Navigation · die erste Zeile heißt „Start" und führt aus dem Werkzeug heraus, ohne Rückweg
+
+**Rolle:** Die Andersgebaute, Telefon (390) und Rechner (1440), Stufe
+„Neu".
+**Gesehen:** Auf allen acht Werkzeugseiten, die ich geöffnet habe
+(`index`, `bereiche`, `raeume`, `raum-anders-verdrahtet`, `uebersicht`,
+`wissen`, `profile`, `weg`), steht die Navigationsleiste bei 46 Pixeln und
+hat überall dieselbe Reihenfolge: **Start · Dein Bild · Jetzt · Wissen**.
+Der erste Eintrag zeigt auf `start.html`. Diese Seite ist nicht der Anfang
+des Werkzeugs, sondern eine andere Seite: blaugrundig statt cremefarben,
+mit der Kopfzeile „Schwerkraft" und einem Knopf „Menü" statt der Leiste,
+ohne Stufenleiste, ohne Profil. Darauf: „Warum tickst du eigentlich so,
+wie du tickst?", „Ich bin Mandy, Coachin", „Was ich anbiete", „Schreib
+mir" und eine Liste „01 Angebote — Was du bestellen kannst, was es mit
+Gespräch gibt, und was es kostet". Nachgezählt auf beiden Breiten: 28
+Verweise auf der Seite, davon **null** zurück auf `index.html`,
+`raeume.html`, `bereiche.html`, `wissen.html`, `uebersicht.html`,
+`profile.html` oder `weg.html`. Im aufgeklappten Menü stehen sechs
+Einträge und ein oranger Knopf „Zu den Angeboten" — ebenfalls kein
+Rückweg. Dasselbe auf allen fünf Unterseiten
+(`schwerkraft-angebote`, `-arbeit`, `-bindung`, `-ich`, `-kontakt`): kein
+einziger Verweis zurück ins Werkzeug.
+**Gestolpert:** Ich suche, wo ich anfangen soll, tippe das Wort, das genau
+das verspricht, und bin aus dem Werkzeug draußen — auf einer Seite, die
+mir etwas verkauft, und ohne eine Zeile, die zurückführt.
+**Was es kostet:** Abbruch, beim ersten Antippen, bevor ich irgendetwas
+von der Plattform gesehen habe — und bei mir teurer als bei anderen, weil
+der Rückweg Kapazität kostet, die ich heute nicht habe. Zwei Wege, beide
+teuer. Entweder ich finde über den Zurückknopf des Browsers zurück, habe
+aber die eine Entscheidung verbraucht, die ich heute treffen konnte. Oder
+ich nehme die Seite für das, was sie aussieht, und das Werkzeug war aus
+meiner Sicht eine Anzeige mit Zwischenschritt. Für diese Besucherin ist
+das nicht Geschmack, sondern genau ihre Frage aus `PRUEFERIN.md`: „Weiß
+ich, wo ich anfangen soll?" — die Seite antwortet darauf mit dem Ausgang,
+und sie tut es an der Stelle, an der ich am leichtesten hintippe. Dazu
+`PRODUKT.md` Abschnitt 2, Punkt 2: Diese Zielgruppe erkennt Verkauf. Nicht
+„Angebote" ist das Problem — die dürfen dastehen und tun es ehrlich. Das
+Problem ist die Tür, die sich hinter mir zuzieht.
+**Vorschlag:** Zwei Sachen, beide klein. Erstens trägt `start.html` und
+jede `schwerkraft-*.html` dieselbe Leiste wie das Werkzeug oder wenigstens
+eine Zeile zurück — ein Verweis auf `index.html` im Fuß reicht. Zweitens
+heißt der erste Eintrag der Werkzeugleiste nicht mehr „Start": Entweder er
+sagt, wohin er führt („Über Schwerkraft", „Coaching"), oder er wandert ans
+Ende der Leiste und „Jetzt" steht vorn. Geprüft wird die Klasse nach der
+goldenen Regel aus `REGELN.md` Abschnitt 5: Der Bau bricht ab, sobald eine
+ausgelieferte Seite aus der Navigation des Werkzeugs erreichbar ist, die
+selbst keinen Verweis zurück auf eine Werkzeugseite trägt — gemessen am
+gezeichneten Ergebnis und nicht am Quelltext, weil die Leiste auf jeder
+Seite eingesetzt wird.
+
+---
+
+### `wissen.html` und `uebersicht.html` · die einzige Seite, die für mich gebaut ist, heißt in der Bibliothek „Weg" und steht sonst nirgends
+
+**Rolle:** Die Andersgebaute, Telefon (390) und Rechner (1440), Stufe
+„Neu".
+**Gesehen:** `weg.html` gibt es, und sie ist die beste Seite, die ich auf
+dieser Plattform gefunden habe. Sie ist am Telefon 3.754 Pixel hoch und
+sagt gleich oben: „Fünf Stufen, die aufeinander aufbauen. Jede ist für
+sich abgeschlossen — du kannst nach jeder aufhören und hast trotzdem
+etwas. Es gibt keine Streaks und nichts, was kaputtgeht, wenn du eine
+Woche nicht da warst." Darunter „Langsam heißt bei dir nicht falsch", ganz
+unten „Das reicht für heute. Alles hier bleibt, wo es ist. Du kannst
+morgen weitermachen, nächste Woche oder nächsten Monat — nichts verfällt."
+und im Fuß „Keine Streaks, keine Strafen — nur Zähler, die wachsen
+können." Das sind, Wort für Wort, die vier Fragen, die dieser Mensch
+mitbringt.
+
+Erreichbar ist sie auf beiden Breiten über **genau einen** Verweis, den
+man ohne Aufklappen sieht: in `wissen.html`, am Ende der Gruppe „Dein
+eigenes Chart", eine Karte, auf der nur **„Weg"** steht. Jede
+Nachbarkarte trägt Titel **und** Beschreibungszeile — „Deine früheste
+Erinnerung · Adlers stärkstes Werkzeug — Lebensstil aus einer
+Kindheitsszene, ohne Chart", „Die Spannungskarte · Wo der Druck sitzt —
+deine Breaking Points". Diese eine trägt ein Wort und keine Zeile. Sie
+liegt bei 5.386 von 8.294 Pixeln (Telefon) und bei 2.876 von 4.773
+(Rechner). Der zweite Verweis steht auf `uebersicht.html` („Dein Bild") im
+letzten Element der Seite, bei 4.216 von 4.546 Pixeln, **zugeklappt**
+hinter „Alles, was es zu dir gibt — Jede Seite der Plattform, die mit
+deinen Daten rechnet"; im sichtbaren Text der Seite kommt er nicht vor.
+Auf `index.html`, `raeume.html`, `bereiche.html`, `profile.html`,
+`raum-anders-verdrahtet.html`, `anders-verdrahtet.html` und
+`audhs-verstehen.html` steht kein einziger Verweis darauf, und in der
+Navigationsleiste ist sie nicht. Dass die Seite mitläuft, sieht man
+trotzdem: Nachdem ich im Raum zweimal auf die Rückmeldung getippt hatte,
+stand auf `weg.html` „2 Beobachtungen gesammelt". Sie sammelt also längst,
+was ich tue — nur erfahre ich an der Stelle, an der ich tippe, nichts
+davon.
+**Gestolpert:** Die Seite, die mir sagt, dass ich jederzeit aufhören darf,
+finde ich nur, wenn ich vorher 5.386 Pixel einer Bibliothek durchhalte und
+dabei ein Wort anklicke, das nichts verspricht.
+**Was es kostet:** Abbruch — und der teuerste, den die Plattform
+hinbekommt, weil die Lösung schon gebaut ist und nur nicht gezeigt wird.
+Was ich stattdessen sehe, ist `index.html` mit 8.573 Pixeln und 1.300
+Wörtern, und die Einstellung, die das kürzen würde, liegt bei 8.957
+(Aufgabe 47). Ich gehe von dieser Plattform mit dem Eindruck weg, sie sei
+wie alle anderen: viel auf einmal, und ich muss hinterherkommen. Dabei
+liegt drei Seiten weiter das Gegenteil. „Weg" ist dazu das denkbar
+schlechteste Wort, weil es als Hauptwort und als Eigenschaftswort gelesen
+werden kann und keines von beiden etwas verspricht; eine Karte ohne
+Beschreibung in einer Liste, in der jede andere eine hat, liest sich
+außerdem wie ein Rest. `PRODUKT.md` Abschnitt 2 sagt, jede Seite muss
+mindestens einem der fünf Menschen etwas bringen — diese hier bringt
+genau diesem Menschen am meisten und erreicht ihn nicht. Und Abschnitt 6:
+Könnte ich nach dieser Seite besser sagen, was mit mir los ist und was ich
+damit machen kann? Nach `weg.html` ja. Nur komme ich nicht hin.
+**Vorschlag:** Die Karte in `wissen.html` bekommt denselben Bau wie ihre
+Nachbarinnen: einen Titel, der sagt, was es ist („Dein Weg"), und eine
+Beschreibungszeile in der Sprache der Seite selbst („Fünf Stufen, jede für
+sich abgeschlossen — keine Streaks, du kannst jederzeit aufhören"). Dazu
+ein Verweis von dort, wo dieser Mensch wirklich steht: am Kopf von
+`index.html`, neben oder statt der Begrüßung, eine Zeile „Lieber klein
+anfangen? → Dein Weg", und unter jeder Facettenrückmeldung in den zwölf
+Räumen ein Verweis dorthin, weil die Antwort ohnehin dort landet. Auf
+`uebersicht.html` wandert er aus der Klappe heraus. Geprüft wird die
+Klasse und nicht der Fall (`REGELN.md` Abschnitt 5): Der Bau bricht ab,
+sobald eine Karte in einem Bibliotheksregal keine Beschreibungszeile trägt
+— gegen feste Beispiele gehalten (Abschnitt 6e), weil die Regale gebaut
+werden und eine Prüfung, die heute grün ist, nur heißen kann, dass gerade
+keine Karte ohne Zeile dabei war.
+
+---
+
+### `weg.html` · die eine Handlung, die diese Seite von mir will, kann ich auf Stufe „Neu" nicht beantworten
+
+**Rolle:** Die Andersgebaute, Telefon (390) und Rechner (1440), Stufe
+„Neu", von Hand gesetzt, bevor die erste Seite geladen wurde.
+**Gesehen:** Auf `weg.html` steht die Stufenleiste mit „Neu" gewählt und
+daneben der Satz dazu: „Keine Ahnung von Astrologie. Alles in
+Alltagssprache. Keine Fachbegriffe, keine Grade, keine Planetennamen —
+nur, worum es geht." Rund 350 Pixel darunter, am Telefon im selben Bild,
+steht der Kasten „Heute beobachten · Ein Tippen, fertig. Daraus entsteht
+mit der Zeit dein eigenes Muster." und darin als Überschrift: **„Sonne
+Sextil ASC"**, darunter **„Orbis 0.80° · sehr eng"**, dann „Ein Transit
+berührt heute deinen ASC." und die Frage „Zeigt sich das heute bei dir?"
+mit „Ja, deutlich · Ein bisschen · Nein · Weiß nicht", zehn
+Stimmungswörtern und „Antwort antippen, dann speichern". Nichts davon
+liegt in einem Klappabschnitt. Beim zweiten Profil stand derselbe Bau mit
+einem anderen Winkel. Das Wort „Orbis" steht in `REGELN.md` Abschnitt 2a
+als erstes Beispiel der Spalte **Mechanik**, und die Spalte „auf Stufe 0"
+sagt dort: **nie**.
+**Gestolpert:** Ich soll antippen, ob sich *das* heute bei mir zeigt, und
+weiß nicht, was *das* ist.
+**Was es kostet:** Nicht Abbruch, sondern etwas, das für diese Seite
+schlimmer ist: Die einzige tägliche Handlung der Plattform bleibt
+ungetan. Alles andere auf `weg.html` ist für mich gebaut und hält mich —
+und dann hängt der ganze Aufbau an einer Frage, die ich nicht beantworten
+kann, ohne zu raten. Rate ich, schreibe ich Unsinn in meine eigenen Daten;
+tippe ich nicht, bleibt der Zähler auf null, und der Abschnitt „Was sich
+bei dir zeigt" sagt mir weiter „Noch 3 Beobachtungen, dann fängt hier dein
+Muster an". Das Versprechen der Seite — „Das kann dir niemand sagen außer
+deinen eigenen Daten" — löst sich damit nie ein. Dieselbe Fehlerklasse wie
+am 06.11. in den zwölf Räumen, aber mit einem anderen Preis: Dort war ein
+Satz unlesbar, hier ist ein Knopf unbedienbar.
+**Vorschlag:** Kein Vorschlag zur Formulierung — das entscheidet, wer die
+Seite geschrieben hat. Was aus meiner Sicht gelten muss: Auf Stufe „Neu"
+sagt der Kasten in Alltagssprache, worum es geht („Heute trifft etwas die
+Art, wie du auf andere wirkst"), und „Sonne Sextil ASC · Orbis 0.80°"
+wartet in `ac-tech` auf Stufe 2, so wie es `REGELN.md` Abschnitt 2
+vorsieht. Keine eigene Aufgabe: Das ist Aufgabe 101 — `weg.html` gehört
+unter die 19 Bauten, die `pruefwerk.pruefe_stufe0` noch nicht rufen, und
+sobald der Aufruf dort steht, bricht der Bau an diesem Kasten von selbst
+ab. Dass die Zahl „0.80" einen Punkt statt eines Kommas trägt, gehört zu
+Aufgabe 100 und ist hier nur der Beleg, dass beide Prüfungen auf dieser
+Seite bisher nicht laufen.
