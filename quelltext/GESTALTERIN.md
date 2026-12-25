@@ -1772,3 +1772,87 @@ Ritual nicht kann" — die andere Hälfte steht jetzt oben, wo der Titel
 sie versprochen hat. Und wenn Befund 04.12-1 erledigt ist, rückt
 „Material" um die Höhe nach vorn, die der Kalender verliert, ohne dass
 an seiner Stelle in der Reihenfolge etwas geändert werden muss.
+
+
+### 25.12.2026 · `zauber.html` — der sechste Durchgang, und kein neuer Befund
+
+Angesehen bei 390 und 1280 Pixeln, auf Stufe 0 und Stufe 2, mit einem
+erfundenen Profil (14.03.1995, 09:21, Leipzig). Seitenhöhe bei 390:
+19.958 Pixel, bei 1.280: 10.115. Keine Fehler in der Konsole, nichts
+läuft über den Rand.
+
+**Dies ist der sechste Gestaltungsdurchgang zu `zauber.html` in Folge.**
+Die fünf davor liegen offen: #143 (08.12.), #146 (11.12.), #150
+(15.12.), #152 (18.12.), #156 (22.12.). Der Durchgang vom 22.12. hat
+den Grund schon aufgeschrieben; hier steht nur, was seitdem dazugekommen
+ist, und was dieser Durchgang deshalb **nicht** tut.
+
+#### Was dieser Durchgang gefunden hat — und wo es schon steht
+
+Ich habe die Seite ohne Kenntnis der offenen Durchgänge gemessen und
+zwei Befunde geschrieben. Beim Abgleich danach war beides schon da:
+
+* Die Filterleiste beider Kataloge endet auf dem Telefon hinter
+  „Merkur"; von Venus, Mars, Jupiter und Saturn ist kein Pixel sichtbar,
+  und die vier regieren acht der zwölf Aszendentenzeichen. → steht als
+  **15.12-2** in #150, mit derselben Messung und demselben Schluss.
+* Der Katalog steht auf „alle", obwohl die Seite 2.000 Pixel weiter oben
+  „Dein Planet ist Merkur" gedruckt hat. → steht als **15.12-1** in
+  #150.
+* Die sieben `details.pk` kommen zugeklappt an und zeigen dabei nur
+  Wochentag und Metall, während drinnen je ein laufender Transit und ein
+  Satz über diesen Menschen steht. → die Klappe selbst steht als
+  **22.12-1** in #156.
+
+Drei Messungen, die in den offenen Durchgängen noch fehlen, und die beim
+Abarbeiten nützlich sind — sie begründen keinen eigenen Befund:
+
+* Zugeklappt ist `#planeten` 742 Pixel hoch, aufgeklappt 4.669. Es sind
+  sieben `details`, und **keines** ist offen.
+* Beide Kataloge auf „Merkur" gestellt: 5.860 + 4.842 Pixel werden zu
+  391 + 306, die ganze Seite von 19.958 auf 9.953. Ein Fingertipp
+  halbiert sie.
+* Der Stimmen-Test: 208 Sätze mit sechs Wörtern oder mehr, **kein
+  einziger doppelt**. Das ist in dieser Reihe das erste Mal, und es
+  gehört festgehalten, bevor an der Seite etwas geändert wird.
+
+Ein zehnter Befund zu einer Seite, die auf neun wartet, hilft niemandem
+— das hat der Durchgang vom 22.12. schon gesagt, und es stimmt beim
+sechsten Mal mehr als beim fünften. Deshalb trägt dieser Durchgang
+**keinen neuen Befund** und **keine neue Aufgabe** ein. Die Nummer 126
+ist ohnehin bereits in #143 und #146 vergeben.
+
+#### Was seit dem 22.12. dazugekommen ist: der Zeitraum steht fest
+
+Der Durchgang vom 22.12. bat um „einen Blick in die Protokolle". Den
+habe ich gemacht, soweit er von außen geht:
+
+* Letzter erfolgreicher Lauf von `Selbstübernahme`:
+  **2026-12-02, 15:20 UTC**. Erster Fehlschlag: **2026-12-03, 06:16
+  UTC**. Dazwischen liegt die Ursache.
+* Seitdem **jeder** Lauf `startup_failure`, auf jedem Zweig, ohne
+  Ausnahme. Ein `startup_failure` heißt, dass GitHub den Ablauf gar
+  nicht erst startet — es gibt keine Jobs und kein Protokoll zum
+  Nachlesen.
+* `.github/workflows/selbstuebernahme.yml` ist seit dem **18.11.**
+  unverändert (`daa21cf`). Die Datei ist also nicht die Ursache.
+* Der zweite Ablauf, `Prüfung`, läuft weiter grün — auch heute. Der
+  Unterschied zwischen beiden ist der Auslöser: `Prüfung` hängt an
+  `pull_request`, `Selbstübernahme` an **`pull_request_target`**.
+  Was zwischen dem 2. und 3.12. umgestellt wurde, hat genau diesen
+  Auslöser getroffen.
+
+Das liegt in den Einstellungen des Repositoriums oder der Organisation
+und damit außerhalb von allem, was eine Agentin hier anfassen darf —
+`.github/` ist Code, und dieser Durchgang fasst keinen an.
+
+#### Und eine Sache, die beim Aufräumen zählt
+
+Die fünfzehn offenen Pull Requests lassen sich nicht einfach der Reihe
+nach anklicken. #143, #146, #150 und #152 stehen auf älteren Ständen
+(`mergeable_state: behind`); nach `REGELN.md` Abschnitt 6c wird ein
+Zweig, der liegt, **neu aufgesetzt** statt nachgezogen. Und die sechs
+Gestaltungszweige hängen alle ihren Durchgang an dasselbe Ende
+derselben Datei: Sobald einer übernommen ist, stößt der nächste dort
+zusammen. Das ist kein Grund zu warten, aber einer, es in einem Zug zu
+machen und nicht nebenbei.
