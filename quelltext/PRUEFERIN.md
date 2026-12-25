@@ -1273,6 +1273,25 @@ Pages ausliefert, aber nicht die Adresse selbst. Kein Quelltext gelesen,
 nur der Bildschirm. Wer die Befunde nachstellt, nutzt die echte Adresse;
 weicht sie vom Stand aus `main` ab, gilt sie.
 
+**Nach dem Öffnen des Pull Requests bemerkt, und wichtiger als alles
+unten:** Dieser Durchgang hat eine Rolle zum dritten Mal in Folge
+geprüft, ohne es wissen zu können. `PRUEFERIN.md` auf `main` endet am
+04.12., weil seit dem 08.12. **nichts mehr übernommen wurde**: Der
+Ablauf `Selbstübernahme` scheitert beim Start — zwölf Läufe nachgesehen,
+jeder einzelne `startup_failure`, ohne eine einzige Aufgabe und damit
+ohne Protokoll, seit mindestens dem 18.12. Die Prüfung selbst läuft; nur
+das Scharfschalten kommt nie zustande. Offen liegen dadurch **16** Pull
+Requests, darunter `pruefung/2026-12-11` (#147) und `pruefung/2026-12-18`
+(#153) — beide ebenfalls als Die Andersgebaute. Befund 3 unten steht
+deshalb schon in #147, und zwar genauer; er bleibt hier stehen, weil er
+sich unabhängig bestätigt hat, zählt aber nicht als neu. Dazu kollidieren
+die Nummern: Aufgabe 126 wird von fünf offenen Zweigen beansprucht
+(#142, #144, #147, #157 und diesem), 127 von vier, 133 von zweien, und
+alle hängen ihre Zeilen ans selbe Dateiende. Das ist kein Befund der
+Seite und gehört nicht in die drei unten — aber solange es gilt, ist
+jeder weitere Durchgang eine Wiederholung, und die Rollenfolge aus
+`PRODUKT.md` Abschnitt 2 kann nicht weiterlaufen.
+
 Profil für den Durchgang: erfunden (Juli, 03.09.1995, 11:40, Kassel).
 Beide Breiten (390 und 1440), Stufe „Neu" von Hand gesetzt, **bevor** die
 erste Seite geladen wurde (`ac_niveau` steht auf `0`).
